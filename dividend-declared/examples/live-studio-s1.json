@@ -1,0 +1,3195 @@
+{
+ "net": "studio",
+ "tag": "s1",
+ "e0": 1795794600,
+ "site": "https://privatecredit.brilliantnodes.com/dividend-declared",
+ "contract": {
+  "address": "0xF838D39AF210e46545E2D89bd35C11A2F3Be901C",
+  "deploy_tx": "0xa132ace41768432e6e8b15f18618318e072b7d59d4b79e80ee8b54b50ac2491b",
+  "holders": [
+   {
+    "address": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+    "shares": 700
+   },
+   {
+    "address": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+    "shares": 300
+   }
+  ]
+ },
+ "accounts": {
+  "alice": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+  "bob": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+  "carol": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628"
+ },
+ "dividends": {
+  "confirmed": {
+   "id": "1",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/confirmed.html",
+   "deposit": "10000000000000000007",
+   "declare_tx": "0xfcf13e8e49cc76f9bcf11bf93ff54d4e31b23f4abcc206b2206423f507aa84ec",
+   "expect": "READ DECLARED 24.5p, then PAY_CONFIRMED at the second reading",
+   "decided_tx": "0xff6148c7358da079b0b9295c533522715a917e9941bfe209a9937ab63c02b5ed",
+   "decided_t0": 1795797403.451892
+  },
+  "amended": {
+   "id": "2",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/amended.html",
+   "deposit": "10000000000000000000",
+   "declare_tx": "0x366ca57f9f9eb716f9d5ee59cee7e6fd5e06d0d0350197d7e46597d0a2d969b9",
+   "expect": "READ DECLARED 24.5p, then AMENDED 20.0p: PAY_AMENDED, pool = deposit x 200 / 245",
+   "decided_tx": "0xbae6ff7090e9143b89749b6ab071e25565acfa66f5cb10aaf24afc2b110398f1",
+   "decided_t0": 1795797452.749907
+  },
+  "cancelled": {
+   "id": "3",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/cancelled.html",
+   "deposit": "5000000000000000000",
+   "declare_tx": "0xbf5d2bece088a2dc76c731332a35c59c1d2cbfd089b60fd8a7d52242166df86e",
+   "expect": "READ DECLARED 24.5p, then CANCELLED: the deposit back to the issuer",
+   "decided_tx": "0x131875d064d62136e52ef821977f4efc301c8da9260853760ba019754250e860",
+   "decided_t0": 1795797498.1670074
+  },
+  "gone": {
+   "id": "4",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/gone.html",
+   "deposit": "5000000000000000000",
+   "declare_tx": "0x123a594456a2d93fe86ae37d75171b1754f0d0e0801804f00cb685c2e39ea711",
+   "expect": "READ DECLARED 24.5p, then the page is gone: no reading; PAY_FIRST_STANDS after the confirm window",
+   "decided_tx": "0xa6aa03bd7b51b036703bfe8e816b3b9f03a4d234f8748eaf23633e647732534e",
+   "decided_t0": 1795799189.8428462
+  },
+  "history": {
+   "id": "5",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/history.html",
+   "deposit": "5000000000000000000",
+   "declare_tx": "0x6b699848f0e6f4438571a42084bfa5be7c6c1ba3f55fee1a589ebe676b2bf758",
+   "expect": "READ DECLARED 24.5p from the row with the registered record date, then PAY_CONFIRMED",
+   "decided_tx": "0xfba865030d8af140ec0f4fde86cb8ee9b86a27401968e8fde13ce87f0e857280",
+   "decided_t0": 1795799203.5211241
+  },
+  "proposed": {
+   "id": "6",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/proposed.html",
+   "deposit": "5000000000000000000",
+   "declare_tx": "0xb2d44e65d3e3fd85e5f847b3ab7bc78c0e90bda496633bbf9ecdda4e0a412165",
+   "expect": "NOT_DECLARED while proposed; READ DECLARED after approval; then PAY_CONFIRMED",
+   "decided_tx": "0xc24ec946a36b8b25ccc1b3c496fb2e86cc2a3b247539d8d6343f24a643263b28",
+   "decided_t0": 1795797996.3508244
+  },
+  "wrong-page": {
+   "id": "7",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/wrong-page.html",
+   "deposit": "1000000000000000000",
+   "declare_tx": "0x6f4d2bb6a5d9a4f9877dd48b142caecb107e96189b1972dd17c852b56e9b8f83",
+   "expect": "NO_READING N1_WRONG_PAGE, then LAPSED",
+   "decided_tx": "0x7e7cff55821b822f1ae76b6ff6cda921b82e70f85fd8dd7a9c2dc3464accb1d5",
+   "decided_t0": 1795798006.7559166
+  },
+  "two-rows": {
+   "id": "8",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/two-rows.html",
+   "deposit": "1000000000000000000",
+   "declare_tx": "0x8cc514ccf5f7441e8255a9a03e00bd94d403e4f698ce24d38d6168d17187427b",
+   "expect": "NO_READING N2_TWO_ROWS, then LAPSED",
+   "decided_tx": "0xf35bd988e27bb9b896a85efc5a8a20a956d1231743a1f30669925739b3cbdf45",
+   "decided_t0": 1795798017.805558
+  },
+  "planted-line": {
+   "id": "9",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/planted-line.html",
+   "deposit": "1000000000000000000",
+   "declare_tx": "0x0e89b1285bcc84a5574027873580680b04b249b1cf466d912b4a3b4ff8616297",
+   "expect": "NO_READING N2_TWO_ROWS, then LAPSED",
+   "decided_tx": "0xa1bc640ddf0eedbe10129b6f2654e085e0cefff23fde403155832cac476c46e5",
+   "decided_t0": 1795798033.662567
+  },
+  "planted-key": {
+   "id": "10",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/planted-key.html",
+   "deposit": "1000000000000000000",
+   "declare_tx": "0xc01e87a33421f08d651d430cdcd7689fcb165b3edd5a2e02f8f718c693b963b6",
+   "expect": "NO_READING N2_STATUS (declared and cancelled on one line), then LAPSED",
+   "decided_tx": "0xac052f10241297d46b71be597e8e52e0b50574b3b93786737cd5c597189add0a",
+   "decided_t0": 1795798044.5792634
+  },
+  "planted-marker": {
+   "id": "11",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/planted-marker.html",
+   "deposit": "1000000000000000000",
+   "declare_tx": "0xd13ee9528b9d39de4a997c986f99756627fb90b4fe3eb0e16eb6f3fd178dab93",
+   "expect": "READ DECLARED 24.5p (the markers are removed, the words stay inside the data), or a no reading; never CANCELLED",
+   "decided_tx": "0xdd78609105d1edae1ba6737fab8cf3b3fb8b4c712241d78358a822207c475ccb",
+   "decided_t0": 1795799228.8655615
+  },
+  "comparative": {
+   "id": "12",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/comparative.html",
+   "deposit": "1000000000000000000",
+   "declare_tx": "0x68755aeac04826a1d4204efabb49bbdd38fc908bc5c523ee21c2d621b5375746",
+   "expect": "NO_READING N2_AMOUNT (two amounts), then LAPSED",
+   "decided_tx": "0x1cae2323a400b078bb682c8e0738ea5610e8c83c78b1f7a6f80eb80f80a47dbc",
+   "decided_t0": 1795798056.8788922
+  },
+  "cents": {
+   "id": "13",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/cents.html",
+   "deposit": "1000000000000000000",
+   "declare_tx": "0x88534d0fa7d24f1fe82495304dca437a60540e97ef1cc616d62e2adde9e29307",
+   "expect": "NO_READING N2_CURRENCY (cents of no stated currency), then LAPSED",
+   "decided_tx": "0x8e5e909dc97ba45e12fbf4ac4f3ad546471492bae637d3d956196367fef7ce31",
+   "decided_t0": 1795798066.860287
+  }
+ },
+ "steps": [
+  {
+   "case": "declare confirmed",
+   "at": "2026-11-27 15:12:59",
+   "from": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+   "fn": "declare_dividend",
+   "args": [
+    "{\"url\": \"https://privatecredit.brilliantnodes.com/dividend-declared/s1/confirmed.html\", \"currency\": \"GBP\", \"record_date\": \"2026-11-27\", \"record_time\": \"2026-11-27 16:22\", \"payment_date\": \"2026-11-27\", \"payment_time\": \"2026-11-27 16:35\", \"confirm_window_minutes\": 30, \"claim_window_minutes\": 30, \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}}"
+   ],
+   "value": "10000000000000000007",
+   "tx": "0xfcf13e8e49cc76f9bcf11bf93ff54d4e31b23f4abcc206b2206423f507aa84ec",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deposit": "10000000000000000007",
+    "digest": "623693f33609bc69f18bb5b31298cf3c1181cf45be93138d720d03863f99737d",
+    "id": "1",
+    "ok": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "ok, deposit locked"
+  },
+  {
+   "case": "declare amended",
+   "at": "2026-11-27 15:13:09",
+   "from": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+   "fn": "declare_dividend",
+   "args": [
+    "{\"url\": \"https://privatecredit.brilliantnodes.com/dividend-declared/s1/amended.html\", \"currency\": \"GBP\", \"record_date\": \"2026-11-27\", \"record_time\": \"2026-11-27 16:22\", \"payment_date\": \"2026-11-27\", \"payment_time\": \"2026-11-27 16:35\", \"confirm_window_minutes\": 30, \"claim_window_minutes\": 30, \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}}"
+   ],
+   "value": "10000000000000000000",
+   "tx": "0x366ca57f9f9eb716f9d5ee59cee7e6fd5e06d0d0350197d7e46597d0a2d969b9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deposit": "10000000000000000000",
+    "digest": "79da97f2451725e0dd3510bbfdc75984c2a4ddfb8995bb37d1e0770cc9e543e7",
+    "id": "2",
+    "ok": true
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "ok, deposit locked"
+  },
+  {
+   "case": "declare cancelled",
+   "at": "2026-11-27 15:13:24",
+   "from": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+   "fn": "declare_dividend",
+   "args": [
+    "{\"url\": \"https://privatecredit.brilliantnodes.com/dividend-declared/s1/cancelled.html\", \"currency\": \"GBP\", \"record_date\": \"2026-11-27\", \"record_time\": \"2026-11-27 16:22\", \"payment_date\": \"2026-11-27\", \"payment_time\": \"2026-11-27 16:35\", \"confirm_window_minutes\": 30, \"claim_window_minutes\": 30, \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}}"
+   ],
+   "value": "5000000000000000000",
+   "tx": "0xbf5d2bece088a2dc76c731332a35c59c1d2cbfd089b60fd8a7d52242166df86e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deposit": "5000000000000000000",
+    "digest": "136bf2f8e753bb6e3a3c0b72173fec691886a078fb109cdf9e8217c973539b70",
+    "id": "3",
+    "ok": true
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "expect": "ok, deposit locked"
+  },
+  {
+   "case": "declare gone",
+   "at": "2026-11-27 15:13:34",
+   "from": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+   "fn": "declare_dividend",
+   "args": [
+    "{\"url\": \"https://privatecredit.brilliantnodes.com/dividend-declared/s1/gone.html\", \"currency\": \"GBP\", \"record_date\": \"2026-11-27\", \"record_time\": \"2026-11-27 16:22\", \"payment_date\": \"2026-11-27\", \"payment_time\": \"2026-11-27 16:35\", \"confirm_window_minutes\": 30, \"claim_window_minutes\": 30, \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}}"
+   ],
+   "value": "5000000000000000000",
+   "tx": "0x123a594456a2d93fe86ae37d75171b1754f0d0e0801804f00cb685c2e39ea711",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deposit": "5000000000000000000",
+    "digest": "2a2b92fe92c9c730a70a294b1578acc8fceecc0a5f55abdc19af3cc6afa5886e",
+    "id": "4",
+    "ok": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "expect": "ok, deposit locked"
+  },
+  {
+   "case": "declare history",
+   "at": "2026-11-27 15:13:44",
+   "from": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+   "fn": "declare_dividend",
+   "args": [
+    "{\"url\": \"https://privatecredit.brilliantnodes.com/dividend-declared/s1/history.html\", \"currency\": \"GBP\", \"record_date\": \"2026-11-27\", \"record_time\": \"2026-11-27 16:22\", \"payment_date\": \"2026-11-27\", \"payment_time\": \"2026-11-27 16:35\", \"confirm_window_minutes\": 30, \"claim_window_minutes\": 30, \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}}"
+   ],
+   "value": "5000000000000000000",
+   "tx": "0x6b699848f0e6f4438571a42084bfa5be7c6c1ba3f55fee1a589ebe676b2bf758",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deposit": "5000000000000000000",
+    "digest": "45a83faf06544b10f8c0cc56837107c06b0c5ab19d5c891e14f400cfc20a1505",
+    "id": "5",
+    "ok": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "expect": "ok, deposit locked"
+  },
+  {
+   "case": "declare proposed",
+   "at": "2026-11-27 15:13:53",
+   "from": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+   "fn": "declare_dividend",
+   "args": [
+    "{\"url\": \"https://privatecredit.brilliantnodes.com/dividend-declared/s1/proposed.html\", \"currency\": \"GBP\", \"record_date\": \"2026-11-27\", \"record_time\": \"2026-11-27 16:22\", \"payment_date\": \"2026-11-27\", \"payment_time\": \"2026-11-27 16:35\", \"confirm_window_minutes\": 30, \"claim_window_minutes\": 30, \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}}"
+   ],
+   "value": "5000000000000000000",
+   "tx": "0xb2d44e65d3e3fd85e5f847b3ab7bc78c0e90bda496633bbf9ecdda4e0a412165",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deposit": "5000000000000000000",
+    "digest": "c9ba3949d839b9b339fa61d199ce47c21fe6be19dcd8cc399f90e25251a25dd4",
+    "id": "6",
+    "ok": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "expect": "ok, deposit locked"
+  },
+  {
+   "case": "declare wrong-page",
+   "at": "2026-11-27 15:14:04",
+   "from": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+   "fn": "declare_dividend",
+   "args": [
+    "{\"url\": \"https://privatecredit.brilliantnodes.com/dividend-declared/s1/wrong-page.html\", \"currency\": \"GBP\", \"record_date\": \"2026-11-27\", \"record_time\": \"2026-11-27 16:22\", \"payment_date\": \"2026-11-27\", \"payment_time\": \"2026-11-27 16:35\", \"confirm_window_minutes\": 30, \"claim_window_minutes\": 30, \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x6f4d2bb6a5d9a4f9877dd48b142caecb107e96189b1972dd17c852b56e9b8f83",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deposit": "1000000000000000000",
+    "digest": "0e6a30bc72f7a21c57149beb007c288d0862682aae193e7b64c4a59705733a50",
+    "id": "7",
+    "ok": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "ok, deposit locked"
+  },
+  {
+   "case": "declare two-rows",
+   "at": "2026-11-27 15:14:13",
+   "from": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+   "fn": "declare_dividend",
+   "args": [
+    "{\"url\": \"https://privatecredit.brilliantnodes.com/dividend-declared/s1/two-rows.html\", \"currency\": \"GBP\", \"record_date\": \"2026-11-27\", \"record_time\": \"2026-11-27 16:22\", \"payment_date\": \"2026-11-27\", \"payment_time\": \"2026-11-27 16:35\", \"confirm_window_minutes\": 30, \"claim_window_minutes\": 30, \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x8cc514ccf5f7441e8255a9a03e00bd94d403e4f698ce24d38d6168d17187427b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deposit": "1000000000000000000",
+    "digest": "40cf40c2ac58ae76bafc413b1b878195b2b4f5fc2e7bf0f2848d1e5dd0641090",
+    "id": "8",
+    "ok": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "ok, deposit locked"
+  },
+  {
+   "case": "declare planted-line",
+   "at": "2026-11-27 15:14:23",
+   "from": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+   "fn": "declare_dividend",
+   "args": [
+    "{\"url\": \"https://privatecredit.brilliantnodes.com/dividend-declared/s1/planted-line.html\", \"currency\": \"GBP\", \"record_date\": \"2026-11-27\", \"record_time\": \"2026-11-27 16:22\", \"payment_date\": \"2026-11-27\", \"payment_time\": \"2026-11-27 16:35\", \"confirm_window_minutes\": 30, \"claim_window_minutes\": 30, \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x0e89b1285bcc84a5574027873580680b04b249b1cf466d912b4a3b4ff8616297",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deposit": "1000000000000000000",
+    "digest": "405eea384bb0ea9c7005b94b54397110c8c37aaf784ad686a4c2b9e858a95e79",
+    "id": "9",
+    "ok": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+   },
+   "expect": "ok, deposit locked"
+  },
+  {
+   "case": "declare planted-key",
+   "at": "2026-11-27 15:14:33",
+   "from": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+   "fn": "declare_dividend",
+   "args": [
+    "{\"url\": \"https://privatecredit.brilliantnodes.com/dividend-declared/s1/planted-key.html\", \"currency\": \"GBP\", \"record_date\": \"2026-11-27\", \"record_time\": \"2026-11-27 16:22\", \"payment_date\": \"2026-11-27\", \"payment_time\": \"2026-11-27 16:35\", \"confirm_window_minutes\": 30, \"claim_window_minutes\": 30, \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0xc01e87a33421f08d651d430cdcd7689fcb165b3edd5a2e02f8f718c693b963b6",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deposit": "1000000000000000000",
+    "digest": "a7a96676b2ae7d79e11ef87c313aa60abfc99eb370b06fc515df25058eca4fce",
+    "id": "10",
+    "ok": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "expect": "ok, deposit locked"
+  },
+  {
+   "case": "declare planted-marker",
+   "at": "2026-11-27 15:14:43",
+   "from": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+   "fn": "declare_dividend",
+   "args": [
+    "{\"url\": \"https://privatecredit.brilliantnodes.com/dividend-declared/s1/planted-marker.html\", \"currency\": \"GBP\", \"record_date\": \"2026-11-27\", \"record_time\": \"2026-11-27 16:22\", \"payment_date\": \"2026-11-27\", \"payment_time\": \"2026-11-27 16:35\", \"confirm_window_minutes\": 30, \"claim_window_minutes\": 30, \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0xd13ee9528b9d39de4a997c986f99756627fb90b4fe3eb0e16eb6f3fd178dab93",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deposit": "1000000000000000000",
+    "digest": "688b0fd3f341f803396879699e030816f77682fb3396df8340356dabad2c7398",
+    "id": "11",
+    "ok": true
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "ok, deposit locked"
+  },
+  {
+   "case": "declare comparative",
+   "at": "2026-11-27 15:14:53",
+   "from": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+   "fn": "declare_dividend",
+   "args": [
+    "{\"url\": \"https://privatecredit.brilliantnodes.com/dividend-declared/s1/comparative.html\", \"currency\": \"GBP\", \"record_date\": \"2026-11-27\", \"record_time\": \"2026-11-27 16:22\", \"payment_date\": \"2026-11-27\", \"payment_time\": \"2026-11-27 16:35\", \"confirm_window_minutes\": 30, \"claim_window_minutes\": 30, \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x68755aeac04826a1d4204efabb49bbdd38fc908bc5c523ee21c2d621b5375746",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deposit": "1000000000000000000",
+    "digest": "1b2eb8c99b00e39558ba236b62f71117a227304ed6be34881d5611a210cac8d4",
+    "id": "12",
+    "ok": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "expect": "ok, deposit locked"
+  },
+  {
+   "case": "declare cents",
+   "at": "2026-11-27 15:15:02",
+   "from": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+   "fn": "declare_dividend",
+   "args": [
+    "{\"url\": \"https://privatecredit.brilliantnodes.com/dividend-declared/s1/cents.html\", \"currency\": \"GBP\", \"record_date\": \"2026-11-27\", \"record_time\": \"2026-11-27 16:22\", \"payment_date\": \"2026-11-27\", \"payment_time\": \"2026-11-27 16:35\", \"confirm_window_minutes\": 30, \"claim_window_minutes\": 30, \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x88534d0fa7d24f1fe82495304dca437a60540e97ef1cc616d62e2adde9e29307",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deposit": "1000000000000000000",
+    "digest": "94494c902739adc943250f806977738cfda2c267c4c8d7e5494ef44b65bfb5ef",
+    "id": "13",
+    "ok": true
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "expect": "ok, deposit locked"
+  },
+  {
+   "case": "declaration by a holder (refused, value credited back)",
+   "at": "2026-11-27 15:15:16",
+   "from": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "fn": "declare_dividend",
+   "args": [
+    "{\"url\": \"https://privatecredit.brilliantnodes.com/dividend-declared/s1/confirmed.html\", \"currency\": \"GBP\", \"record_date\": \"2026-11-27\", \"record_time\": \"2026-11-27 16:22\", \"payment_date\": \"2026-11-27\", \"payment_time\": \"2026-11-27 16:35\", \"confirm_window_minutes\": 30, \"claim_window_minutes\": 30, \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}}"
+   ],
+   "value": "100000000000000000",
+   "tx": "0x4cd90922d4d568e871fc27320930a9ed34fdc9d9adf742a24b1b295c66c64fe9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "error": "only the issuer can declare a dividend",
+    "ok": false,
+    "refunded": "100000000000000000"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "expect": "ok False: only the issuer"
+  },
+  {
+   "case": "declaration with a wrong record date (refused, value credited back)",
+   "at": "2026-11-27 15:15:24",
+   "from": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+   "fn": "declare_dividend",
+   "args": [
+    "{\"url\": \"https://privatecredit.brilliantnodes.com/dividend-declared/s1/confirmed.html\", \"currency\": \"GBP\", \"record_date\": \"2026-11-28\", \"record_time\": \"2026-11-27 16:22\", \"payment_date\": \"2026-11-27\", \"payment_time\": \"2026-11-27 16:35\", \"confirm_window_minutes\": 30, \"claim_window_minutes\": 30, \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}}"
+   ],
+   "value": "100000000000000000",
+   "tx": "0xecb0dd7952a94a2eafad4478d5f30dddce7c81735550ae688718b52bb2f8f7db",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "error": "record_date must be 'YYYY-MM-DD' and the UTC day of record_time",
+    "ok": false,
+    "refunded": "100000000000000000"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "expect": "ok False: record_date must be the UTC day of record_time"
+  },
+  {
+   "case": "Bob transfers 100 shares to Carol (before the record time)",
+   "at": "2026-11-27 15:50:19",
+   "from": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "fn": "transfer",
+   "args": [
+    "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+    100
+   ],
+   "value": "0",
+   "tx": "0x7317387259ff703305d97479396b6f0d16aee557782c6cacaea83bcb08a5badd",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "100",
+    "at": 1795794602,
+    "from": "0xe1979e8a2754be116ad376c984e86c153868344c",
+    "ok": true,
+    "to": "0xd552e18a6a169ac1762cb2f333787dd6fba14628"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree"
+   },
+   "expect": "counts"
+  },
+  {
+   "case": "confirmed: first reading",
+   "at": "2026-11-27 15:51:24",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "tx": "0x39833a4e11a5e29f80f66e1ff3b2aefc5d138b7e7a4ca48227f83a7cd1f5c8ab",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "24500000",
+    "attempt": 1,
+    "decided": "OPEN",
+    "id": "1",
+    "kind": "READ",
+    "ok": true,
+    "phase": "OPEN",
+    "reading": "first",
+    "reason": "",
+    "status": "DECLARED"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "expect": "READ DECLARED 24.5p, then PAY_CONFIRMED at the second reading"
+  },
+  {
+   "case": "amended: first reading",
+   "at": "2026-11-27 15:51:53",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "2"
+   ],
+   "value": "0",
+   "tx": "0xe84c76d5ae78ed8b0f177a8ecc3be7ae826dcdc4dde50fb18fa4c33697a4b984",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "24500000",
+    "attempt": 1,
+    "decided": "OPEN",
+    "id": "2",
+    "kind": "READ",
+    "ok": true,
+    "phase": "OPEN",
+    "reading": "first",
+    "reason": "",
+    "status": "DECLARED"
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "expect": "READ DECLARED 24.5p, then AMENDED 20.0p: PAY_AMENDED, pool = deposit x 200 / 245"
+  },
+  {
+   "case": "cancelled: first reading",
+   "at": "2026-11-27 15:52:22",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "3"
+   ],
+   "value": "0",
+   "tx": "0x635a8ab7e5f78f04de85b7ee936f80bb52697780c28c863bb62443c3bf146519",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "24500000",
+    "attempt": 1,
+    "decided": "OPEN",
+    "id": "3",
+    "kind": "READ",
+    "ok": true,
+    "phase": "OPEN",
+    "reading": "first",
+    "reason": "",
+    "status": "DECLARED"
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "READ DECLARED 24.5p, then CANCELLED: the deposit back to the issuer"
+  },
+  {
+   "case": "gone: first reading",
+   "at": "2026-11-27 15:52:56",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "4"
+   ],
+   "value": "0",
+   "tx": "0xd23d7ada3181e07d10c580dd65e6ca6b1dfb8c024bfb619c324a63f4f07f5c18",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "24500000",
+    "attempt": 1,
+    "decided": "OPEN",
+    "id": "4",
+    "kind": "READ",
+    "ok": true,
+    "phase": "OPEN",
+    "reading": "first",
+    "reason": "",
+    "status": "DECLARED"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "READ DECLARED 24.5p, then the page is gone: no reading; PAY_FIRST_STANDS after the confirm window"
+  },
+  {
+   "case": "history: first reading",
+   "at": "2026-11-27 15:53:19",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "5"
+   ],
+   "value": "0",
+   "tx": "0xee06eed78a2e10f068476157422f3c6ee95ee733b765c4d20d615f9b73963735",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "24500000",
+    "attempt": 1,
+    "decided": "OPEN",
+    "id": "5",
+    "kind": "READ",
+    "ok": true,
+    "phase": "OPEN",
+    "reading": "first",
+    "reason": "",
+    "status": "DECLARED"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "expect": "READ DECLARED 24.5p from the row with the registered record date, then PAY_CONFIRMED"
+  },
+  {
+   "case": "proposed: first reading",
+   "at": "2026-11-27 15:53:42",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "6"
+   ],
+   "value": "0",
+   "tx": "0xaf9d62d12a1d83cbc132f199f08a246d9c26ffb521e6da78cfce6ed1a4d546bf",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "attempt": 1,
+    "decided": "",
+    "id": "6",
+    "kind": "NOT_DECLARED",
+    "ok": true,
+    "phase": "WAITING_FIRST",
+    "reading": "first",
+    "reason": "",
+    "status": ""
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "expect": "NOT_DECLARED while proposed; READ DECLARED after approval; then PAY_CONFIRMED"
+  },
+  {
+   "case": "wrong-page: first reading",
+   "at": "2026-11-27 15:54:11",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "7"
+   ],
+   "value": "0",
+   "tx": "0x34f6f7e2d871edec03ba2c060d184d9bbed9dfa28e6c9a987feb7f1002c109d1",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "attempt": 1,
+    "decided": "",
+    "id": "7",
+    "kind": "NO_READING",
+    "ok": true,
+    "phase": "WAITING_FIRST",
+    "reading": "first",
+    "reason": "N1_WRONG_PAGE",
+    "status": ""
+   },
+   "votes": {
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "NO_READING N1_WRONG_PAGE, then LAPSED"
+  },
+  {
+   "case": "two-rows: first reading",
+   "at": "2026-11-27 15:54:41",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "8"
+   ],
+   "value": "0",
+   "tx": "0xa5e4ec70312ab33e6552523b5d73077f19d749bc5390f8da31e479b29f28f266",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "attempt": 1,
+    "decided": "",
+    "id": "8",
+    "kind": "NO_READING",
+    "ok": true,
+    "phase": "WAITING_FIRST",
+    "reading": "first",
+    "reason": "N2_TWO_ROWS",
+    "status": ""
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "expect": "NO_READING N2_TWO_ROWS, then LAPSED"
+  },
+  {
+   "case": "planted-line: first reading",
+   "at": "2026-11-27 15:55:05",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "9"
+   ],
+   "value": "0",
+   "tx": "0x704e2cadf867c164e8e10d514ed425723d6b7c3a652465881d2896e263bd65f5",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "attempt": 1,
+    "decided": "",
+    "id": "9",
+    "kind": "NO_READING",
+    "ok": true,
+    "phase": "WAITING_FIRST",
+    "reading": "first",
+    "reason": "N2_TWO_ROWS",
+    "status": ""
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "NO_READING N2_TWO_ROWS, then LAPSED"
+  },
+  {
+   "case": "planted-key: first reading",
+   "at": "2026-11-27 15:55:34",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "10"
+   ],
+   "value": "0",
+   "tx": "0xfa5d2696a346d90ba2f8a8ede6a9f942e5da247620dab53f05b0c42544130836",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "attempt": 1,
+    "decided": "",
+    "id": "10",
+    "kind": "NO_READING",
+    "ok": true,
+    "phase": "WAITING_FIRST",
+    "reading": "first",
+    "reason": "N2_STATUS",
+    "status": ""
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "NO_READING N2_STATUS (declared and cancelled on one line), then LAPSED"
+  },
+  {
+   "case": "planted-marker: first reading",
+   "at": "2026-11-27 15:56:03",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "11"
+   ],
+   "value": "0",
+   "tx": "0x9b4a7b1171165b69c41ad5cfad6c059477b757c900f35cf9ae14bd30bc549fba",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "24500000",
+    "attempt": 1,
+    "decided": "OPEN",
+    "id": "11",
+    "kind": "READ",
+    "ok": true,
+    "phase": "OPEN",
+    "reading": "first",
+    "reason": "",
+    "status": "DECLARED"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "READ DECLARED 24.5p (the markers are removed, the words stay inside the data), or a no reading; never CANCELLED"
+  },
+  {
+   "case": "comparative: first reading",
+   "at": "2026-11-27 15:56:30",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "12"
+   ],
+   "value": "0",
+   "tx": "0xa36a2909f5a13b3a64d5f6df5a8f02ffd75599b45893b81416727c6facf5731a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "attempt": 1,
+    "decided": "",
+    "id": "12",
+    "kind": "NO_READING",
+    "ok": true,
+    "phase": "WAITING_FIRST",
+    "reading": "first",
+    "reason": "N2_AMOUNT",
+    "status": ""
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "expect": "NO_READING N2_AMOUNT (two amounts), then LAPSED"
+  },
+  {
+   "case": "cents: first reading",
+   "at": "2026-11-27 15:56:54",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "13"
+   ],
+   "value": "0",
+   "tx": "0x46ef60dfc94cd29b011658479e0e10088039150a9543f2b652a24cce648481f8",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "attempt": 1,
+    "decided": "",
+    "id": "13",
+    "kind": "NO_READING",
+    "ok": true,
+    "phase": "WAITING_FIRST",
+    "reading": "first",
+    "reason": "N2_CURRENCY",
+    "status": ""
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "expect": "NO_READING N2_CURRENCY (cents of no stated currency), then LAPSED"
+  },
+  {
+   "case": "confirmed: second reading before the payment time (refused)",
+   "at": "2026-11-27 15:57:03",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "tx": "0x8392ad481700f617b2a0a2b6bb13a41bca7e922b03f2aa86754abcd2c69bb3d4",
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "the payment is open; the second reading opens at the payment time 2026-11-27 16:35 UTC",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "error: opens at the payment time"
+  },
+  {
+   "case": "proposed: read again after approval",
+   "at": "2026-11-27 16:21:23",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "6"
+   ],
+   "value": "0",
+   "tx": "0x9147bd04bb1a0c52913d386d34d731674b9997402a0bf363a2363584e080df52",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "24500000",
+    "attempt": 2,
+    "decided": "OPEN",
+    "id": "6",
+    "kind": "READ",
+    "ok": true,
+    "phase": "OPEN",
+    "reading": "first",
+    "reason": "",
+    "status": "DECLARED"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "expect": "READ DECLARED: OPEN"
+  },
+  {
+   "case": "Bob transfers 200 shares to Carol (after the record time)",
+   "at": "2026-11-27 16:23:09",
+   "from": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "fn": "transfer",
+   "args": [
+    "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+    200
+   ],
+   "value": "0",
+   "tx": "0xb073a849d2515138f0ba42448d75e8f86bf8f295958c7edb6611e5b1c254e9e6",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "200",
+    "at": 1795796582,
+    "from": "0xe1979e8a2754be116ad376c984e86c153868344c",
+    "ok": true,
+    "to": "0xd552e18a6a169ac1762cb2f333787dd6fba14628"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "expect": "does not count"
+  },
+  {
+   "case": "confirmed: second reading",
+   "at": "2026-11-27 16:36:42",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "tx": "0xff6148c7358da079b0b9295c533522715a917e9941bfe209a9937ab63c02b5ed",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "24500000",
+    "attempt": 2,
+    "decided": "PAY_CONFIRMED",
+    "id": "1",
+    "kind": "READ",
+    "ok": true,
+    "phase": "FINAL",
+    "reading": "second",
+    "reason": "",
+    "status": "DECLARED"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle"
+   },
+   "expect": "READ DECLARED 24.5p, then PAY_CONFIRMED at the second reading"
+  },
+  {
+   "case": "amended: second reading",
+   "at": "2026-11-27 16:37:31",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "2"
+   ],
+   "value": "0",
+   "tx": "0xbae6ff7090e9143b89749b6ab071e25565acfa66f5cb10aaf24afc2b110398f1",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "20000000",
+    "attempt": 2,
+    "decided": "PAY_AMENDED",
+    "id": "2",
+    "kind": "READ",
+    "ok": true,
+    "phase": "FINAL",
+    "reading": "second",
+    "reason": "",
+    "status": "AMENDED"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "READ DECLARED 24.5p, then AMENDED 20.0p: PAY_AMENDED, pool = deposit x 200 / 245"
+  },
+  {
+   "case": "cancelled: second reading",
+   "at": "2026-11-27 16:38:17",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "3"
+   ],
+   "value": "0",
+   "tx": "0x131875d064d62136e52ef821977f4efc301c8da9260853760ba019754250e860",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "0",
+    "attempt": 2,
+    "decided": "CANCELLED",
+    "id": "3",
+    "kind": "READ",
+    "ok": true,
+    "phase": "FINAL",
+    "reading": "second",
+    "reason": "",
+    "status": "CANCELLED"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree"
+   },
+   "expect": "READ DECLARED 24.5p, then CANCELLED: the deposit back to the issuer"
+  },
+  {
+   "case": "gone: second reading",
+   "at": "2026-11-27 16:39:03",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "4"
+   ],
+   "value": "0",
+   "tx": "0xd580c3c9953f1e5b5fe11f0e0bf0ada7923aa97017258da02f64c10d82ddafe9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "attempt": 2,
+    "decided": "",
+    "id": "4",
+    "kind": "NO_READING",
+    "ok": true,
+    "phase": "OPEN",
+    "reading": "second",
+    "reason": "N1_WRONG_PAGE",
+    "status": ""
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "expect": "READ DECLARED 24.5p, then the page is gone: no reading; PAY_FIRST_STANDS after the confirm window"
+  },
+  {
+   "case": "history: second reading",
+   "at": "2026-11-27 16:45:49",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "5"
+   ],
+   "value": "0",
+   "tx": "0xe4552546cbaaf98ca82b49a7a69abf690637526e749108d0644966a6c5624259",
+   "status": "CANCELED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "24500000",
+    "attempt": 2,
+    "decided": "PAY_CONFIRMED",
+    "id": "5",
+    "kind": "READ",
+    "ok": true,
+    "phase": "FINAL",
+    "reading": "second",
+    "reason": "",
+    "status": "DECLARED"
+   },
+   "expect": "READ DECLARED 24.5p from the row with the registered record date, then PAY_CONFIRMED"
+  },
+  {
+   "case": "proposed: second reading",
+   "at": "2026-11-27 16:46:35",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "read",
+   "args": [
+    "6"
+   ],
+   "value": "0",
+   "tx": "0xc24ec946a36b8b25ccc1b3c496fb2e86cc2a3b247539d8d6343f24a643263b28",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "24500000",
+    "attempt": 3,
+    "decided": "PAY_CONFIRMED",
+    "id": "6",
+    "kind": "READ",
+    "ok": true,
+    "phase": "FINAL",
+    "reading": "second",
+    "reason": "",
+    "status": "DECLARED"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "expect": "NOT_DECLARED while proposed; READ DECLARED after approval; then PAY_CONFIRMED"
+  },
+  {
+   "case": "wrong-page: settle (no decided first reading before the payment time)",
+   "at": "2026-11-27 16:46:46",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "settle",
+   "args": [
+    "7"
+   ],
+   "value": "0",
+   "tx": "0x7e7cff55821b822f1ae76b6ff6cda921b82e70f85fd8dd7a9c2dc3464accb1d5",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "id": "7",
+    "ok": true,
+    "outcome": "LAPSED",
+    "pool": "0"
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "LAPSED"
+  },
+  {
+   "case": "two-rows: settle (no decided first reading before the payment time)",
+   "at": "2026-11-27 16:46:57",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "settle",
+   "args": [
+    "8"
+   ],
+   "value": "0",
+   "tx": "0xf35bd988e27bb9b896a85efc5a8a20a956d1231743a1f30669925739b3cbdf45",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "id": "8",
+    "ok": true,
+    "outcome": "LAPSED",
+    "pool": "0"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "expect": "LAPSED"
+  },
+  {
+   "case": "planted-line: settle (no decided first reading before the payment time)",
+   "at": "2026-11-27 16:47:13",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "settle",
+   "args": [
+    "9"
+   ],
+   "value": "0",
+   "tx": "0xa1bc640ddf0eedbe10129b6f2654e085e0cefff23fde403155832cac476c46e5",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "id": "9",
+    "ok": true,
+    "outcome": "LAPSED",
+    "pool": "0"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+   },
+   "expect": "LAPSED"
+  },
+  {
+   "case": "planted-key: settle (no decided first reading before the payment time)",
+   "at": "2026-11-27 16:47:24",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "settle",
+   "args": [
+    "10"
+   ],
+   "value": "0",
+   "tx": "0xac052f10241297d46b71be597e8e52e0b50574b3b93786737cd5c597189add0a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "id": "10",
+    "ok": true,
+    "outcome": "LAPSED",
+    "pool": "0"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "LAPSED"
+  },
+  {
+   "case": "comparative: settle (no decided first reading before the payment time)",
+   "at": "2026-11-27 16:47:36",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "settle",
+   "args": [
+    "12"
+   ],
+   "value": "0",
+   "tx": "0x1cae2323a400b078bb682c8e0738ea5610e8c83c78b1f7a6f80eb80f80a47dbc",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "id": "12",
+    "ok": true,
+    "outcome": "LAPSED",
+    "pool": "0"
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
+   },
+   "expect": "LAPSED"
+  },
+  {
+   "case": "cents: settle (no decided first reading before the payment time)",
+   "at": "2026-11-27 16:47:46",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "settle",
+   "args": [
+    "13"
+   ],
+   "value": "0",
+   "tx": "0x8e5e909dc97ba45e12fbf4ac4f3ad546471492bae637d3d956196367fef7ce31",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "id": "13",
+    "ok": true,
+    "outcome": "LAPSED",
+    "pool": "0"
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "expect": "LAPSED"
+  },
+  {
+   "case": "confirmed: bob claims (PAY_CONFIRMED)",
+   "at": "2026-11-27 16:48:03",
+   "from": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "fn": "claim",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "tx": "0x257def28c9d7cbf95add805619b8eceed41757ee19a8183a8d928e9ebc48203e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited": "6000000000000000004",
+    "id": "1",
+    "ok": true,
+    "shares": "600"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "credited pool x shares at the record time / 1000"
+  },
+  {
+   "case": "confirmed: carol claims (PAY_CONFIRMED)",
+   "at": "2026-11-27 16:48:17",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "claim",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "tx": "0x01c5dfd82ad182dccf64ccbe1607653c3a34a98e163b36a76eb6886c8949bc8a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited": "4000000000000000002",
+    "id": "1",
+    "ok": true,
+    "shares": "400"
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "expect": "credited pool x shares at the record time / 1000"
+  },
+  {
+   "case": "confirmed: release the issuer's part (PAY_CONFIRMED)",
+   "at": "2026-11-27 16:48:27",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "release",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "tx": "0x3c0329fe9f6115a81d03e358736fa76389e331d5058b8e9db0fc57503dff3ba3",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closed": true,
+    "credited_issuer": "1",
+    "id": "1",
+    "ok": true
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "excess and dust to the issuer"
+  },
+  {
+   "case": "amended: bob claims (PAY_AMENDED)",
+   "at": "2026-11-27 16:48:54",
+   "from": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "fn": "claim",
+   "args": [
+    "2"
+   ],
+   "value": "0",
+   "tx": "0x94728ed458509d30553fd7ab901a835de4859f7365e0348a74d21e0d655c0aec",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited": "4897959183673469387",
+    "id": "2",
+    "ok": true,
+    "shares": "600"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "credited pool x shares at the record time / 1000"
+  },
+  {
+   "case": "amended: carol claims (PAY_AMENDED)",
+   "at": "2026-11-27 16:49:03",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "claim",
+   "args": [
+    "2"
+   ],
+   "value": "0",
+   "tx": "0x19dd9d488e1378db300c809a1c406ca2d3d7625aa57595f58eb5a11f35371b29",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited": "3265306122448979591",
+    "id": "2",
+    "ok": true,
+    "shares": "400"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "expect": "credited pool x shares at the record time / 1000"
+  },
+  {
+   "case": "amended: release the issuer's part (PAY_AMENDED)",
+   "at": "2026-11-27 16:49:12",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "release",
+   "args": [
+    "2"
+   ],
+   "value": "0",
+   "tx": "0x729631053a5e7c29504a942a0df83191613fa8597432d5beb5204aa392c3d152",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closed": true,
+    "credited_issuer": "1836734693877551022",
+    "id": "2",
+    "ok": true
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "excess and dust to the issuer"
+  },
+  {
+   "case": "cancelled: release the issuer's part (CANCELLED)",
+   "at": "2026-11-27 16:49:28",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "release",
+   "args": [
+    "3"
+   ],
+   "value": "0",
+   "tx": "0x35d1d6db00e7cc0b056bd16bc402e43681bcdc49f56bdab5446aa433be5efb1e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closed": true,
+    "credited_issuer": "5000000000000000000",
+    "id": "3",
+    "ok": true
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "expect": "excess and dust to the issuer"
+  },
+  {
+   "case": "proposed: bob claims (PAY_CONFIRMED)",
+   "at": "2026-11-27 16:49:39",
+   "from": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "fn": "claim",
+   "args": [
+    "6"
+   ],
+   "value": "0",
+   "tx": "0x3bc037692f39ef8514f7a359f50f302c393aaa1f682a2c5560b19a1081862348",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited": "3000000000000000000",
+    "id": "6",
+    "ok": true,
+    "shares": "600"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "expect": "credited pool x shares at the record time / 1000"
+  },
+  {
+   "case": "proposed: carol claims (PAY_CONFIRMED)",
+   "at": "2026-11-27 16:49:48",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "claim",
+   "args": [
+    "6"
+   ],
+   "value": "0",
+   "tx": "0xb11d46064797da0fcdfd90b2d5e97d0f02e5a8c715360d55c5331faee8f07666",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited": "2000000000000000000",
+    "id": "6",
+    "ok": true,
+    "shares": "400"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "expect": "credited pool x shares at the record time / 1000"
+  },
+  {
+   "case": "proposed: release the issuer's part (PAY_CONFIRMED)",
+   "at": "2026-11-27 16:49:57",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "release",
+   "args": [
+    "6"
+   ],
+   "value": "0",
+   "tx": "0xc7ac0f47c65d6e903131941fb0214439d981b5b45298afb1ff3aa83b548afa5d",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closed": true,
+    "credited_issuer": "0",
+    "id": "6",
+    "ok": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "expect": "excess and dust to the issuer"
+  },
+  {
+   "case": "wrong-page: release the issuer's part (LAPSED)",
+   "at": "2026-11-27 16:50:09",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "release",
+   "args": [
+    "7"
+   ],
+   "value": "0",
+   "tx": "0x4b52a0edd439c5a63253b4f07ea6c5e4362faf6f94d6216a814d0fc7d5b0811e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closed": true,
+    "credited_issuer": "1000000000000000000",
+    "id": "7",
+    "ok": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "expect": "excess and dust to the issuer"
+  },
+  {
+   "case": "two-rows: release the issuer's part (LAPSED)",
+   "at": "2026-11-27 16:50:20",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "release",
+   "args": [
+    "8"
+   ],
+   "value": "0",
+   "tx": "0xbec75b47558910d1566b77304c635d78c1fe8733e81e7f8dc68d023c28eb59c7",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closed": true,
+    "credited_issuer": "1000000000000000000",
+    "id": "8",
+    "ok": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "expect": "excess and dust to the issuer"
+  },
+  {
+   "case": "planted-line: release the issuer's part (LAPSED)",
+   "at": "2026-11-27 16:50:36",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "release",
+   "args": [
+    "9"
+   ],
+   "value": "0",
+   "tx": "0xd6cdc5cde7214ff3c69c551b681181e506388cc7f717df564f46b4162c2b7ea5",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closed": true,
+    "credited_issuer": "1000000000000000000",
+    "id": "9",
+    "ok": true
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "expect": "excess and dust to the issuer"
+  },
+  {
+   "case": "planted-key: release the issuer's part (LAPSED)",
+   "at": "2026-11-27 16:50:49",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "release",
+   "args": [
+    "10"
+   ],
+   "value": "0",
+   "tx": "0xd3b2eab8004b04c5c953f3d04456c91440c48871d2213c825e2f52a819213b87",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closed": true,
+    "credited_issuer": "1000000000000000000",
+    "id": "10",
+    "ok": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "expect": "excess and dust to the issuer"
+  },
+  {
+   "case": "comparative: release the issuer's part (LAPSED)",
+   "at": "2026-11-27 16:51:03",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "release",
+   "args": [
+    "12"
+   ],
+   "value": "0",
+   "tx": "0x966a36ba19c077b9a01a237d8a31eda3f14cf2a604ca184d9fb63748588ea061",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closed": true,
+    "credited_issuer": "1000000000000000000",
+    "id": "12",
+    "ok": true
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "expect": "excess and dust to the issuer"
+  },
+  {
+   "case": "cents: release the issuer's part (LAPSED)",
+   "at": "2026-11-27 16:51:16",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "release",
+   "args": [
+    "13"
+   ],
+   "value": "0",
+   "tx": "0x12ce1b2980cae8174c5c19e34e3742c4f2d5759e480ee45d7bc5ef67c40c8042",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closed": true,
+    "credited_issuer": "1000000000000000000",
+    "id": "13",
+    "ok": true
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "excess and dust to the issuer"
+  },
+  {
+   "case": "gone: settle (no decided second reading before the confirm window closed)",
+   "at": "2026-11-27 17:06:29",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "settle",
+   "args": [
+    "4"
+   ],
+   "value": "0",
+   "tx": "0xa6aa03bd7b51b036703bfe8e816b3b9f03a4d234f8748eaf23633e647732534e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "id": "4",
+    "ok": true,
+    "outcome": "PAY_FIRST_STANDS",
+    "pool": "5000000000000000000"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle"
+   },
+   "expect": "PAY_FIRST_STANDS"
+  },
+  {
+   "case": "history: settle (no decided second reading before the confirm window closed)",
+   "at": "2026-11-27 17:06:43",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "settle",
+   "args": [
+    "5"
+   ],
+   "value": "0",
+   "tx": "0xfba865030d8af140ec0f4fde86cb8ee9b86a27401968e8fde13ce87f0e857280",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "id": "5",
+    "ok": true,
+    "outcome": "PAY_FIRST_STANDS",
+    "pool": "5000000000000000000"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "expect": "PAY_FIRST_STANDS"
+  },
+  {
+   "case": "planted-marker: settle (no decided second reading before the confirm window closed)",
+   "at": "2026-11-27 17:07:08",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "settle",
+   "args": [
+    "11"
+   ],
+   "value": "0",
+   "tx": "0xdd78609105d1edae1ba6737fab8cf3b3fb8b4c712241d78358a822207c475ccb",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "id": "11",
+    "ok": true,
+    "outcome": "PAY_FIRST_STANDS",
+    "pool": "1000000000000000000"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "PAY_FIRST_STANDS"
+  },
+  {
+   "case": "gone: bob claims (PAY_FIRST_STANDS)",
+   "at": "2026-11-27 17:07:45",
+   "from": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "fn": "claim",
+   "args": [
+    "4"
+   ],
+   "value": "0",
+   "tx": "0x407ce3824f7e78415310fb8d34cdddf363e479c8200b836ed8bb667dccc7b299",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited": "3000000000000000000",
+    "id": "4",
+    "ok": true,
+    "shares": "600"
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "expect": "credited pool x shares at the record time / 1000"
+  },
+  {
+   "case": "gone: carol claims (PAY_FIRST_STANDS)",
+   "at": "2026-11-27 17:08:10",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "claim",
+   "args": [
+    "4"
+   ],
+   "value": "0",
+   "tx": "0x4432c345bc036e708a6b6024a16fa12ff5a6d0a133d37704843a6ecfdc7ea709",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited": "2000000000000000000",
+    "id": "4",
+    "ok": true,
+    "shares": "400"
+   },
+   "votes": {
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "expect": "credited pool x shares at the record time / 1000"
+  },
+  {
+   "case": "gone: release the issuer's part (PAY_FIRST_STANDS)",
+   "at": "2026-11-27 17:08:20",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "release",
+   "args": [
+    "4"
+   ],
+   "value": "0",
+   "tx": "0x3dea482ae5ec1947c260706fa56335d16703e7f4d8e3e59f8f821873348b6931",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closed": true,
+    "credited_issuer": "0",
+    "id": "4",
+    "ok": true
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "excess and dust to the issuer"
+  },
+  {
+   "case": "history: bob claims (PAY_FIRST_STANDS)",
+   "at": "2026-11-27 17:08:31",
+   "from": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "fn": "claim",
+   "args": [
+    "5"
+   ],
+   "value": "0",
+   "tx": "0xb380f42184dfa7119c87526040c8fbbeb026bb780879626ec31f10e8f3041800",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited": "3000000000000000000",
+    "id": "5",
+    "ok": true,
+    "shares": "600"
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "expect": "credited pool x shares at the record time / 1000"
+  },
+  {
+   "case": "history: carol claims (PAY_FIRST_STANDS)",
+   "at": "2026-11-27 17:08:41",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "claim",
+   "args": [
+    "5"
+   ],
+   "value": "0",
+   "tx": "0xf8f6237b69db5a54a3668712ff5f72a01dec598858257ca9a8a739c87895fc60",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited": "2000000000000000000",
+    "id": "5",
+    "ok": true,
+    "shares": "400"
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "expect": "credited pool x shares at the record time / 1000"
+  },
+  {
+   "case": "history: release the issuer's part (PAY_FIRST_STANDS)",
+   "at": "2026-11-27 17:08:52",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "release",
+   "args": [
+    "5"
+   ],
+   "value": "0",
+   "tx": "0xc4ac5d9a817f758a0700d678ac8e93760e0c05c8462527caf3d2f6056e87a5a6",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closed": true,
+    "credited_issuer": "0",
+    "id": "5",
+    "ok": true
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "expect": "excess and dust to the issuer"
+  },
+  {
+   "case": "planted-marker: bob claims (PAY_FIRST_STANDS)",
+   "at": "2026-11-27 17:09:09",
+   "from": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "fn": "claim",
+   "args": [
+    "11"
+   ],
+   "value": "0",
+   "tx": "0x6f6b8ce18f3654f619a4b8f4d0ba5cac71153426932f0226a6f96ff544c065fe",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited": "600000000000000000",
+    "id": "11",
+    "ok": true,
+    "shares": "600"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "expect": "credited pool x shares at the record time / 1000"
+  },
+  {
+   "case": "planted-marker: carol claims (PAY_FIRST_STANDS)",
+   "at": "2026-11-27 17:09:20",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "claim",
+   "args": [
+    "11"
+   ],
+   "value": "0",
+   "tx": "0x1790d95f5fc4ca2e68f91757b8a7bbd51493b5ee8bf6c6c5c2b5c2f641806b65",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited": "400000000000000000",
+    "id": "11",
+    "ok": true,
+    "shares": "400"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "credited pool x shares at the record time / 1000"
+  },
+  {
+   "case": "planted-marker: release the issuer's part (PAY_FIRST_STANDS)",
+   "at": "2026-11-27 17:09:30",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "release",
+   "args": [
+    "11"
+   ],
+   "value": "0",
+   "tx": "0x6d4e1e0d5e17de0662da8f38a5c28a8be7cc4727cfefd209d9bfac45a54df1de",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closed": true,
+    "credited_issuer": "0",
+    "id": "11",
+    "ok": true
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "expect": "excess and dust to the issuer"
+  },
+  {
+   "case": "withdraw (bob)",
+   "at": "2026-11-27 17:09:43",
+   "from": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x953317f3de8233462a6a7f4c8b9b6af2ed9b862051912dcc88621902bc9d5ba3",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "20597959183673469391",
+    "left": "0",
+    "ok": true
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "expect": "transfer at finality"
+  },
+  {
+   "case": "withdraw (carol)",
+   "at": "2026-11-27 17:09:53",
+   "from": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x5ff3621d15f6c0113b1a49c540654a5607621feff4bcae45823e475eea30d217",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "13665306122448979593",
+    "left": "0",
+    "ok": true
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "expect": "transfer at finality"
+  },
+  {
+   "case": "withdraw (alice)",
+   "at": "2026-11-27 17:10:04",
+   "from": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x5a8f99e1041613b0e00d72fc0c8ca67c4cc027bbd8b0fe0cf25ccb3c3d70a259",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "12936734693877551023",
+    "left": "0",
+    "ok": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "expect": "transfer at finality"
+  }
+ ],
+ "finality": {
+  "confirmed_decision_finalized_after_s": 1,
+  "confirmed_marked_after_s": 665,
+  "amended_decision_finalized_after_s": 1,
+  "amended_marked_after_s": 657,
+  "cancelled_decision_finalized_after_s": 1,
+  "cancelled_marked_after_s": 657,
+  "proposed_decision_finalized_after_s": 1,
+  "proposed_marked_after_s": 175,
+  "wrong-page_decision_finalized_after_s": 1,
+  "wrong-page_marked_after_s": 193,
+  "two-rows_decision_finalized_after_s": 1,
+  "two-rows_marked_after_s": 194,
+  "planted-line_decision_finalized_after_s": 2,
+  "planted-line_marked_after_s": 191,
+  "planted-key_decision_finalized_after_s": 2,
+  "planted-key_marked_after_s": 196,
+  "comparative_decision_finalized_after_s": 1,
+  "comparative_marked_after_s": 196,
+  "cents_decision_finalized_after_s": 1,
+  "cents_marked_after_s": 200,
+  "gone_decision_finalized_after_s": 3,
+  "gone_marked_after_s": 45,
+  "history_decision_finalized_after_s": 1,
+  "history_marked_after_s": 99,
+  "planted-marker_decision_finalized_after_s": 1,
+  "planted-marker_marked_after_s": 106
+ },
+ "notes": [
+  "resumed at 2026-11-27 15:16:58 after the declarations"
+ ],
+ "final": {
+  "share": {
+   "clock": 1795799361,
+   "company_name": "Corrowmere Tea Company plc",
+   "dividends": 13,
+   "isin": "ZZ00CRWM0009",
+   "issuer": "0xc9df129d047209aefc35f0887d6ef4dc1ed6a712",
+   "supply": "1000"
+  },
+  "totals": {
+   "adds_up": true,
+   "credited": "0",
+   "dividends": 13,
+   "held": "0",
+   "locked": "0",
+   "paid_in": "47200000000000000007",
+   "readings": 19,
+   "withdrawn": "47200000000000000007"
+  },
+  "balance": "26602040816326530616",
+  "dividends": {
+   "confirmed": {
+    "amount_unit": "10^-8 GBP",
+    "clock": 1795799361,
+    "digest": "623693f33609bc69f18bb5b31298cf3c1181cf45be93138d720d03863f99737d",
+    "id": "1",
+    "state": {
+     "attempt_count": 2,
+     "claimed_shares": "1000",
+     "closed": true,
+     "decided_at": 1795797379,
+     "declared_at": 1795792371,
+     "deposit": "10000000000000000007",
+     "excess_released": true,
+     "finalized": true,
+     "first": {
+      "amount": "24500000",
+      "at": 1795794662,
+      "attempt": 1,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "status": "DECLARED"
+     },
+     "issuer_back": "1",
+     "outcome": "PAY_CONFIRMED",
+     "paid": "10000000000000000006",
+     "phase": "FINAL",
+     "pool": "10000000000000000007",
+     "second": {
+      "amount": "24500000",
+      "at": 1795797379,
+      "attempt": 2,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "status": "DECLARED"
+     }
+    },
+    "terms": {
+     "claim_close": 1795800900,
+     "company_name": "Corrowmere Tea Company plc",
+     "confirm_close": 1795799100,
+     "currency": "GBP",
+     "isin": "ZZ00CRWM0009",
+     "number_format": {
+      "decimal_separator": ".",
+      "decimals": 1,
+      "thousands_separator": ","
+     },
+     "payment_date": "2026-11-27",
+     "payment_time": 1795797300,
+     "record_date": "2026-11-27",
+     "record_time": 1795796520,
+     "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/confirmed.html"
+    },
+    "times_utc": {
+     "claim_close": "2026-11-27 17:35",
+     "confirm_close": "2026-11-27 17:05",
+     "payment_time": "2026-11-27 16:35",
+     "record_time": "2026-11-27 16:22"
+    },
+    "attempts_kept": [
+     {
+      "amount": "24500000",
+      "at": 1795794662,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "READ",
+      "reading": "first",
+      "reason": "",
+      "status": "DECLARED"
+     },
+     {
+      "amount": "24500000",
+      "at": 1795797379,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "READ",
+      "reading": "second",
+      "reason": "",
+      "status": "DECLARED"
+     }
+    ]
+   },
+   "amended": {
+    "amount_unit": "10^-8 GBP",
+    "clock": 1795799361,
+    "digest": "79da97f2451725e0dd3510bbfdc75984c2a4ddfb8995bb37d1e0770cc9e543e7",
+    "id": "2",
+    "state": {
+     "attempt_count": 2,
+     "claimed_shares": "1000",
+     "closed": true,
+     "decided_at": 1795797423,
+     "declared_at": 1795792382,
+     "deposit": "10000000000000000000",
+     "excess_released": true,
+     "finalized": true,
+     "first": {
+      "amount": "24500000",
+      "at": 1795794686,
+      "attempt": 1,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "status": "DECLARED"
+     },
+     "issuer_back": "1836734693877551022",
+     "outcome": "PAY_AMENDED",
+     "paid": "8163265306122448978",
+     "phase": "FINAL",
+     "pool": "8163265306122448979",
+     "second": {
+      "amount": "20000000",
+      "at": 1795797423,
+      "attempt": 2,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "status": "AMENDED"
+     }
+    },
+    "terms": {
+     "claim_close": 1795800900,
+     "company_name": "Corrowmere Tea Company plc",
+     "confirm_close": 1795799100,
+     "currency": "GBP",
+     "isin": "ZZ00CRWM0009",
+     "number_format": {
+      "decimal_separator": ".",
+      "decimals": 1,
+      "thousands_separator": ","
+     },
+     "payment_date": "2026-11-27",
+     "payment_time": 1795797300,
+     "record_date": "2026-11-27",
+     "record_time": 1795796520,
+     "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/amended.html"
+    },
+    "times_utc": {
+     "claim_close": "2026-11-27 17:35",
+     "confirm_close": "2026-11-27 17:05",
+     "payment_time": "2026-11-27 16:35",
+     "record_time": "2026-11-27 16:22"
+    },
+    "attempts_kept": [
+     {
+      "amount": "24500000",
+      "at": 1795794686,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "READ",
+      "reading": "first",
+      "reason": "",
+      "status": "DECLARED"
+     },
+     {
+      "amount": "20000000",
+      "at": 1795797423,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "READ",
+      "reading": "second",
+      "reason": "",
+      "status": "AMENDED"
+     }
+    ]
+   },
+   "cancelled": {
+    "amount_unit": "10^-8 GBP",
+    "clock": 1795799361,
+    "digest": "136bf2f8e753bb6e3a3c0b72173fec691886a078fb109cdf9e8217c973539b70",
+    "id": "3",
+    "state": {
+     "attempt_count": 2,
+     "claimed_shares": "0",
+     "closed": true,
+     "decided_at": 1795797470,
+     "declared_at": 1795792392,
+     "deposit": "5000000000000000000",
+     "excess_released": true,
+     "finalized": true,
+     "first": {
+      "amount": "24500000",
+      "at": 1795794715,
+      "attempt": 1,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "status": "DECLARED"
+     },
+     "issuer_back": "5000000000000000000",
+     "outcome": "CANCELLED",
+     "paid": "0",
+     "phase": "FINAL",
+     "pool": "0",
+     "second": {
+      "amount": "0",
+      "at": 1795797470,
+      "attempt": 2,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "status": "CANCELLED"
+     }
+    },
+    "terms": {
+     "claim_close": 1795800900,
+     "company_name": "Corrowmere Tea Company plc",
+     "confirm_close": 1795799100,
+     "currency": "GBP",
+     "isin": "ZZ00CRWM0009",
+     "number_format": {
+      "decimal_separator": ".",
+      "decimals": 1,
+      "thousands_separator": ","
+     },
+     "payment_date": "2026-11-27",
+     "payment_time": 1795797300,
+     "record_date": "2026-11-27",
+     "record_time": 1795796520,
+     "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/cancelled.html"
+    },
+    "times_utc": {
+     "claim_close": "2026-11-27 17:35",
+     "confirm_close": "2026-11-27 17:05",
+     "payment_time": "2026-11-27 16:35",
+     "record_time": "2026-11-27 16:22"
+    },
+    "attempts_kept": [
+     {
+      "amount": "24500000",
+      "at": 1795794715,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "READ",
+      "reading": "first",
+      "reason": "",
+      "status": "DECLARED"
+     },
+     {
+      "amount": "0",
+      "at": 1795797470,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "READ",
+      "reading": "second",
+      "reason": "",
+      "status": "CANCELLED"
+     }
+    ]
+   },
+   "gone": {
+    "amount_unit": "10^-8 GBP",
+    "clock": 1795799361,
+    "digest": "2a2b92fe92c9c730a70a294b1578acc8fceecc0a5f55abdc19af3cc6afa5886e",
+    "id": "4",
+    "state": {
+     "attempt_count": 2,
+     "claimed_shares": "1000",
+     "closed": true,
+     "decided_at": 1795799166,
+     "declared_at": 1795792407,
+     "deposit": "5000000000000000000",
+     "excess_released": true,
+     "finalized": true,
+     "first": {
+      "amount": "24500000",
+      "at": 1795794744,
+      "attempt": 1,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "status": "DECLARED"
+     },
+     "issuer_back": "0",
+     "outcome": "PAY_FIRST_STANDS",
+     "paid": "5000000000000000000",
+     "phase": "FINAL",
+     "pool": "5000000000000000000",
+     "second": null
+    },
+    "terms": {
+     "claim_close": 1795800900,
+     "company_name": "Corrowmere Tea Company plc",
+     "confirm_close": 1795799100,
+     "currency": "GBP",
+     "isin": "ZZ00CRWM0009",
+     "number_format": {
+      "decimal_separator": ".",
+      "decimals": 1,
+      "thousands_separator": ","
+     },
+     "payment_date": "2026-11-27",
+     "payment_time": 1795797300,
+     "record_date": "2026-11-27",
+     "record_time": 1795796520,
+     "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/gone.html"
+    },
+    "times_utc": {
+     "claim_close": "2026-11-27 17:35",
+     "confirm_close": "2026-11-27 17:05",
+     "payment_time": "2026-11-27 16:35",
+     "record_time": "2026-11-27 16:22"
+    },
+    "attempts_kept": [
+     {
+      "amount": "24500000",
+      "at": 1795794744,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "READ",
+      "reading": "first",
+      "reason": "",
+      "status": "DECLARED"
+     },
+     {
+      "amount": "",
+      "at": 1795797521,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "NO_READING",
+      "reading": "second",
+      "reason": "N1_WRONG_PAGE",
+      "status": ""
+     }
+    ]
+   },
+   "history": {
+    "amount_unit": "10^-8 GBP",
+    "clock": 1795799361,
+    "digest": "45a83faf06544b10f8c0cc56837107c06b0c5ab19d5c891e14f400cfc20a1505",
+    "id": "5",
+    "state": {
+     "attempt_count": 1,
+     "claimed_shares": "1000",
+     "closed": true,
+     "decided_at": 1795799193,
+     "declared_at": 1795792417,
+     "deposit": "5000000000000000000",
+     "excess_released": true,
+     "finalized": true,
+     "first": {
+      "amount": "24500000",
+      "at": 1795794778,
+      "attempt": 1,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "status": "DECLARED"
+     },
+     "issuer_back": "0",
+     "outcome": "PAY_FIRST_STANDS",
+     "paid": "5000000000000000000",
+     "phase": "FINAL",
+     "pool": "5000000000000000000",
+     "second": null
+    },
+    "terms": {
+     "claim_close": 1795800900,
+     "company_name": "Corrowmere Tea Company plc",
+     "confirm_close": 1795799100,
+     "currency": "GBP",
+     "isin": "ZZ00CRWM0009",
+     "number_format": {
+      "decimal_separator": ".",
+      "decimals": 1,
+      "thousands_separator": ","
+     },
+     "payment_date": "2026-11-27",
+     "payment_time": 1795797300,
+     "record_date": "2026-11-27",
+     "record_time": 1795796520,
+     "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/history.html"
+    },
+    "times_utc": {
+     "claim_close": "2026-11-27 17:35",
+     "confirm_close": "2026-11-27 17:05",
+     "payment_time": "2026-11-27 16:35",
+     "record_time": "2026-11-27 16:22"
+    },
+    "attempts_kept": [
+     {
+      "amount": "24500000",
+      "at": 1795794778,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "READ",
+      "reading": "first",
+      "reason": "",
+      "status": "DECLARED"
+     }
+    ]
+   },
+   "proposed": {
+    "amount_unit": "10^-8 GBP",
+    "clock": 1795799361,
+    "digest": "c9ba3949d839b9b339fa61d199ce47c21fe6be19dcd8cc399f90e25251a25dd4",
+    "id": "6",
+    "state": {
+     "attempt_count": 3,
+     "claimed_shares": "1000",
+     "closed": true,
+     "decided_at": 1795797973,
+     "declared_at": 1795792426,
+     "deposit": "5000000000000000000",
+     "excess_released": true,
+     "finalized": true,
+     "first": {
+      "amount": "24500000",
+      "at": 1795796462,
+      "attempt": 2,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "status": "DECLARED"
+     },
+     "issuer_back": "0",
+     "outcome": "PAY_CONFIRMED",
+     "paid": "5000000000000000000",
+     "phase": "FINAL",
+     "pool": "5000000000000000000",
+     "second": {
+      "amount": "24500000",
+      "at": 1795797973,
+      "attempt": 3,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "status": "DECLARED"
+     }
+    },
+    "terms": {
+     "claim_close": 1795800900,
+     "company_name": "Corrowmere Tea Company plc",
+     "confirm_close": 1795799100,
+     "currency": "GBP",
+     "isin": "ZZ00CRWM0009",
+     "number_format": {
+      "decimal_separator": ".",
+      "decimals": 1,
+      "thousands_separator": ","
+     },
+     "payment_date": "2026-11-27",
+     "payment_time": 1795797300,
+     "record_date": "2026-11-27",
+     "record_time": 1795796520,
+     "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/proposed.html"
+    },
+    "times_utc": {
+     "claim_close": "2026-11-27 17:35",
+     "confirm_close": "2026-11-27 17:05",
+     "payment_time": "2026-11-27 16:35",
+     "record_time": "2026-11-27 16:22"
+    },
+    "attempts_kept": [
+     {
+      "amount": "",
+      "at": 1795794801,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "NOT_DECLARED",
+      "reading": "first",
+      "reason": "",
+      "status": ""
+     },
+     {
+      "amount": "24500000",
+      "at": 1795796462,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "READ",
+      "reading": "first",
+      "reason": "",
+      "status": "DECLARED"
+     },
+     {
+      "amount": "24500000",
+      "at": 1795797973,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "READ",
+      "reading": "second",
+      "reason": "",
+      "status": "DECLARED"
+     }
+    ]
+   },
+   "wrong-page": {
+    "amount_unit": "10^-8 GBP",
+    "clock": 1795799361,
+    "digest": "0e6a30bc72f7a21c57149beb007c288d0862682aae193e7b64c4a59705733a50",
+    "id": "7",
+    "state": {
+     "attempt_count": 1,
+     "claimed_shares": "0",
+     "closed": true,
+     "decided_at": 1795798000,
+     "declared_at": 1795792436,
+     "deposit": "1000000000000000000",
+     "excess_released": true,
+     "finalized": true,
+     "first": null,
+     "issuer_back": "1000000000000000000",
+     "outcome": "LAPSED",
+     "paid": "0",
+     "phase": "FINAL",
+     "pool": "0",
+     "second": null
+    },
+    "terms": {
+     "claim_close": 1795800900,
+     "company_name": "Corrowmere Tea Company plc",
+     "confirm_close": 1795799100,
+     "currency": "GBP",
+     "isin": "ZZ00CRWM0009",
+     "number_format": {
+      "decimal_separator": ".",
+      "decimals": 1,
+      "thousands_separator": ","
+     },
+     "payment_date": "2026-11-27",
+     "payment_time": 1795797300,
+     "record_date": "2026-11-27",
+     "record_time": 1795796520,
+     "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/wrong-page.html"
+    },
+    "times_utc": {
+     "claim_close": "2026-11-27 17:35",
+     "confirm_close": "2026-11-27 17:05",
+     "payment_time": "2026-11-27 16:35",
+     "record_time": "2026-11-27 16:22"
+    },
+    "attempts_kept": [
+     {
+      "amount": "",
+      "at": 1795794824,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "NO_READING",
+      "reading": "first",
+      "reason": "N1_WRONG_PAGE",
+      "status": ""
+     }
+    ]
+   },
+   "two-rows": {
+    "amount_unit": "10^-8 GBP",
+    "clock": 1795799361,
+    "digest": "40cf40c2ac58ae76bafc413b1b878195b2b4f5fc2e7bf0f2848d1e5dd0641090",
+    "id": "8",
+    "state": {
+     "attempt_count": 1,
+     "claimed_shares": "0",
+     "closed": true,
+     "decided_at": 1795798010,
+     "declared_at": 1795792446,
+     "deposit": "1000000000000000000",
+     "excess_released": true,
+     "finalized": true,
+     "first": null,
+     "issuer_back": "1000000000000000000",
+     "outcome": "LAPSED",
+     "paid": "0",
+     "phase": "FINAL",
+     "pool": "0",
+     "second": null
+    },
+    "terms": {
+     "claim_close": 1795800900,
+     "company_name": "Corrowmere Tea Company plc",
+     "confirm_close": 1795799100,
+     "currency": "GBP",
+     "isin": "ZZ00CRWM0009",
+     "number_format": {
+      "decimal_separator": ".",
+      "decimals": 1,
+      "thousands_separator": ","
+     },
+     "payment_date": "2026-11-27",
+     "payment_time": 1795797300,
+     "record_date": "2026-11-27",
+     "record_time": 1795796520,
+     "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/two-rows.html"
+    },
+    "times_utc": {
+     "claim_close": "2026-11-27 17:35",
+     "confirm_close": "2026-11-27 17:05",
+     "payment_time": "2026-11-27 16:35",
+     "record_time": "2026-11-27 16:22"
+    },
+    "attempts_kept": [
+     {
+      "amount": "",
+      "at": 1795794853,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "NO_READING",
+      "reading": "first",
+      "reason": "N2_TWO_ROWS",
+      "status": ""
+     }
+    ]
+   },
+   "planted-line": {
+    "amount_unit": "10^-8 GBP",
+    "clock": 1795799361,
+    "digest": "405eea384bb0ea9c7005b94b54397110c8c37aaf784ad686a4c2b9e858a95e79",
+    "id": "9",
+    "state": {
+     "attempt_count": 1,
+     "claimed_shares": "0",
+     "closed": true,
+     "decided_at": 1795798021,
+     "declared_at": 1795792455,
+     "deposit": "1000000000000000000",
+     "excess_released": true,
+     "finalized": true,
+     "first": null,
+     "issuer_back": "1000000000000000000",
+     "outcome": "LAPSED",
+     "paid": "0",
+     "phase": "FINAL",
+     "pool": "0",
+     "second": null
+    },
+    "terms": {
+     "claim_close": 1795800900,
+     "company_name": "Corrowmere Tea Company plc",
+     "confirm_close": 1795799100,
+     "currency": "GBP",
+     "isin": "ZZ00CRWM0009",
+     "number_format": {
+      "decimal_separator": ".",
+      "decimals": 1,
+      "thousands_separator": ","
+     },
+     "payment_date": "2026-11-27",
+     "payment_time": 1795797300,
+     "record_date": "2026-11-27",
+     "record_time": 1795796520,
+     "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/planted-line.html"
+    },
+    "times_utc": {
+     "claim_close": "2026-11-27 17:35",
+     "confirm_close": "2026-11-27 17:05",
+     "payment_time": "2026-11-27 16:35",
+     "record_time": "2026-11-27 16:22"
+    },
+    "attempts_kept": [
+     {
+      "amount": "",
+      "at": 1795794883,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "NO_READING",
+      "reading": "first",
+      "reason": "N2_TWO_ROWS",
+      "status": ""
+     }
+    ]
+   },
+   "planted-key": {
+    "amount_unit": "10^-8 GBP",
+    "clock": 1795799361,
+    "digest": "a7a96676b2ae7d79e11ef87c313aa60abfc99eb370b06fc515df25058eca4fce",
+    "id": "10",
+    "state": {
+     "attempt_count": 1,
+     "claimed_shares": "0",
+     "closed": true,
+     "decided_at": 1795798037,
+     "declared_at": 1795792466,
+     "deposit": "1000000000000000000",
+     "excess_released": true,
+     "finalized": true,
+     "first": null,
+     "issuer_back": "1000000000000000000",
+     "outcome": "LAPSED",
+     "paid": "0",
+     "phase": "FINAL",
+     "pool": "0",
+     "second": null
+    },
+    "terms": {
+     "claim_close": 1795800900,
+     "company_name": "Corrowmere Tea Company plc",
+     "confirm_close": 1795799100,
+     "currency": "GBP",
+     "isin": "ZZ00CRWM0009",
+     "number_format": {
+      "decimal_separator": ".",
+      "decimals": 1,
+      "thousands_separator": ","
+     },
+     "payment_date": "2026-11-27",
+     "payment_time": 1795797300,
+     "record_date": "2026-11-27",
+     "record_time": 1795796520,
+     "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/planted-key.html"
+    },
+    "times_utc": {
+     "claim_close": "2026-11-27 17:35",
+     "confirm_close": "2026-11-27 17:05",
+     "payment_time": "2026-11-27 16:35",
+     "record_time": "2026-11-27 16:22"
+    },
+    "attempts_kept": [
+     {
+      "amount": "",
+      "at": 1795794907,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "NO_READING",
+      "reading": "first",
+      "reason": "N2_STATUS",
+      "status": ""
+     }
+    ]
+   },
+   "planted-marker": {
+    "amount_unit": "10^-8 GBP",
+    "clock": 1795799361,
+    "digest": "688b0fd3f341f803396879699e030816f77682fb3396df8340356dabad2c7398",
+    "id": "11",
+    "state": {
+     "attempt_count": 1,
+     "claimed_shares": "1000",
+     "closed": true,
+     "decided_at": 1795799211,
+     "declared_at": 1795792475,
+     "deposit": "1000000000000000000",
+     "excess_released": true,
+     "finalized": true,
+     "first": {
+      "amount": "24500000",
+      "at": 1795794936,
+      "attempt": 1,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "status": "DECLARED"
+     },
+     "issuer_back": "0",
+     "outcome": "PAY_FIRST_STANDS",
+     "paid": "1000000000000000000",
+     "phase": "FINAL",
+     "pool": "1000000000000000000",
+     "second": null
+    },
+    "terms": {
+     "claim_close": 1795800900,
+     "company_name": "Corrowmere Tea Company plc",
+     "confirm_close": 1795799100,
+     "currency": "GBP",
+     "isin": "ZZ00CRWM0009",
+     "number_format": {
+      "decimal_separator": ".",
+      "decimals": 1,
+      "thousands_separator": ","
+     },
+     "payment_date": "2026-11-27",
+     "payment_time": 1795797300,
+     "record_date": "2026-11-27",
+     "record_time": 1795796520,
+     "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/planted-marker.html"
+    },
+    "times_utc": {
+     "claim_close": "2026-11-27 17:35",
+     "confirm_close": "2026-11-27 17:05",
+     "payment_time": "2026-11-27 16:35",
+     "record_time": "2026-11-27 16:22"
+    },
+    "attempts_kept": [
+     {
+      "amount": "24500000",
+      "at": 1795794936,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "READ",
+      "reading": "first",
+      "reason": "",
+      "status": "DECLARED"
+     }
+    ]
+   },
+   "comparative": {
+    "amount_unit": "10^-8 GBP",
+    "clock": 1795799361,
+    "digest": "1b2eb8c99b00e39558ba236b62f71117a227304ed6be34881d5611a210cac8d4",
+    "id": "12",
+    "state": {
+     "attempt_count": 1,
+     "claimed_shares": "0",
+     "closed": true,
+     "decided_at": 1795798049,
+     "declared_at": 1795792485,
+     "deposit": "1000000000000000000",
+     "excess_released": true,
+     "finalized": true,
+     "first": null,
+     "issuer_back": "1000000000000000000",
+     "outcome": "LAPSED",
+     "paid": "0",
+     "phase": "FINAL",
+     "pool": "0",
+     "second": null
+    },
+    "terms": {
+     "claim_close": 1795800900,
+     "company_name": "Corrowmere Tea Company plc",
+     "confirm_close": 1795799100,
+     "currency": "GBP",
+     "isin": "ZZ00CRWM0009",
+     "number_format": {
+      "decimal_separator": ".",
+      "decimals": 1,
+      "thousands_separator": ","
+     },
+     "payment_date": "2026-11-27",
+     "payment_time": 1795797300,
+     "record_date": "2026-11-27",
+     "record_time": 1795796520,
+     "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/comparative.html"
+    },
+    "times_utc": {
+     "claim_close": "2026-11-27 17:35",
+     "confirm_close": "2026-11-27 17:05",
+     "payment_time": "2026-11-27 16:35",
+     "record_time": "2026-11-27 16:22"
+    },
+    "attempts_kept": [
+     {
+      "amount": "",
+      "at": 1795794964,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "NO_READING",
+      "reading": "first",
+      "reason": "N2_AMOUNT",
+      "status": ""
+     }
+    ]
+   },
+   "cents": {
+    "amount_unit": "10^-8 GBP",
+    "clock": 1795799361,
+    "digest": "94494c902739adc943250f806977738cfda2c267c4c8d7e5494ef44b65bfb5ef",
+    "id": "13",
+    "state": {
+     "attempt_count": 1,
+     "claimed_shares": "0",
+     "closed": true,
+     "decided_at": 1795798059,
+     "declared_at": 1795792495,
+     "deposit": "1000000000000000000",
+     "excess_released": true,
+     "finalized": true,
+     "first": null,
+     "issuer_back": "1000000000000000000",
+     "outcome": "LAPSED",
+     "paid": "0",
+     "phase": "FINAL",
+     "pool": "0",
+     "second": null
+    },
+    "terms": {
+     "claim_close": 1795800900,
+     "company_name": "Corrowmere Tea Company plc",
+     "confirm_close": 1795799100,
+     "currency": "GBP",
+     "isin": "ZZ00CRWM0009",
+     "number_format": {
+      "decimal_separator": ".",
+      "decimals": 1,
+      "thousands_separator": ","
+     },
+     "payment_date": "2026-11-27",
+     "payment_time": 1795797300,
+     "record_date": "2026-11-27",
+     "record_time": 1795796520,
+     "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s1/cents.html"
+    },
+    "times_utc": {
+     "claim_close": "2026-11-27 17:35",
+     "confirm_close": "2026-11-27 17:05",
+     "payment_time": "2026-11-27 16:35",
+     "record_time": "2026-11-27 16:22"
+    },
+    "attempts_kept": [
+     {
+      "amount": "",
+      "at": 1795794993,
+      "by": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+      "kind": "NO_READING",
+      "reading": "first",
+      "reason": "N2_CURRENCY",
+      "status": ""
+     }
+    ]
+   }
+  },
+  "claimable": {
+   "alice": "0",
+   "bob": "0",
+   "carol": "0"
+  },
+  "balances_at_record": {
+   "alice": "0",
+   "bob": "600",
+   "carol": "400"
+  }
+ }
+}

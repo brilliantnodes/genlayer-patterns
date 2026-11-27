@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Run DividendDeclared live on GenLayer Studio and record every transaction.
 
-    python3 tools/live.py <tag> <E0_unix> [--contract 0x..]
+    python3 tools/live.py <tag> <E0_unix> [--contract 0x..] [--resume]
+
+Needs genlayer-py 0.19 or later (Studio's fee distribution). --resume goes on from
+an existing record after the declarations, with the same accounts.
 
 The pages must already be live at
   https://privatecredit.brilliantnodes.com/dividend-declared/<tag>/<slug>.html
@@ -85,7 +88,15 @@ def until(ts):
 
 from genlayer_py import create_account, create_client  # noqa: E402
 from genlayer_py.chains import studionet  # noqa: E402
-from genlayer_py.types import TransactionStatus  # noqa: E402
+from genlayer_py.abi import calldata  # noqa: E402
+from genlayer_py.transactions.fees import MessageType, encode_external_message_fee_params  # noqa: E402
+
+# Since late November 2026 Studio's consensus contract refuses a transaction with no fee distribution
+# ("FeesDistributionMissing"), as Bradbury does. Every send carries genlayer-py's estimate (0.19 or later);
+# a withdrawal also carries an external-message allocation for the transfer to the caller; a write that may
+# post the finality message (second readings, settle, remark) uses Studio's simulated estimate, which
+# includes the allocation for the messages it observes. Unused budget is refunded.
+PAYOUT_GAS, PAYOUT_GAS_PRICE = 100000, 10**9
 
 ACCTS = {}
 
@@ -103,6 +114,15 @@ def _keep_key(role, a):
     os.chmod(f, 0o600)
 
 
+def resume_accounts():
+    """--resume: the same throwaway accounts, from LIVE_KEY_DIR."""
+    keys = json.loads((Path(os.environ.get("LIVE_KEY_DIR", "/home/claude/ic-keys-dividend")) / f"studio-{REC_PATH.stem}.json").read_text())
+    for role in ("alice", "bob", "carol"):
+        a = create_account(keys[role])
+        assert a.address == REC["accounts"][role]
+        ACCTS[role] = (create_client(chain=studionet, account=a), a)
+
+
 def make_accounts():
     for role in ("alice", "bob", "carol"):
         a = create_account()
@@ -118,15 +138,44 @@ def make_accounts():
         REC["accounts"][role] = a.address
 
 
-def _wait(c, tx):
-    deadline, last = time.time() + 900, None
+DONE = ("ACCEPTED", "FINALIZED", "UNDETERMINED", "CANCELED", "LEADER_TIMEOUT", "VALIDATORS_TIMEOUT")
+
+
+def _tx(c, tx):
+    r = c.provider.make_request(method="eth_getTransactionByHash", params=[tx])
+    return (r.get("result") if isinstance(r, dict) else r) or {}
+
+
+def _wait(c, tx, want=DONE, seconds=900):
+    deadline, last = time.time() + seconds, None
     while time.time() < deadline:
         try:
-            return c.wait_for_transaction_receipt(transaction_hash=tx, status=TransactionStatus.ACCEPTED, interval=3000, retries=20)
+            t = _tx(c, tx)
+            if (t.get("status_name") or t.get("status")) in want:
+                return t
         except Exception as e:  # Studio's gateway sometimes answers 502/520 for a few seconds
             last = e
-            time.sleep(5)
+        time.sleep(4)
     raise RuntimeError(f"no receipt for {tx}: {last}")
+
+
+def _fees(c, a, addr=None, fn=None, fargs=None, value=0, simulate=False):
+    if fn == "withdraw":
+        alloc = [{"messageType": MessageType.External, "onAcceptance": False, "recipient": a.address, "budget": PAYOUT_GAS * PAYOUT_GAS_PRICE,
+                  "feeParams": encode_external_message_fee_params({"gasLimit": PAYOUT_GAS, "maxGasPrice": PAYOUT_GAS_PRICE})}]
+        e = c.estimate_transaction_fees({"messageAllocations": alloc})
+    elif simulate:
+        try:
+            e = c.estimate_transaction_fees_for_write(address=addr, function_name=fn, account=a, args=fargs, value=value)
+        except Exception as ex:
+            log(f"  simulated fee estimate failed ({str(ex)[:120]}); plain estimate")
+            e = c.estimate_transaction_fees()
+    else:
+        e = c.estimate_transaction_fees()
+    f = {"distribution": e["distribution"], "feeValue": e["feeValue"]}
+    if e.get("messageAllocations") is not None:
+        f["messageAllocations"] = e["messageAllocations"]
+    return f
 
 
 def _result(r):
@@ -135,26 +184,33 @@ def _result(r):
     lr = lr[0] if isinstance(lr, list) and lr else lr
     lr = lr if isinstance(lr, dict) else {}
     res = lr.get("result") or {}
-    payload = res.get("payload") if isinstance(res, dict) else None
+    payload = res.get("payload") if isinstance(res, dict) else res
+    if isinstance(payload, str):  # base64: a 0 byte then calldata (a return), or another byte then error text
+        import base64
+        try:
+            raw = base64.b64decode(payload)
+            payload = calldata.decode(raw[1:]) if raw[:1] == b"\x00" else raw[1:].decode("utf-8", "replace")
+        except Exception:
+            pass
     if isinstance(payload, dict) and "readable" in payload:
         try:
             payload = json.loads(payload["readable"])
         except Exception:
             payload = payload["readable"]
-    return {"status": r.get("status_name"), "execution": lr.get("execution_result"), "result": payload, "votes": cd.get("votes") or {}}
+    return {"status": r.get("status_name") or r.get("status"), "execution": lr.get("execution_result"), "result": payload, "votes": cd.get("votes") or {}}
 
 
 def deploy(role, path, cargs):
     c, a = ACCTS[role]
-    tx = c.deploy_contract(code=Path(path).read_text(), args=cargs)
+    tx = c.deploy_contract(code=Path(path).read_text(), args=cargs, fees=_fees(c, a))
     r = _wait(c, tx)
-    return tx, r.get("to_address") or r.get("recipient") or (r.get("data") or {}).get("contract_address")
+    return tx, (r.get("data") or {}).get("contract_address") or r.get("to_address") or r.get("recipient")
 
 
-def send(role, addr, fn, fargs, value=0):
+def send(role, addr, fn, fargs, value=0, simulate=False):
     """One send only: a retry after the node got it would be a second transaction."""
     c, a = ACCTS[role]
-    tx = c.write_contract(address=addr, function_name=fn, args=fargs, value=value)
+    tx = c.write_contract(address=addr, function_name=fn, args=fargs, value=value, fees=_fees(c, a, addr, fn, fargs, value, simulate))
     return tx, _result(_wait(c, tx))
 
 
@@ -172,13 +228,8 @@ def view(addr, fn, fargs):
 def wait_final(tx):
     c, a = ACCTS["carol"]
     t0 = time.time()
-    while time.time() - t0 < 1800:
-        try:
-            c.wait_for_transaction_receipt(transaction_hash=tx, status=TransactionStatus.FINALIZED, interval=5000, retries=60)
-            return round(time.time() - t0)
-        except Exception:
-            time.sleep(5)
-    raise RuntimeError(f"{tx} not finalized")
+    _wait(c, tx, want=("FINALIZED",), seconds=1800)
+    return round(time.time() - t0)
 
 
 def balance(addr):
@@ -192,10 +243,10 @@ def balance(addr):
             time.sleep(10)
 
 
-def step(case, role, addr, fn, fargs, value=0, expect=None):
+def step(case, role, addr, fn, fargs, value=0, expect=None, simulate=False):
     log(f"{case}: {fn}{tuple(fargs) if fn != 'declare_dividend' else ''} from {role}" + (f" value {value}" if value else ""))
     try:
-        tx, r = send(role, addr, fn, fargs, value)
+        tx, r = send(role, addr, fn, fargs, value, simulate)
     except Exception as e:
         tx, r = None, {"status": "SEND_FAILED", "error": str(e)[:300]}
     entry = {"case": case, "at": utc(), "from": REC["accounts"][role], "fn": fn, "args": fargs, "value": str(value), "tx": tx,
@@ -222,10 +273,10 @@ def dividend(addr, did):
     return view(addr, "get_dividend", [did])
 
 
-def wait_marked(addr, did, t0):
+def wait_marked(addr, did, t0, limit=1800):
     """Poll until the dividend's decision is marked finalized (its own
     on='finalized' message has run). Returns seconds since t0."""
-    while time.time() - t0 < 1800:
+    while time.time() - t0 < limit:
         try:
             if dividend(addr, did)["state"]["finalized"] is True:
                 return round(time.time() - t0)
@@ -249,7 +300,11 @@ def pay_out(addr, ids, decided):
                 REC["finality"][f"{slug}_decision_finalized_after_s"] = wait_final(tx)
             except Exception as e:
                 log(f"  {slug}: {e}")
-        REC["finality"][f"{slug}_marked_after_s"] = wait_marked(addr, did, t0)
+        try:
+            REC["finality"][f"{slug}_marked_after_s"] = wait_marked(addr, did, t0, 900)
+        except RuntimeError:
+            step(f"{slug}: remark (the finality mark had not run after 15 minutes)", "carol", addr, "remark", [did], expect="posted", simulate=True)
+            REC["finality"][f"{slug}_marked_after_remark_s"] = wait_marked(addr, did, time.time())
         save()
         out = d["state"]["outcome"]
         if out.startswith("PAY_"):
@@ -261,10 +316,25 @@ def pay_out(addr, ids, decided):
 def main():
     if E0 % 60:
         sys.exit("E0 must be a whole minute")
-    if time.time() > E0 - 10 * 60 and not opt("--contract"):
+    if time.time() > E0 - 10 * 60 and not opt("--contract") and "--resume" not in args:
         sys.exit("E0 must be at least 10 minutes ahead (deploy and 15 declarations come first)")
-    make_accounts()
-    save()
+    global REC
+    resume = "--resume" in args
+    if resume:
+        # the declarations were sent by an earlier start of this script (stopped while waiting for E0); go on from there
+        REC = json.loads(REC_PATH.read_text())
+        REC.setdefault("notes", []).append(f"resumed at {utc()} after the declarations")
+        resume_accounts()
+        addr = REC["contract"]["address"]
+        ids = {slug: d["id"] for slug, d in REC["dividends"].items()}
+    else:
+        make_accounts()
+        save()
+        addr, ids = declare_all()
+    run(addr, ids)
+
+
+def declare_all():
     holders = [{"address": REC["accounts"]["bob"], "shares": 700}, {"address": REC["accounts"]["carol"], "shares": 300}]
     addr = opt("--contract")
     if not addr:
@@ -289,7 +359,10 @@ def main():
     bad = dict(terms("confirmed"), record_date=make_pages.stamp(T["record"] + 86400)[:10])
     step("declaration with a wrong record date (refused, value credited back)", "alice", addr, "declare_dividend", [json.dumps(bad)], value=G // 10,
          expect="ok False: record_date must be the UTC day of record_time")
+    return addr, ids
 
+
+def run(addr, ids):
     until(E0)
     step("Bob transfers 100 shares to Carol (before the record time)", "bob", addr, "transfer", [REC["accounts"]["carol"], 100], expect="counts")
     until(E0 + 60)
@@ -305,9 +378,8 @@ def main():
     until(T["payment"] + 60)
     decided = []
     for slug in SECOND:
-        tx, r = step(f"{slug}: second reading", "carol", addr, "read", [ids[slug]], expect=REC["dividends"][slug]["expect"])
-        res = r.get("result") if isinstance(r.get("result"), dict) else {}
-        if res.get("decided") in ("PAY_CONFIRMED", "PAY_AMENDED", "CANCELLED"):
+        tx, r = step(f"{slug}: second reading", "carol", addr, "read", [ids[slug]], expect=REC["dividends"][slug]["expect"], simulate=True)
+        if dividend(addr, ids[slug])["state"]["phase"] == "FINAL":  # the contract's own state, not the receipt
             REC["dividends"][slug].update(decided_tx=tx, decided_t0=time.time())
             decided.append(slug)
     for slug in SLUGS:
@@ -315,7 +387,8 @@ def main():
             continue
         st = dividend(addr, ids[slug])["state"]["phase"]
         if st == "WAITING_FIRST":
-            tx, r = step(f"{slug}: settle (no decided first reading before the payment time)", "carol", addr, "settle", [ids[slug]], expect="LAPSED")
+            tx, r = step(f"{slug}: settle (no decided first reading before the payment time)", "carol", addr, "settle", [ids[slug]], expect="LAPSED",
+                         simulate=True)
             REC["dividends"][slug].update(decided_tx=tx, decided_t0=time.time())
             decided.append(slug)
     save()
@@ -327,7 +400,7 @@ def main():
         st = dividend(addr, ids[slug])["state"]
         if st["phase"] == "OPEN":
             tx, r = step(f"{slug}: settle (no decided second reading before the confirm window closed)", "carol", addr, "settle", [ids[slug]],
-                         expect="PAY_FIRST_STANDS")
+                         expect="PAY_FIRST_STANDS", simulate=True)
             REC["dividends"][slug].update(decided_tx=tx, decided_t0=time.time())
             late.append(slug)
     pay_out(addr, ids, late)
@@ -336,6 +409,13 @@ def main():
         if int(view(addr, "get_claimable", [REC["accounts"][role]])) > 0:
             step(f"withdraw ({role})", role, addr, "withdraw", [0], expect="transfer at finality")
 
+    c0 = ACCTS["carol"][0]
+    for s_ in REC["steps"]:  # receipts read before the result decoding was fixed: decode them again from the chain
+        if s_.get("tx") and s_.get("result") is None:
+            try:
+                s_["result"] = _result(_tx(c0, s_["tx"]))["result"]
+            except Exception:
+                pass
     final = {"share": view(addr, "get_share", []), "totals": view(addr, "totals", []), "balance": str(balance(addr)), "dividends": {}, "claimable": {},
              "balances_at_record": {}}
     for slug, did in ids.items():

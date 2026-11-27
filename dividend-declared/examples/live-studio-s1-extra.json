@@ -1,0 +1,78 @@
+{
+ "accounts": {
+  "alice": "0xC9df129d047209aEfC35f0887D6eF4dc1eD6A712",
+  "bob": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+  "carol": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628"
+ },
+ "contract": {
+  "address": "0xF838D39AF210e46545E2D89bd35C11A2F3Be901C",
+  "deploy_tx": "0xa132ace41768432e6e8b15f18618318e072b7d59d4b79e80ee8b54b50ac2491b",
+  "holders": [
+   {
+    "address": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+    "shares": 700
+   },
+   {
+    "address": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+    "shares": 300
+   }
+  ]
+ },
+ "steps": [
+  {
+   "case": "history: second reading again (sent by hand)",
+   "at": "2026-11-27 16:58:49",
+   "from": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "fn": "read",
+   "args": [
+    "5"
+   ],
+   "value": "0",
+   "tx": "0xf5ebefe6b6288227dee646a0c1bd2da4eaa97434fbff66a2dbe30be2f1277f76",
+   "status": "CANCELED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "24500000",
+    "attempt": 2,
+    "decided": "PAY_CONFIRMED",
+    "id": "5",
+    "kind": "READ",
+    "ok": true,
+    "phase": "FINAL",
+    "reading": "second",
+    "reason": "",
+    "status": "DECLARED"
+   },
+   "expect": "PAY_CONFIRMED"
+  },
+  {
+   "case": "history: second reading, third attempt (sent by hand, with message fees)",
+   "at": "2026-11-27 17:06:25",
+   "from": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "fn": "read",
+   "args": [
+    "5"
+   ],
+   "value": "0",
+   "tx": "0x268058806c99ae03e8e0c7859301840e5eb453a4ecaadcfa0df89aaef2876613",
+   "status": "CANCELED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "24500000",
+    "attempt": 2,
+    "decided": "PAY_CONFIRMED",
+    "id": "5",
+    "kind": "READ",
+    "ok": true,
+    "phase": "FINAL",
+    "reading": "second",
+    "reason": "",
+    "status": "DECLARED"
+   },
+   "expect": "PAY_CONFIRMED"
+  }
+ ],
+ "finality": {},
+ "note": "extra second reading of the history dividend sent by hand: the script's reading was CANCELED by Studio (NO_MAJORITY, no votes)",
+ "fee_note": "third attempt sent with the confirmed page's second-reading fee distribution (message fees included), as Studio's simulation failed for this call"
+}

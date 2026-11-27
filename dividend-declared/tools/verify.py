@@ -46,9 +46,13 @@ def main():
         lr = ((t.get("consensus_data") or {}).get("leader_receipt") or [{}])
         lr = lr[0] if isinstance(lr, list) and lr else (lr or {})
         chain_exec = lr.get("execution_result")
-        match = chain_exec == s.get("execution") and t.get("status") in ("ACCEPTED", "FINALIZED")
+        st = t.get("status_name") or t.get("status")
+        recorded = s.get("status")
+        # the chain must show what the record shows: an accepted transaction may have finalized since; one that
+        # Studio cancelled (no majority) must still be cancelled and changed nothing
+        match = chain_exec == s.get("execution") and (st == recorded or (recorded == "ACCEPTED" and st == "FINALIZED"))
         ok &= match
-        rows.append({"case": s["case"], "fn": s["fn"], "tx": s["tx"], "status": t.get("status"), "execution": chain_exec,
+        rows.append({"case": s["case"], "fn": s["fn"], "tx": s["tx"], "status": st, "recorded_status": recorded, "execution": chain_exec,
                      "recorded_execution": s.get("execution"), "votes": (t.get("consensus_data") or {}).get("votes") or {}, "match": match})
     out = {"record": path.name, "transactions": len(rows), "all_match": ok, "rows": rows}
     share = view("get_share", [])

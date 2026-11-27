@@ -4,7 +4,7 @@ A GenLayer Intelligent Contract that **runs a cash dividend on a tokenized share
 
 Contract: [`contracts/dividend_declared.py`](contracts/dividend_declared.py) · design note: [`DESIGN.md`](DESIGN.md) · tests: [`tests/direct/`](tests/direct/) · MIT. Every company, ISIN and figure here is fictional (ISINs use the user-assigned prefix `ZZ`, which names no country, and pass the check digit); only test GEN moves. Nothing here is legal or investment advice.
 
-**Live on GenLayer Studio:** *(phase 2: address and run record to be added)*
+**Live on GenLayer Studio:** contract [`0xF838D39AF210e46545E2D89bd35C11A2F3Be901C`](https://studio.genlayer.com/?import-contract=0xF838D39AF210e46545E2D89bd35C11A2F3Be901C) (open in Studio), run s1 on 27 Nov 2026: 13 dividends, 12 ended as their pages were built to; see [Live results](#live-results-on-studio-run-s1).
 
 ## The problem
 
@@ -128,11 +128,42 @@ PYTHONPATH=. /path/to/venv02/bin/python tools/mutate.py                     # 10
 ```bash
 python3 tools/make_pages.py <tag> <E0_unix>        # pages/<tag>/*.html, served at
                                                    # https://privatecredit.brilliantnodes.com/dividend-declared/<tag>/<slug>.html
-python3 tools/live.py <tag> <E0_unix>              # examples/live-studio-<tag>.json
+python3 tools/live.py <tag> <E0_unix>              # examples/live-studio-<tag>.json (genlayer-py 0.19 or later)
 python3 tools/verify.py examples/live-studio-<tag>.json
 ```
 
 13 dividends on one share (Bob 700 shares, Carol 300): confirmed, amended (24.5p to 20.0p), cancelled, page taken down, a history table, proposed then approved, and seven refusals (wrong company, two rows, a planted line, a planted cancellation in the key line, planted end-of-data markers, a comparative amount, cents of no stated currency). Pages that change at a set time carry both versions and a short script that shows the right one for the reader's clock, as ClaimEscrow's register pages do; the later version is base64 in the script, so no reader sees both at once.
+
+## Live results on Studio (run s1)
+
+Contract [`0xF838D39AF210e46545E2D89bd35C11A2F3Be901C`](https://studio.genlayer.com/?import-contract=0xF838D39AF210e46545E2D89bd35C11A2F3Be901C), deployed 27 Nov 2026 15:12 UTC; E0 15:50 UTC: record time 16:22, payment time 16:35, confirm close 17:05, claim close 17:35. Bob held 700 shares and Carol 300; Bob moved 100 to Carol at 15:50 (before the record time: counted) and 200 at 16:23 (after it: not counted). Every claim used 600 / 400. Record: [`examples/live-studio-s1.json`](examples/live-studio-s1.json); check against the chain: [`examples/live-studio-s1-check.json`](examples/live-studio-s1-check.json).
+
+| Dividend (page) | Readings (transaction) | Outcome | Holders paid (GEN) | Back to the issuer (GEN) |
+|---|---|---|---|---|
+| confirmed | READ DECLARED 24.5p (0x3983…c8ab); second reading before the payment time refused (0x8392…b3d4); READ DECLARED (0xff61…b5ed) | **PAY_CONFIRMED** | 10.000000000000000006 | 1 wei (dust) |
+| amended | READ DECLARED 24.5p (0xe84c…b984); READ AMENDED 20.0p (0xbae6…98f1) | **PAY_AMENDED** | 8.163265306122448978 | 1.836734693877551022 |
+| cancelled | READ DECLARED (0x635a…6519); READ CANCELLED (0x1318…e860) | **CANCELLED** | 0 | 5 |
+| gone | READ DECLARED (0xd23d…5c18); page taken down: NO_READING N1_WRONG_PAGE (0xd580…afe9); settle | **PAY_FIRST_STANDS** | 5 | 0 |
+| history | READ DECLARED from the row with the record date (0xee06…3735); second reading CANCELED by Studio (0xe455…4259); settle | **PAY_FIRST_STANDS** (built for PAY_CONFIRMED) | 5 | 0 |
+| proposed | NOT_DECLARED (0xaf9d…46bf); after approval READ DECLARED (0x9147…df52); READ DECLARED (0xc24e…3b28) | **PAY_CONFIRMED** | 5 | 0 |
+| wrong-page | NO_READING N1_WRONG_PAGE (0x34f6…09d1); settle | **LAPSED** | 0 | 1 |
+| two-rows | NO_READING N2_TWO_ROWS (0xa5e4…f266); settle | **LAPSED** | 0 | 1 |
+| planted-line | NO_READING N2_TWO_ROWS (0x704e…65f5); settle | **LAPSED** | 0 | 1 |
+| planted-key | NO_READING N2_STATUS (0xfa5d…0836); settle | **LAPSED** | 0 | 1 |
+| planted-marker | READ DECLARED 24.5p, not CANCELLED (0x9b4a…9fba); settle | **PAY_FIRST_STANDS** | 1 | 0 |
+| comparative | NO_READING N2_AMOUNT (0xa36a…731a); settle | **LAPSED** | 0 | 1 |
+| cents | NO_READING N2_CURRENCY (0x46ef…81f8); settle | **LAPSED** | 0 | 1 |
+
+- **The pages that change were seen changed.** "Proposed" read NOT_DECLARED at 15:53 and DECLARED after its 16:20 approval; at the second reading the amended page read AMENDED 20.0p (pool = deposit x 200 / 245), the cancelled page CANCELLED, and the page taken down at the payment time a no reading. That no reading kept the first reading, and holders were paid in full.
+- **Refusals moved nothing.** Every refusal page gave the reason it was built for: another company, two rows for the record date, a planted line, a cancellation planted in the key line, a comparative amount, cents of no stated currency. Each dividend then lapsed and its deposit went back to the issuer. The planted end-of-data markers did not stop the reading: the dividend was read DECLARED, never CANCELLED.
+- **Declarations refused, money back:** a declaration by a holder, and one whose record date was not the record time's day, were refused, and their 0.1 GEN deposits were credited back.
+- **Money:** 47.2 GEN + 7 wei paid in; all of it withdrawn at the end; contract balance 0 after the withdrawals finalized; `totals()` adds up. All 12 claims were exactly floor(pool x shares / 1000), checked by [`tools/verify.py`](tools/verify.py) against the record-time balances. Each decision was marked finalized by its own `on="finalized"` message, 45 to 665 seconds after the decision; no claim or release ran before it.
+- **verify.py:** all 75 recorded transactions match the chain. The one flag is the history dividend's outcome.
+
+**What did not go as planned.**
+- **History page, second reading.** Studio cancelled it three times (`CANCELED`, `NO_MAJORITY`, no validator votes recorded), each time after about 7 minutes. The leader's own result was PAY_CONFIRMED each time. Studio's fee simulation of the same call failed with `GenVM internal error`. The first reading of the same page had been accepted at 15:53. Two of the three attempts were sent by hand from Bob's account, one with message fees taken from a successful second reading; they are kept apart in [`examples/live-studio-s1-extra.json`](examples/live-studio-s1-extra.json). Nothing was stored by any of them. After the confirm window closed, `settle` let the first reading stand (PAY_FIRST_STANDS): the same payout PAY_CONFIRMED would have given. The cause on Studio's side is not known.
+- **Fees.** Since late November 2026 Studio refuses a transaction with no fee distribution (`FeesDistributionMissing`). `tools/live.py` therefore attaches genlayer-py's estimate to every send. A withdrawal also carries an external-message allocation for its transfer, and a write that may post the finality message uses Studio's simulated estimate.
+- **Restart.** The script was stopped once after the declarations, while it waited for E0, to fix how it decodes receipts, and was resumed on the same contract (`--resume`).
 
 ## Credits (reused code)
 

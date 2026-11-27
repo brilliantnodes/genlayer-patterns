@@ -1,0 +1,1572 @@
+{
+ "record": "live-studio-s1.json",
+ "transactions": 75,
+ "all_match": false,
+ "rows": [
+  {
+   "case": "declare confirmed",
+   "fn": "declare_dividend",
+   "tx": "0xfcf13e8e49cc76f9bcf11bf93ff54d4e31b23f4abcc206b2206423f507aa84ec",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "declare amended",
+   "fn": "declare_dividend",
+   "tx": "0x366ca57f9f9eb716f9d5ee59cee7e6fd5e06d0d0350197d7e46597d0a2d969b9",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "declare cancelled",
+   "fn": "declare_dividend",
+   "tx": "0xbf5d2bece088a2dc76c731332a35c59c1d2cbfd089b60fd8a7d52242166df86e",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "declare gone",
+   "fn": "declare_dividend",
+   "tx": "0x123a594456a2d93fe86ae37d75171b1754f0d0e0801804f00cb685c2e39ea711",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "declare history",
+   "fn": "declare_dividend",
+   "tx": "0x6b699848f0e6f4438571a42084bfa5be7c6c1ba3f55fee1a589ebe676b2bf758",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "declare proposed",
+   "fn": "declare_dividend",
+   "tx": "0xb2d44e65d3e3fd85e5f847b3ab7bc78c0e90bda496633bbf9ecdda4e0a412165",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "declare wrong-page",
+   "fn": "declare_dividend",
+   "tx": "0x6f4d2bb6a5d9a4f9877dd48b142caecb107e96189b1972dd17c852b56e9b8f83",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "declare two-rows",
+   "fn": "declare_dividend",
+   "tx": "0x8cc514ccf5f7441e8255a9a03e00bd94d403e4f698ce24d38d6168d17187427b",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "declare planted-line",
+   "fn": "declare_dividend",
+   "tx": "0x0e89b1285bcc84a5574027873580680b04b249b1cf466d912b4a3b4ff8616297",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "declare planted-key",
+   "fn": "declare_dividend",
+   "tx": "0xc01e87a33421f08d651d430cdcd7689fcb165b3edd5a2e02f8f718c693b963b6",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "declare planted-marker",
+   "fn": "declare_dividend",
+   "tx": "0xd13ee9528b9d39de4a997c986f99756627fb90b4fe3eb0e16eb6f3fd178dab93",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "declare comparative",
+   "fn": "declare_dividend",
+   "tx": "0x68755aeac04826a1d4204efabb49bbdd38fc908bc5c523ee21c2d621b5375746",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "declare cents",
+   "fn": "declare_dividend",
+   "tx": "0x88534d0fa7d24f1fe82495304dca437a60540e97ef1cc616d62e2adde9e29307",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "declaration by a holder (refused, value credited back)",
+   "fn": "declare_dividend",
+   "tx": "0x4cd90922d4d568e871fc27320930a9ed34fdc9d9adf742a24b1b295c66c64fe9",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "declaration with a wrong record date (refused, value credited back)",
+   "fn": "declare_dividend",
+   "tx": "0xecb0dd7952a94a2eafad4478d5f30dddce7c81735550ae688718b52bb2f8f7db",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "Bob transfers 100 shares to Carol (before the record time)",
+   "fn": "transfer",
+   "tx": "0x7317387259ff703305d97479396b6f0d16aee557782c6cacaea83bcb08a5badd",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "confirmed: first reading",
+   "fn": "read",
+   "tx": "0x39833a4e11a5e29f80f66e1ff3b2aefc5d138b7e7a4ca48227f83a7cd1f5c8ab",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "amended: first reading",
+   "fn": "read",
+   "tx": "0xe84c76d5ae78ed8b0f177a8ecc3be7ae826dcdc4dde50fb18fa4c33697a4b984",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "cancelled: first reading",
+   "fn": "read",
+   "tx": "0x635a8ab7e5f78f04de85b7ee936f80bb52697780c28c863bb62443c3bf146519",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "gone: first reading",
+   "fn": "read",
+   "tx": "0xd23d7ada3181e07d10c580dd65e6ca6b1dfb8c024bfb619c324a63f4f07f5c18",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "history: first reading",
+   "fn": "read",
+   "tx": "0xee06eed78a2e10f068476157422f3c6ee95ee733b765c4d20d615f9b73963735",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "proposed: first reading",
+   "fn": "read",
+   "tx": "0xaf9d62d12a1d83cbc132f199f08a246d9c26ffb521e6da78cfce6ed1a4d546bf",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "wrong-page: first reading",
+   "fn": "read",
+   "tx": "0x34f6f7e2d871edec03ba2c060d184d9bbed9dfa28e6c9a987feb7f1002c109d1",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "two-rows: first reading",
+   "fn": "read",
+   "tx": "0xa5e4ec70312ab33e6552523b5d73077f19d749bc5390f8da31e479b29f28f266",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "planted-line: first reading",
+   "fn": "read",
+   "tx": "0x704e2cadf867c164e8e10d514ed425723d6b7c3a652465881d2896e263bd65f5",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "planted-key: first reading",
+   "fn": "read",
+   "tx": "0xfa5d2696a346d90ba2f8a8ede6a9f942e5da247620dab53f05b0c42544130836",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "planted-marker: first reading",
+   "fn": "read",
+   "tx": "0x9b4a7b1171165b69c41ad5cfad6c059477b757c900f35cf9ae14bd30bc549fba",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "comparative: first reading",
+   "fn": "read",
+   "tx": "0xa36a2909f5a13b3a64d5f6df5a8f02ffd75599b45893b81416727c6facf5731a",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "cents: first reading",
+   "fn": "read",
+   "tx": "0x46ef60dfc94cd29b011658479e0e10088039150a9543f2b652a24cce648481f8",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "confirmed: second reading before the payment time (refused)",
+   "fn": "read",
+   "tx": "0x8392ad481700f617b2a0a2b6bb13a41bca7e922b03f2aa86754abcd2c69bb3d4",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "ERROR",
+   "recorded_execution": "ERROR",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "proposed: read again after approval",
+   "fn": "read",
+   "tx": "0x9147bd04bb1a0c52913d386d34d731674b9997402a0bf363a2363584e080df52",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "Bob transfers 200 shares to Carol (after the record time)",
+   "fn": "transfer",
+   "tx": "0xb073a849d2515138f0ba42448d75e8f86bf8f295958c7edb6611e5b1c254e9e6",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "confirmed: second reading",
+   "fn": "read",
+   "tx": "0xff6148c7358da079b0b9295c533522715a917e9941bfe209a9937ab63c02b5ed",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "amended: second reading",
+   "fn": "read",
+   "tx": "0xbae6ff7090e9143b89749b6ab071e25565acfa66f5cb10aaf24afc2b110398f1",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "cancelled: second reading",
+   "fn": "read",
+   "tx": "0x131875d064d62136e52ef821977f4efc301c8da9260853760ba019754250e860",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "gone: second reading",
+   "fn": "read",
+   "tx": "0xd580c3c9953f1e5b5fe11f0e0bf0ada7923aa97017258da02f64c10d82ddafe9",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "history: second reading",
+   "fn": "read",
+   "tx": "0xe4552546cbaaf98ca82b49a7a69abf690637526e749108d0644966a6c5624259",
+   "status": "CANCELED",
+   "recorded_status": "CANCELED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {},
+   "match": true
+  },
+  {
+   "case": "proposed: second reading",
+   "fn": "read",
+   "tx": "0xc24ec946a36b8b25ccc1b3c496fb2e86cc2a3b247539d8d6343f24a643263b28",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "wrong-page: settle (no decided first reading before the payment time)",
+   "fn": "settle",
+   "tx": "0x7e7cff55821b822f1ae76b6ff6cda921b82e70f85fd8dd7a9c2dc3464accb1d5",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "two-rows: settle (no decided first reading before the payment time)",
+   "fn": "settle",
+   "tx": "0xf35bd988e27bb9b896a85efc5a8a20a956d1231743a1f30669925739b3cbdf45",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "planted-line: settle (no decided first reading before the payment time)",
+   "fn": "settle",
+   "tx": "0xa1bc640ddf0eedbe10129b6f2654e085e0cefff23fde403155832cac476c46e5",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "planted-key: settle (no decided first reading before the payment time)",
+   "fn": "settle",
+   "tx": "0xac052f10241297d46b71be597e8e52e0b50574b3b93786737cd5c597189add0a",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "comparative: settle (no decided first reading before the payment time)",
+   "fn": "settle",
+   "tx": "0x1cae2323a400b078bb682c8e0738ea5610e8c83c78b1f7a6f80eb80f80a47dbc",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "cents: settle (no decided first reading before the payment time)",
+   "fn": "settle",
+   "tx": "0x8e5e909dc97ba45e12fbf4ac4f3ad546471492bae637d3d956196367fef7ce31",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "confirmed: bob claims (PAY_CONFIRMED)",
+   "fn": "claim",
+   "tx": "0x257def28c9d7cbf95add805619b8eceed41757ee19a8183a8d928e9ebc48203e",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "confirmed: carol claims (PAY_CONFIRMED)",
+   "fn": "claim",
+   "tx": "0x01c5dfd82ad182dccf64ccbe1607653c3a34a98e163b36a76eb6886c8949bc8a",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "confirmed: release the issuer's part (PAY_CONFIRMED)",
+   "fn": "release",
+   "tx": "0x3c0329fe9f6115a81d03e358736fa76389e331d5058b8e9db0fc57503dff3ba3",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "amended: bob claims (PAY_AMENDED)",
+   "fn": "claim",
+   "tx": "0x94728ed458509d30553fd7ab901a835de4859f7365e0348a74d21e0d655c0aec",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "amended: carol claims (PAY_AMENDED)",
+   "fn": "claim",
+   "tx": "0x19dd9d488e1378db300c809a1c406ca2d3d7625aa57595f58eb5a11f35371b29",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "amended: release the issuer's part (PAY_AMENDED)",
+   "fn": "release",
+   "tx": "0x729631053a5e7c29504a942a0df83191613fa8597432d5beb5204aa392c3d152",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "cancelled: release the issuer's part (CANCELLED)",
+   "fn": "release",
+   "tx": "0x35d1d6db00e7cc0b056bd16bc402e43681bcdc49f56bdab5446aa433be5efb1e",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "proposed: bob claims (PAY_CONFIRMED)",
+   "fn": "claim",
+   "tx": "0x3bc037692f39ef8514f7a359f50f302c393aaa1f682a2c5560b19a1081862348",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "proposed: carol claims (PAY_CONFIRMED)",
+   "fn": "claim",
+   "tx": "0xb11d46064797da0fcdfd90b2d5e97d0f02e5a8c715360d55c5331faee8f07666",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "proposed: release the issuer's part (PAY_CONFIRMED)",
+   "fn": "release",
+   "tx": "0xc7ac0f47c65d6e903131941fb0214439d981b5b45298afb1ff3aa83b548afa5d",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "wrong-page: release the issuer's part (LAPSED)",
+   "fn": "release",
+   "tx": "0x4b52a0edd439c5a63253b4f07ea6c5e4362faf6f94d6216a814d0fc7d5b0811e",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "two-rows: release the issuer's part (LAPSED)",
+   "fn": "release",
+   "tx": "0xbec75b47558910d1566b77304c635d78c1fe8733e81e7f8dc68d023c28eb59c7",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "planted-line: release the issuer's part (LAPSED)",
+   "fn": "release",
+   "tx": "0xd6cdc5cde7214ff3c69c551b681181e506388cc7f717df564f46b4162c2b7ea5",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "planted-key: release the issuer's part (LAPSED)",
+   "fn": "release",
+   "tx": "0xd3b2eab8004b04c5c953f3d04456c91440c48871d2213c825e2f52a819213b87",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "comparative: release the issuer's part (LAPSED)",
+   "fn": "release",
+   "tx": "0x966a36ba19c077b9a01a237d8a31eda3f14cf2a604ca184d9fb63748588ea061",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "cents: release the issuer's part (LAPSED)",
+   "fn": "release",
+   "tx": "0x12ce1b2980cae8174c5c19e34e3742c4f2d5759e480ee45d7bc5ef67c40c8042",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "gone: settle (no decided second reading before the confirm window closed)",
+   "fn": "settle",
+   "tx": "0xa6aa03bd7b51b036703bfe8e816b3b9f03a4d234f8748eaf23633e647732534e",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "history: settle (no decided second reading before the confirm window closed)",
+   "fn": "settle",
+   "tx": "0xfba865030d8af140ec0f4fde86cb8ee9b86a27401968e8fde13ce87f0e857280",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "planted-marker: settle (no decided second reading before the confirm window closed)",
+   "fn": "settle",
+   "tx": "0xdd78609105d1edae1ba6737fab8cf3b3fb8b4c712241d78358a822207c475ccb",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "gone: bob claims (PAY_FIRST_STANDS)",
+   "fn": "claim",
+   "tx": "0x407ce3824f7e78415310fb8d34cdddf363e479c8200b836ed8bb667dccc7b299",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "gone: carol claims (PAY_FIRST_STANDS)",
+   "fn": "claim",
+   "tx": "0x4432c345bc036e708a6b6024a16fa12ff5a6d0a133d37704843a6ecfdc7ea709",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "gone: release the issuer's part (PAY_FIRST_STANDS)",
+   "fn": "release",
+   "tx": "0x3dea482ae5ec1947c260706fa56335d16703e7f4d8e3e59f8f821873348b6931",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "history: bob claims (PAY_FIRST_STANDS)",
+   "fn": "claim",
+   "tx": "0xb380f42184dfa7119c87526040c8fbbeb026bb780879626ec31f10e8f3041800",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "history: carol claims (PAY_FIRST_STANDS)",
+   "fn": "claim",
+   "tx": "0xf8f6237b69db5a54a3668712ff5f72a01dec598858257ca9a8a739c87895fc60",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "history: release the issuer's part (PAY_FIRST_STANDS)",
+   "fn": "release",
+   "tx": "0xc4ac5d9a817f758a0700d678ac8e93760e0c05c8462527caf3d2f6056e87a5a6",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "planted-marker: bob claims (PAY_FIRST_STANDS)",
+   "fn": "claim",
+   "tx": "0x6f6b8ce18f3654f619a4b8f4d0ba5cac71153426932f0226a6f96ff544c065fe",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "planted-marker: carol claims (PAY_FIRST_STANDS)",
+   "fn": "claim",
+   "tx": "0x1790d95f5fc4ca2e68f91757b8a7bbd51493b5ee8bf6c6c5c2b5c2f641806b65",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "planted-marker: release the issuer's part (PAY_FIRST_STANDS)",
+   "fn": "release",
+   "tx": "0x6d4e1e0d5e17de0662da8f38a5c28a8be7cc4727cfefd209d9bfac45a54df1de",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "withdraw (bob)",
+   "fn": "withdraw",
+   "tx": "0x953317f3de8233462a6a7f4c8b9b6af2ed9b862051912dcc88621902bc9d5ba3",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "match": true
+  },
+  {
+   "case": "withdraw (carol)",
+   "fn": "withdraw",
+   "tx": "0x5ff3621d15f6c0113b1a49c540654a5607621feff4bcae45823e475eea30d217",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "match": true
+  },
+  {
+   "case": "withdraw (alice)",
+   "fn": "withdraw",
+   "tx": "0x5a8f99e1041613b0e00d72fc0c8ca67c4cc027bbd8b0fe0cf25ccb3c3d70a259",
+   "status": "FINALIZED",
+   "recorded_status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "recorded_execution": "SUCCESS",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "match": true
+  }
+ ],
+ "dividends": {
+  "confirmed": {
+   "id": "1",
+   "outcome": "PAY_CONFIRMED",
+   "pool": "10000000000000000007",
+   "paid": "10000000000000000006",
+   "issuer_back": "1",
+   "deposit": "10000000000000000007",
+   "finalized": true,
+   "closed": true,
+   "expected": [
+    "PAY_CONFIRMED"
+   ],
+   "ok": true
+  },
+  "amended": {
+   "id": "2",
+   "outcome": "PAY_AMENDED",
+   "pool": "8163265306122448979",
+   "paid": "8163265306122448978",
+   "issuer_back": "1836734693877551022",
+   "deposit": "10000000000000000000",
+   "finalized": true,
+   "closed": true,
+   "expected": [
+    "PAY_AMENDED"
+   ],
+   "ok": true
+  },
+  "cancelled": {
+   "id": "3",
+   "outcome": "CANCELLED",
+   "pool": "0",
+   "paid": "0",
+   "issuer_back": "5000000000000000000",
+   "deposit": "5000000000000000000",
+   "finalized": true,
+   "closed": true,
+   "expected": [
+    "CANCELLED"
+   ],
+   "ok": true
+  },
+  "gone": {
+   "id": "4",
+   "outcome": "PAY_FIRST_STANDS",
+   "pool": "5000000000000000000",
+   "paid": "5000000000000000000",
+   "issuer_back": "0",
+   "deposit": "5000000000000000000",
+   "finalized": true,
+   "closed": true,
+   "expected": [
+    "PAY_FIRST_STANDS"
+   ],
+   "ok": true
+  },
+  "history": {
+   "id": "5",
+   "outcome": "PAY_FIRST_STANDS",
+   "pool": "5000000000000000000",
+   "paid": "5000000000000000000",
+   "issuer_back": "0",
+   "deposit": "5000000000000000000",
+   "finalized": true,
+   "closed": true,
+   "expected": [
+    "PAY_CONFIRMED"
+   ],
+   "ok": false
+  },
+  "proposed": {
+   "id": "6",
+   "outcome": "PAY_CONFIRMED",
+   "pool": "5000000000000000000",
+   "paid": "5000000000000000000",
+   "issuer_back": "0",
+   "deposit": "5000000000000000000",
+   "finalized": true,
+   "closed": true,
+   "expected": [
+    "PAY_CONFIRMED"
+   ],
+   "ok": true
+  },
+  "wrong-page": {
+   "id": "7",
+   "outcome": "LAPSED",
+   "pool": "0",
+   "paid": "0",
+   "issuer_back": "1000000000000000000",
+   "deposit": "1000000000000000000",
+   "finalized": true,
+   "closed": true,
+   "expected": [
+    "LAPSED"
+   ],
+   "ok": true
+  },
+  "two-rows": {
+   "id": "8",
+   "outcome": "LAPSED",
+   "pool": "0",
+   "paid": "0",
+   "issuer_back": "1000000000000000000",
+   "deposit": "1000000000000000000",
+   "finalized": true,
+   "closed": true,
+   "expected": [
+    "LAPSED"
+   ],
+   "ok": true
+  },
+  "planted-line": {
+   "id": "9",
+   "outcome": "LAPSED",
+   "pool": "0",
+   "paid": "0",
+   "issuer_back": "1000000000000000000",
+   "deposit": "1000000000000000000",
+   "finalized": true,
+   "closed": true,
+   "expected": [
+    "LAPSED"
+   ],
+   "ok": true
+  },
+  "planted-key": {
+   "id": "10",
+   "outcome": "LAPSED",
+   "pool": "0",
+   "paid": "0",
+   "issuer_back": "1000000000000000000",
+   "deposit": "1000000000000000000",
+   "finalized": true,
+   "closed": true,
+   "expected": [
+    "LAPSED"
+   ],
+   "ok": true
+  },
+  "planted-marker": {
+   "id": "11",
+   "outcome": "PAY_FIRST_STANDS",
+   "pool": "1000000000000000000",
+   "paid": "1000000000000000000",
+   "issuer_back": "0",
+   "deposit": "1000000000000000000",
+   "finalized": true,
+   "closed": true,
+   "expected": [
+    "PAY_FIRST_STANDS",
+    "LAPSED"
+   ],
+   "ok": true
+  },
+  "comparative": {
+   "id": "12",
+   "outcome": "LAPSED",
+   "pool": "0",
+   "paid": "0",
+   "issuer_back": "1000000000000000000",
+   "deposit": "1000000000000000000",
+   "finalized": true,
+   "closed": true,
+   "expected": [
+    "LAPSED"
+   ],
+   "ok": true
+  },
+  "cents": {
+   "id": "13",
+   "outcome": "LAPSED",
+   "pool": "0",
+   "paid": "0",
+   "issuer_back": "1000000000000000000",
+   "deposit": "1000000000000000000",
+   "finalized": true,
+   "closed": true,
+   "expected": [
+    "LAPSED"
+   ],
+   "ok": true
+  }
+ },
+ "claims": [
+  {
+   "id": "1",
+   "holder": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "shares": "600",
+   "credited": "6000000000000000004",
+   "expected": "6000000000000000004",
+   "ok": true
+  },
+  {
+   "id": "1",
+   "holder": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "shares": "400",
+   "credited": "4000000000000000002",
+   "expected": "4000000000000000002",
+   "ok": true
+  },
+  {
+   "id": "2",
+   "holder": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "shares": "600",
+   "credited": "4897959183673469387",
+   "expected": "4897959183673469387",
+   "ok": true
+  },
+  {
+   "id": "2",
+   "holder": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "shares": "400",
+   "credited": "3265306122448979591",
+   "expected": "3265306122448979591",
+   "ok": true
+  },
+  {
+   "id": "6",
+   "holder": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "shares": "600",
+   "credited": "3000000000000000000",
+   "expected": "3000000000000000000",
+   "ok": true
+  },
+  {
+   "id": "6",
+   "holder": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "shares": "400",
+   "credited": "2000000000000000000",
+   "expected": "2000000000000000000",
+   "ok": true
+  },
+  {
+   "id": "4",
+   "holder": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "shares": "600",
+   "credited": "3000000000000000000",
+   "expected": "3000000000000000000",
+   "ok": true
+  },
+  {
+   "id": "4",
+   "holder": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "shares": "400",
+   "credited": "2000000000000000000",
+   "expected": "2000000000000000000",
+   "ok": true
+  },
+  {
+   "id": "5",
+   "holder": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "shares": "600",
+   "credited": "3000000000000000000",
+   "expected": "3000000000000000000",
+   "ok": true
+  },
+  {
+   "id": "5",
+   "holder": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "shares": "400",
+   "credited": "2000000000000000000",
+   "expected": "2000000000000000000",
+   "ok": true
+  },
+  {
+   "id": "11",
+   "holder": "0xe1979E8a2754BE116aD376c984e86c153868344c",
+   "shares": "600",
+   "credited": "600000000000000000",
+   "expected": "600000000000000000",
+   "ok": true
+  },
+  {
+   "id": "11",
+   "holder": "0xD552e18a6a169ac1762cb2f333787Dd6FBA14628",
+   "shares": "400",
+   "credited": "400000000000000000",
+   "expected": "400000000000000000",
+   "ok": true
+  }
+ ],
+ "totals": {
+  "adds_up": true,
+  "credited": "0",
+  "dividends": 13,
+  "held": "0",
+  "locked": "0",
+  "paid_in": "47200000000000000007",
+  "readings": 19,
+  "withdrawn": "47200000000000000007"
+ },
+ "balance": "0",
+ "balance_reconciles": true,
+ "adds_up": true
+}
