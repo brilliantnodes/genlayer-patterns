@@ -32,6 +32,8 @@ TRAPS = [
     ("Non-payment of interest: an Event of Default has occurred.", "FAILURE"),
     ("The Issuer didn’t pay the coupon and the grace period lapsed without payment.", "FAILURE"),
     ("Payment default: the grace period has elapsed.", "FAILURE"),
+    ("The Issuer didn't pay the interest; the grace period has expired.", "FAILURE"),
+    ("The interest hasn\u2019t been paid and the grace period has ended.", "FAILURE"),
     ("The Trustee has not received the interest due; the grace period has passed.", "FAILURE"),
     # the boilerplate of a real notice does not spoil a failure
     ("The Issuer failed to pay within the grace period. Capitalised terms have the meanings given in the Trust Deed. "
@@ -174,6 +176,7 @@ def test_an_earlier_intent_notice_does_not_spoil_a_later_failure_notice(env):
     ((OTHER_DATE_FAILURE,), "NOTHING", "SILENT"),
     ((OTHER_ISIN_FAILURE, OTHER_DATE_FAILURE, ROUTINE), "NOTHING", "SILENT"),
     (([ISIN_LINE, "Notice of meeting of holders to be held on 15 March 2027."],), "NO_READING", "N_UNCLASSED"),
+    ((FAILURE, [ISIN_LINE, "Notice of meeting of holders to be held on 15 March 2027."]), "NO_READING", "N_UNCLASSED"),
 ])
 def test_page_codes(env, notices, kind, pcode):
     r = first_read(env, page(*notices))
@@ -405,6 +408,14 @@ def test_a_validator_rejects_a_leader_whose_pages_do_not_give_its_kind(env):
     assert env.vm.run_validator(leader_result="FAILURE") is False
     assert env.vm.run_validator(leader_error=Exception("boom")) is False
     assert env.vm.run_validator() is True
+
+
+def test_a_leader_with_the_wrong_number_of_pages_is_rejected_even_when_its_kind_agrees(env):
+    first_read(env, page(FAILURE))
+    good = {"kind": "FAILURE", "isin": ISIN, "coupon_date": "2027-03-15", "pages": ["FAILURE"]}
+    assert env.vm.run_validator(leader_result=good) is True
+    assert env.vm.run_validator(leader_result={**good, "pages": ["FAILURE", "SILENT"]}) is False
+    assert env.vm.run_validator(leader_result={**good, "pages": []}) is False
 
 
 def test_agreement_is_on_the_kind_not_on_the_leaders_page_codes(env):

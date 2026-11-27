@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = "contracts/coupon_cover.py"
-TESTS = ["tests/direct/test_coupon_cover.py", "tests/direct/test_reading.py"]
+TESTS = ["tests/direct/test_coupon_cover.py", "tests/direct/test_reading.py", "tests/direct/test_pages.py"]
 
 MUTANTS = [
     # premium, buy and offer money

@@ -2,7 +2,7 @@
 """Run CouponCover live on GenLayer Studio and record every transaction
 (pattern of report-reader/tools/live.py, Studio backend).
 
-    LIVE_KEY_DIR=/home/claude/ic-keys-coupon python tools/live.py <tag> [--e0 <unix>|auto] [--contract 0x..]
+    LIVE_KEY_DIR=/home/claude/ic-keys-coupon <venv with genlayer-py 0.16.3>/bin/python tools/live.py <tag> [--e0 <unix>|auto] [--contract 0x..]
 
 The pages must already be live at
   https://privatecredit.brilliantnodes.com/coupon-cover/<tag>/<case>/notices.html

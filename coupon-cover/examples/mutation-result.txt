@@ -1,0 +1,99 @@
+caught    1 premium rounded down
+caught    2 premium not credited to the seller
+caught    3 premium credited to the buyer
+caught    4 buy accepted at buy_by
+caught    5 buy judged on the transaction time, not the clock
+caught    6 the seller may buy
+caught    7 named buyer ignored
+caught    8 digest not checked
+caught    9 a larger premium accepted
+caught   10 bought twice
+caught   11 refused value kept
+caught   12 offer value not checked
+caught   13 payout floor lowered
+caught   14 payout with a leading zero
+caught   15 premium of 0 bps
+caught   16 credited at the decision, before finality
+caught   17 collateral left locked at the decision
+caught   18 confirm credits twice
+caught   19 confirm ignores the hash
+caught   20 anyone confirms
+caught   21 trigger pays the seller
+caught   22 not-confirmed pays the buyer
+caught   23 expiry pays the buyer
+caught   24 remark posts after credited
+caught   25 withdraw above the credit
+caught   26 withdraw does not debit
+caught   27 anyone cancels
+caught   28 a bought cover cancelled
+caught   29 lapse before buy_by
+caught   30 expiry during the reading period
+caught   31 expiry of an open confirmation
+caught   32 a final cover settles again
+caught   33 one failure reading pays
+caught   34 no gap before the confirmation
+caught   35 gap measured from the grace end
+caught   36 confirmation a minute early
+caught   37 confirmation window never closes
+caught   38 reading before the grace end
+caught   39 reading after the close
+caught   40 clock runs back
+caught   41 silence decides a confirmation
+caught   42 no reading decides a confirmation
+caught   43 a paid notice ends the reading period
+caught   44 attempts unbounded
+caught   45 buy_by may be after the grace end
+caught   46 grace end before the coupon date
+caught   47 grace end in the past
+caught   48 no five-year limit
+caught   49 reading period of 29 minutes
+caught   50 gap of 9 minutes
+caught   51 confirmation window of 29 minutes
+caught   52 ISIN check digit ignored
+caught   53 issuer's own domain allowed
+caught   54 issuer's subdomain allowed
+caught   55 unknown field allowed
+caught   56 a page twice
+caught   57 three pages
+caught   58 private hosts allowed
+caught   59 fragment allowed
+caught   60 seller as named buyer
+caught   61 digest over the raw input
+caught   62 grace-over wording not required
+caught   63 intent beside failure ignored
+caught   64 relief beside failure ignored
+caught   65 paid beside failure ignored
+caught   66 negation ignored
+caught   67 negation look-back crosses digits
+caught   68 negated failure counts as failure
+caught   69 negated 'event of default' kept
+caught   70 longest match off
+caught   71 boilerplate table off
+caught   72 contractions not read
+caught   73 a long page cut instead of refused
+caught   74 delimiters left in the page
+caught   75 source's name anywhere on the page
+caught   76 model's source name not checked
+caught   77 page kind not checked
+caught   78 quote check off
+caught   79 completeness check off
+caught   80 short parts accepted as quotes
+caught   81 relevance ignores the date
+caught   82 relevance ignores the ISIN
+caught   83 blocks not capped
+caught   84 blocks run past the next ISIN line
+caught   85 unclassed notice allowed
+caught   86 mixed block allowed
+caught   87 failure beside a paid block
+caught   88 too many notices allowed
+caught   89 isin case kept
+caught   90 zero-width characters kept
+caught   91 ordinals not read
+caught   92 date boundaries off
+caught   93 pages against each other allowed
+caught   94 a broken page beside a failure
+caught   95 absent pages count as silence
+caught   96 validator ignores the kind
+caught   97 leader's kind not recomputed
+caught   98 leader's page count not checked
+98 of 98 mutants caught

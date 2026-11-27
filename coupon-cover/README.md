@@ -50,7 +50,7 @@ A text page is cut into lines. Every line holding a valid ISIN starts a **notice
 | The same failure notice for ISIN `QZCALDRB3102`, the issuer's 2031 series | (not about this coupon) | the block's first line must hold the frozen ISIN |
 | The same failure notice for the coupon of 15 September 2026 | (not about this coupon) | the coupon date must be printed in the block |
 
-All 49 phrase traps tested are in [`tests/direct/test_reading.py`](tests/direct/test_reading.py).
+All 51 phrase traps tested are in [`tests/direct/test_reading.py`](tests/direct/test_reading.py).
 
 ### Outcomes of a reading
 
@@ -76,6 +76,7 @@ With two notice pages, a FAILURE (or NO_FAILURE) on one stands if the other agre
 - **Only the kind moves money, and code computes it.** The leader's result is `{kind, isin, coupon_date, pages}`. Each validator checks the leader's page codes give the leader's kind under the combining rule, reads the pages itself, and accepts only if the **kind, the anchored ISIN and the canonical coupon date** are exactly its own. Two validator-acceptable readings can never pay differently: there is one kind per accepted reading, and each kind has one money effect per state. The leader's per-page codes are kept in the attempt log for the record only.
 - **The model's copy cannot move money by itself.** A copied line must be printed on the validator's own copy; every notice about this coupon must have been copied; the class comes from the page's words, not the model's. A planted instruction can at most make a reading decide nothing: one that tells the model to copy nothing gives `N_INCOMPLETE`; one inside the key line is read by code with the rest of the line and clashes (`N_MIXED`); one that tries to close the data block finds our markers removed from the page.
 - **Whoever calls first cannot choose the outcome.** In the reading period only FAILURE binds, and only to open the confirmation; anyone can read again. The confirmation needs a second FAILURE at least `confirm_gap` later. Silence or a dark page at confirmation decides nothing (a flaky render cannot end the cover); only an affirmative non-failure notice ends it early.
+- **Two readings decide.** TRIGGERED needs FAILURE twice. NOT_CONFIRMED needs a FAILURE and then, in the confirmation window, an affirmative paid or relief notice for this ISIN and coupon date with no failure notice beside it: a change in what the source publishes, not a render glitch (a dark or cut page is no reading). EXPIRED needs no reading at all: silence is the paid case.
 - **Time is the transaction's.** Every write moves the cover's clock to its timestamp if later; it never runs back. Every rule compares that clock with UTC minutes frozen at the offer.
 - **Finality.** An outcome moves the payout from `locked` to `pending` and the contract posts `confirm_outcome(cover, hash)` to itself with `on='finalized'` (ReportReader's pattern). The network runs it only after the deciding transaction is finalized, appeals included; it credits the payout once, and only if the hash matches the stored outcome. Premiums and refused payments are credited at once (deterministic transactions). `withdraw` pays credits (checker v2's pattern).
 - **Accounting.** `totals()`: `locked + pending + credited` is every wei paid in through `offer` and `buy` and not withdrawn, and equals the contract's balance once withdrawals are finalized. `offer` and `buy` never raise: a refusal credits the value back.
@@ -99,22 +100,22 @@ Reused, with credit: ReportReader (`genlayer-patterns/report-reader`): URL and h
 Direct mode, web pages and the model mocked:
 
 - [`test_coupon_cover.py`](tests/direct/test_coupon_cover.py) (122): every offer refusal (69 cases, each credited back and reconciled), premium rounding, every buy refusal, cancel and lapse, the full lifecycle (normal failure pair, paid, silence, readings that bind nothing, NOT_CONFIRMED, unconfirmed expiry, a confirmation past the reading period), every time edge (exact opening and closing seconds, the gap's first second), the clock never running back, finality (only the contract confirms, a wrong hash credits nothing, no double credit, `remark`), withdraw, views, and random lifecycles that always reconcile.
-- [`test_reading.py`](tests/direct/test_reading.py) (158): the 49 phrase traps, date forms, ISIN check digits and word boundaries, every page code through a real reading, block boundaries and the six-line cap, quote and completeness checks, answers out of form, wrong pages, a dark and a too-long page, three planted instructions, two-page combining, and the validators' equivalence check (agreement, disagreement, a leader whose pages do not give its kind, a leader error).
+- [`test_reading.py`](tests/direct/test_reading.py) (162): the 51 phrase traps, date forms, ISIN check digits and word boundaries, every page code through a real reading, block boundaries and the six-line cap, quote and completeness checks, answers out of form, wrong pages, a dark and a too-long page, three planted instructions, two-page combining, and the validators' equivalence check (agreement, disagreement, a leader whose pages do not give its kind or are the wrong number, a leader error).
 - [`test_pages.py`](tests/direct/test_pages.py) (15): the live run's own pages, turned from HTML into text, read through the contract.
 
 ```bash
 cd coupon-cover
-/path/to/venv-genlayer-test-0.29/bin/python -m pytest tests/direct -q          # GenVM v0.2 (Studio): 295 passed
+/path/to/venv-genlayer-test-0.29/bin/python -m pytest tests/direct -q          # GenVM v0.2 (Studio): 299 passed
 python3 tools/port_bradbury.py contracts/coupon_cover.py bradbury/build/coupon_cover.py --phase3
-tools/test_v6.sh /path/to/venv-genlayer-test-0.30.0rc2                          # GenVM v0.6.0-rc17: 295 passed
+tools/test_v6.sh /path/to/venv-genlayer-test-0.30.0rc2                          # GenVM v0.6.0-rc17: 299 passed
 PYTHONPATH=. /path/to/venv/bin/python tools/mutate.py                           # mutation check
 ```
 
-**Mutation check** ([`tools/mutate.py`](tools/mutate.py)): MUTATION_RESULT
+**Mutation check** ([`tools/mutate.py`](tools/mutate.py)): **98 of 98 deliberate breaks caught** ([`examples/mutation-result.txt`](examples/mutation-result.txt)): the money paths, finality, seen-twice and every time rule, the terms checks, every phrase-table rule (negation, longest match, boilerplate, grace-over wording), the quote, completeness and anchoring checks, page combining and the validators' equivalence check. Each mutant is one change to a temporary copy of the contract; the contract itself is never modified.
 
 ## Live run on Studio (phase 2)
 
-`tools/make_pages.py c1 2026-11-16 pages` wrote twelve fictional pages to [`pages/c1/`](pages/c1) (list and expected readings in [`pages/c1/manifest.json`](pages/c1/manifest.json)), to be served at `https://privatecredit.brilliantnodes.com/coupon-cover/c1/<case>/notices.html`. Once they are live, `tools/live.py c1 --e0 auto` deploys the contract and runs twelve covers (the normal case, a two-page cover, each kind of reading, two planted-instruction pages and a wrong page) plus a refused offer, a refused buy, a reading before the grace end and a confirmation before the gap; `tools/verify.py examples/live-studio-c1.json` checks the record against the chain. Results: pending.
+`tools/make_pages.py c1 2026-11-16 pages` wrote twelve fictional pages to [`pages/c1/`](pages/c1) (list and expected readings in [`pages/c1/manifest.json`](pages/c1/manifest.json)), to be served at `https://privatecredit.brilliantnodes.com/coupon-cover/c1/<case>/notices.html`. Once they are live, `LIVE_KEY_DIR=<key folder> python tools/live.py c1 --e0 auto` (a client with genlayer-py 0.16.3) deploys the contract and runs twelve covers (the normal case, a two-page cover, each kind of reading, two planted-instruction pages and a wrong page) plus a refused offer, a refused buy, a reading before the grace end and a confirmation before the gap; `tools/verify.py examples/live-studio-c1.json` checks the record against the chain. Results: pending.
 
 ## Limits, stated plainly
 
