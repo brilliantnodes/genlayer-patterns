@@ -74,6 +74,26 @@ TRAPS = [
     ("The Issuer did not pay on the due date; payment is permitted within the grace period.", "INTENT"),
     ("The interest was not paid on 15 March 2027 and may still be paid within the grace period.", "INTENT"),
     ("The interest will be paid within the grace period.", "INTENT"),
+    # conditional clauses on the failure's own line (independent review 2): their failure and grace-over wording is intent
+    ("The Issuer did not pay the interest due on 15 March 2027. The Trustee is assessing whether an Event of Default has occurred.", "INTENT"),
+    ("The Issuer did not pay the interest due on 15 March 2027. The Trustee will determine whether an Event of Default has occurred.", "INTENT"),
+    ("The interest due 15 March 2027 was not paid; holders will be told once the grace period has expired.", "INTENT"),
+    ("The interest due 15 March 2027 was not paid. When the grace period has expired, the Trustee will write again.", "INTENT"),
+    ("The interest due 15 March 2027 was not paid. Unless paid before the grace period has expired, an Event of Default occurs.", "INTENT"),
+    ("Where the interest due 15 March 2027 has not been paid within the grace period, the Trustee may accelerate the Notes.", "INTENT"),
+    ("In case the interest due 15 March 2027 was not paid within the grace period, holders should contact the Trustee.", "INTENT"),
+    ("The interest due 15 March 2027 was not paid; until the grace period has expired no Event of Default occurs.", "INTENT"),
+    ("The interest due 15 March 2027 was not paid. Whenever a grace period has expired, the Trustee publishes a notice.", "INTENT"),
+    # a clause without a condition still counts, and 'when due' is a fact, not a condition
+    ("The Issuer failed to pay the interest due 15 March 2027 and the grace period has expired. Holders asking whether to claim may write to the Trustee.", "FAILURE"),
+    ("The Issuer failed to pay the interest due on 15 March 2027 when due. The grace period has expired.", "FAILURE"),
+    ("The Issuer did not pay the interest due on 15 March 2027; holders should contact the Trustee. The grace period has expired.", "FAILURE"),
+    # an earlier coupon's failure on the same line (independent review 2)
+    ("The Issuer failed to pay on 15 September 2026 and the grace period has expired; the next coupon falls on 15 March 2027.", "MIXED"),
+    ("The Issuer failed to pay the September 2026 coupon; the grace period has expired. The next coupon is on 15 March 2027.", "MIXED"),
+    ("The Issuer failed to pay the interest for the period ended 15 September 2026; the grace period has expired. Next payment 15 March 2027.", "MIXED"),
+    ("The Issuer failed to pay the interest due 15 March 2027; the grace period expired on 14 April 2027.", "FAILURE"),
+    ("The Issuer failed to pay the interest due 15 March 2027 and the grace period has expired; the interest due 15 September 2027 is not affected.", "MIXED"),
     # another due date on the failure's own line
     ("The Issuer failed to pay the interest due on 15 September 2026; the grace period has expired. The next interest is due 15 March 2027.", "MIXED"),
     # paid, and negated failure wording
@@ -117,7 +137,7 @@ BLOCK_TRAPS = [
     # outside words may only veto, never complete (independent review 1)
     ("The Issuer failed to pay the interest due on 15 September 2026. The grace period has expired.\nThe next Interest Payment Date is 15 March 2027.", "MISSED"),
     ("The Issuer did not pay the interest due on 15 March 2027 on that date.\nAn Event of Default has occurred under the revolving credit facility.", "MISSED"),
-    ("The interest due 15 March 2027 was not paid on its due date.\nThis page is updated when a grace period has expired.", "MISSED"),
+    ("The interest due 15 March 2027 was not paid on its due date.\nThis page is updated when a grace period has expired.", "INTENT"),
     ("The Issuer failed to pay the interest.\nCoupon of 15 March 2027: the grace period has expired.", "MISSED"),
     ("The Issuer failed to pay the interest due 15 March 2027 and the grace period has expired.\nUpdate: the interest has since been paid in full.", "MIXED"),
     ("The Issuer failed to pay the interest due 15 March 2027 and the grace period has expired.\nThe Issuer expects to pay on 30 April 2027.", "INTENT"),
@@ -135,6 +155,7 @@ def test_outside_words_only_veto(mod, text, cls):
     ("failed to pay the coupon 2026-09-15; grace period expired", True),
     ("interest payable 15.09.2026 was not paid", True),
     ("the interest due on september 15, 2026 was not paid", True),
+    ("the interest due on 15 march 2027 was not paid; the next interest is due on 15 september 2027", True),
     ("failed to pay the interest due on 15 march 2027. the grace period expired on 14 april 2027", False),
     ("the interest due 15 march 2027 was not paid", False),
     ("notice dated 16 april 2027: the interest due 15 march 2027 was not paid", False),
@@ -512,3 +533,26 @@ def test_silence_and_a_notice_are_different_readings(env):
     assert env.vm.run_validator() is True  # both decide nothing (NOTHING, no ISIN or date found)
     mocks(env, {URL: (page(PAID), answer(isin_lines(page(PAID))))})
     assert env.vm.run_validator() is False
+
+
+@pytest.mark.parametrize("line,earlier", [
+    ("failed to pay on 15 september 2026", True),
+    ("failed to pay the september 2026 coupon", True),
+    ("failed to pay the sept 2026 coupon", True),
+    ("failed to pay the march 2027 coupon", False),
+    ("failed to pay on 15 march 2027; the grace period expired on 14 april 2027", False),
+    ("failed to pay on 2027-03-14", True),
+    ("failed to pay on 14.03.2027", True),
+    ("notes due 2029: failed to pay on 15 march 2027", False),
+])
+def test_earlier_dates_on_the_line(mod, line, earlier):
+    assert mod._earlier_date(line, "2027-03-15") is earlier
+
+
+@pytest.mark.parametrize("line,parts", [
+    ("a. b; c: d? e! f", ["a", " b", " c", " d", " e", " f"]),
+    ("due 15.03.2027 and mar.15", ["due 15.03.2027 and mar.15"]),
+    ("ends.", ["ends", ""]),
+])
+def test_clauses(mod, line, parts):
+    assert mod._clauses(line) == parts

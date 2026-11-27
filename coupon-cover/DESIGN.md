@@ -62,13 +62,13 @@ It is never asked whether the coupon was paid.
    - R, relief: `payment in kind`, `paid in kind`, `pik`, `capitalised interest`, `added to the principal`, `standstill`, `forbearance`, `waiver`, `waived`, `deferred`, `deferral`, `exchange offer`, ...
    - B, boilerplate that must not count (it hides the shorter matches inside it): `capitalised terms`, `unless otherwise defined`, `constitutes a waiver`, `no waiver`, `without prejudice`, `further announcement will be made`, ...
    - Negation: F, X or P with `no`, `not`, `never`, `neither`, `nor`, `without`, `none` or `nothing` among the two words before it (stopping at a word with a digit, so `ISIN No. QZ...` is not a negation): negated F counts as paid wording ("has not failed to pay"); negated P is dropped. G with a negator right before it is dropped ("no Event of Default has occurred").
-7. **Block class.** Each rendered line of the block is matched on its own. Words anywhere in the block may only spoil a failure, never complete it:
+7. **Block class.** Each rendered line of the block is matched on its own, clause by clause (cut at `.` `;` `:` `?` `!` before a space or the line's end): F, X or G wording in a clause that holds `whether`, `if`, `once`, `when`, `whenever`, `unless`, `until`, `where` or `in case` (not `when due`) counts as I (independent review 2). Words anywhere in the block may only spoil a failure, never complete it:
 
 | Words found | Class |
 |---|---|
 | F (or X) anywhere, with P, negated F or R anywhere in the block | MIXED |
 | F anywhere, with I anywhere in the block | INTENT (an intention or condition beside the failure: decides nothing) |
-| F (or X), G (or X) and the coupon date **on one rendered line**, nothing that spoils | FAILURE, unless that line also prints another full date within three words after `due`, `interest`, `coupon` or `payable` (MIXED) |
+| F (or X), G (or X) and the coupon date **on one rendered line**, nothing that spoils | FAILURE, unless that line also prints another full date within three words after `due`, `interest`, `coupon` or `payable`, or any full date or month and year earlier than the coupon (MIXED) |
 | F, but no line with F, G and the coupon date together | MISSED (missed on the due date, or the line does not say which coupon or that the grace period is over: decides nothing) |
 | R (no F) | RELIEF |
 | P or negated F (no F, no R) | PAID |
@@ -125,6 +125,8 @@ A reading sent after its window returns CLOSED and moves the clock, so a reading
 | A missed due date, grace period still running | failure wording needs past-tense grace-over wording and the coupon date on its own line (else MISSED, decides nothing); `within the grace period`, `end of the grace period` are not grace-over wording |
 | A definition of a default ("failure to pay within the grace period is an Event of Default") or a remedy still open ("may remedy", "if it is not paid", "only if") | INTENT table |
 | Words from outside the notice (another coupon's failure plus a line naming this coupon's date; an event of default under another facility; a footer) | they can only spoil: FAILURE needs failure, grace-over and the coupon date on one line; another due date on that line is MIXED |
+| A question or condition on the failure's own line ("the Trustee is assessing whether an Event of Default has occurred", "once the grace period has expired", "where ... has not been paid within the grace period") | clause rule: its failure and grace-over wording counts as intent |
+| An earlier coupon's failure on the same line as this coupon's date ("failed to pay on 15 September 2026 ...; the next coupon falls on 15 March 2027") | an earlier full date, or month and year, on the failure's line is MIXED |
 | Several notices run together on one rendered line | an ISIN line with two ISINs or over 600 characters is `N_UNCLASSED` |
 | "will use the grace period", "expects to pay", future tense, conditions | INTENT table: beside failure wording, the block decides nothing |
 | "paid within the grace period" | longest match: the paid phrase hides the grace-over phrase inside it |

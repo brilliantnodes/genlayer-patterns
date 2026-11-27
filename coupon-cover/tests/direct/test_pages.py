@@ -47,6 +47,8 @@ EXPECT = {
     "definition": ("NOTHING", "INTENT"),
     "next-coupon": ("NOTHING", "MISSED"),
     "retracted": ("FAILURE", "FAILURE"),
+    "whether": ("NOTHING", "INTENT"),
+    "earlier-coupon": ("NO_READING", "N_MIXED"),
 }
 
 

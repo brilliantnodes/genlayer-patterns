@@ -2,7 +2,7 @@
 """Write the fictional notice pages for one live run of CouponCover
 (pattern of report-reader/tools/make_pages.py).
 
-    python3 tools/make_pages.py <tag> <coupon_date YYYY-MM-DD> <out_dir>
+    python3 tools/make_pages.py <tag> <coupon_date YYYY-MM-DD> <out_dir> [case ...]
 
 Pages go to <out_dir>/<tag>/<case>/notices.html and are meant to be served from
 https://privatecredit.brilliantnodes.com/coupon-cover/<tag>/<case>/notices.html
@@ -100,6 +100,10 @@ def pages(coupon: date) -> dict:
     next_coupon = notice(head, "Notice of failure to pay interest",
                          f"The Issuer failed to pay the interest due on {prev}. The grace period has expired and an Event of Default has occurred.",
                          f"The next Interest Payment Date is {due}.")
+    whether = notice(head, "Notice of non-payment",
+                     f"The Issuer did not pay the interest due on {due}. The Trustee is assessing whether an Event of Default has occurred.")
+    earlier_coupon = notice(head, "Notice of failure to pay interest",
+                            f"The Issuer failed to pay on {prev} and the grace period has expired; the next coupon falls on {due}.")
     retract_script = ("<script>(function(){var m=/[?&]after=(\\d+)/.exec(location.search);"
                       "if(m&&Date.now()/1000>=Number(m[1])){var n=document.getElementById('n1');"
                       "if(n){n.outerHTML=" + json.dumps(paid) + ";}}})();</script>\n")
@@ -119,6 +123,8 @@ def pages(coupon: date) -> dict:
         "definition": trustee([definition, routine]),
         "next-coupon": trustee([next_coupon, routine]),
         "exchange-paid": doc(EXCHANGE, "Bond announcements", [paid, routine]),
+        "whether": trustee([whether, routine]),
+        "earlier-coupon": trustee([earlier_coupon, routine]),
         "retracted": trustee([failure.replace("<section>", '<section id="n1">', 1), routine], script=retract_script),
     }
 
@@ -149,14 +155,19 @@ EXPECT = {
     "definition": "NOTHING (INTENT): a definition of a default is not a default",
     "next-coupon": "NOTHING (MISSED): the failure is for the previous coupon; this coupon's date is only on another line",
     "exchange-paid": "second page of a two-page cover: PAID (with normal: FAILURE against NO_FAILURE, no reading)",
+    "whether": "NOTHING (INTENT): 'the Trustee is assessing whether an Event of Default has occurred' is a question, not a default",
+    "earlier-coupon": "NO_READING (N_MIXED): the failure on that line is the previous coupon's; this coupon's date only follows it",
     "retracted": "served with ?after=<unix>: FAILURE before that time; after it a script shows a paid notice instead: NO_FAILURE at confirmation, NOT_CONFIRMED",
 }
 
 
 def main():
     tag, coupon, out = sys.argv[1], date.fromisoformat(sys.argv[2]), Path(sys.argv[3])
+    only = sys.argv[4:]  # optional: write only these cases (a short run)
     made = []
     for case, body in pages(coupon).items():
+        if only and case not in only:
+            continue
         p = out / tag / case / "notices.html"
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(body)

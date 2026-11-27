@@ -717,15 +717,73 @@ def _other_due_date(line: str, coupon_date: str) -> bool:
     return any(ymd != want and any(w in DUE_WORDS for w in toks[max(0, i - 3):i]) for i, ymd in _full_dates(line))
 
 
+SUBORDINATORS = ("whether", "if", "once", "when", "whenever", "unless", "until", "where")  # a clause with one of these is a question or a condition
+NOT_CONDITIONS = (("when", "due"),)  # 'failed to pay when due' states a fact
+MONTH_NUMBER = dict([(m, k + 1) for k, m in enumerate(MONTHS)] + [(m[:3], k + 1) for k, m in enumerate(MONTHS)] + [("sept", 9)])
+
+
+def _clauses(ln: str) -> list:
+    """The line cut into clauses at '.', ';', ':', '?' or '!' followed by a
+    space or the end of the line ('15.03.2027' is not cut)."""
+    out, cur = [], ""
+    for i, ch in enumerate(ln):
+        if ch in ".;:?!" and (i + 1 == len(ln) or ln[i + 1].isspace()):
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    out.append(cur)
+    return out
+
+
+def _conditional(toks: list) -> bool:
+    for i, t in enumerate(toks):
+        if t in SUBORDINATORS and not any(t == a and i + 1 < len(toks) and toks[i + 1] == b for a, b in NOT_CONDITIONS):
+            return True
+    return any(toks[i:i + 2] == ["in", "case"] for i in range(len(toks) - 1))
+
+
+def _line_classes(ln: str) -> set:
+    """A line's classes, clause by clause: failure or grace-over wording in a
+    clause that is a question or a condition ('whether', 'if', 'once',
+    'when', 'unless', 'until', 'where', 'in case') counts as intent, so it
+    can only spoil."""
+    out = set()
+    for cl in _clauses(ln):
+        toks = _tokens(cl)
+        c = {k for _s, _e, k in _matches(toks)} - {"B"}
+        if c & {"F", "X", "G"} and _conditional(toks):
+            c = (c - {"F", "X", "G"}) | {"I"}
+        out |= c
+    return out
+
+
+def _earlier_date(line: str, coupon_date: str) -> bool:
+    """The line prints a full date earlier than the coupon date, or a month
+    and year before the coupon's month ('the September 2026 coupon')."""
+    want = _parse_day(coupon_date)
+    if any(ymd < want for _i, ymd in _full_dates(line)):
+        return True
+    toks = [t.strip("()[];:.,") for t in _date_text(line).split()]
+    for i in range(len(toks) - 1):
+        mo, yr = toks[i], toks[i + 1]
+        if mo in MONTH_NUMBER and len(yr) == 4 and _digits(yr) and not (i > 0 and _digits(toks[i - 1]) and len(toks[i - 1]) <= 2):
+            if (int(yr), MONTH_NUMBER[mo]) < want[:2]:
+                return True
+    return False
+
+
 def _block_class(lines: list, coupon_date: str) -> str:
     """One notice block's class, from the closed tables (see get_rules).
     Words anywhere in the block may only spoil a failure: paid, negated
     failure or relief wording makes it MIXED, intent or condition wording
     makes it INTENT. FAILURE needs failure wording, grace-over wording and
-    the coupon date on one rendered line, and no other due date on that
-    line (MIXED); failure wording without that line is MISSED."""
+    the coupon date on one rendered line, and no other due date and no
+    earlier date or month on that line (MIXED); failure or grace-over
+    wording in a conditional clause counts as intent; failure wording
+    without that line is MISSED."""
     forms = _date_forms(coupon_date)
-    per = [{c for _s, _e, c in _matches(_tokens(ln))} - {"B"} for ln in lines]
+    per = [_line_classes(ln) for ln in lines]
     cls = set().union(*per) if per else set()
     f = "F" in cls or "X" in cls
     paid = "P" in cls or "N" in cls
@@ -738,7 +796,7 @@ def _block_class(lines: list, coupon_date: str) -> str:
         hits = [ln for ln, c in zip(lines, per) if ("F" in c or "X" in c) and ("G" in c or "X" in c) and _has_date(ln, forms)]
         if not hits:
             return "MISSED"  # missed on the due date, or the grace period not said to be over on the notice's own line: decides nothing
-        return "MIXED" if any(_other_due_date(ln, coupon_date) for ln in hits) else "FAILURE"
+        return "MIXED" if any(_other_due_date(ln, coupon_date) or _earlier_date(ln, coupon_date) for ln in hits) else "FAILURE"
     if relief:
         return "RELIEF"
     if paid:
@@ -1302,6 +1360,8 @@ class CouponCover(gl.Contract):
             "date_forms": "YYYY-MM-DD, DD.MM.YYYY (or D.M.YYYY), D Month YYYY, Month D YYYY, with Mon or Mon. (Sept for September); ordinals and commas read away; slashed dates not accepted",
             "failure": "failure wording, past-tense grace-over wording and the coupon date on one rendered line, no other due date on that line, and no paid, negated-failure, relief or intent wording anywhere in the block",
             "failure_after_grace_words": list(FAILURE_AFTER_GRACE_WORDS), "due_words": list(DUE_WORDS),
+            "conditional_clause": "a clause (cut at . ; : ? ! before a space) holding one of " + ", ".join(SUBORDINATORS) + " or 'in case' (not 'when due') turns its failure and grace-over wording into intent",
+            "earlier_dates": "a full date before the coupon date, or a month and year before its month, on the failure's line: MIXED",
             "isin_line": f"one ISIN only and at most {MAX_LINE_CHARS} characters, else no reading",
             "pages": "every page must be read: a page that is down, not its publisher's or unreadable makes the reading NO_READING",
             "agreement": "exact: the kind, the anchored ISIN and the canonical coupon date",

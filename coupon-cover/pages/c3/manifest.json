@@ -1,0 +1,36 @@
+{
+ "tag": "c3",
+ "coupon_date": "2026-11-16",
+ "pages": [
+  {
+   "case": "normal",
+   "file": "pages/c3/normal/notices.html",
+   "serve_at": "https://privatecredit.brilliantnodes.com/coupon-cover/c3/normal/notices.html",
+   "expect": "FAILURE, then FAILURE again after the gap: TRIGGERED, the buyer is paid"
+  },
+  {
+   "case": "paid",
+   "file": "pages/c3/paid/notices.html",
+   "serve_at": "https://privatecredit.brilliantnodes.com/coupon-cover/c3/paid/notices.html",
+   "expect": "NO_FAILURE (PAID); binds nothing in the reading period; settle: EXPIRED, the seller gets the collateral"
+  },
+  {
+   "case": "whether",
+   "file": "pages/c3/whether/notices.html",
+   "serve_at": "https://privatecredit.brilliantnodes.com/coupon-cover/c3/whether/notices.html",
+   "expect": "NOTHING (INTENT): 'the Trustee is assessing whether an Event of Default has occurred' is a question, not a default"
+  },
+  {
+   "case": "earlier-coupon",
+   "file": "pages/c3/earlier-coupon/notices.html",
+   "serve_at": "https://privatecredit.brilliantnodes.com/coupon-cover/c3/earlier-coupon/notices.html",
+   "expect": "NO_READING (N_MIXED): the failure on that line is the previous coupon's; this coupon's date only follows it"
+  },
+  {
+   "case": "retracted",
+   "file": "pages/c3/retracted/notices.html",
+   "serve_at": "https://privatecredit.brilliantnodes.com/coupon-cover/c3/retracted/notices.html",
+   "expect": "served with ?after=<unix>: FAILURE before that time; after it a script shows a paid notice instead: NO_FAILURE at confirmation, NOT_CONFIRMED"
+  }
+ ]
+}

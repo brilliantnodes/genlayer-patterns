@@ -499,10 +499,52 @@ def _other_due_date(line: str, coupon_date: str) -> bool:
  want = _parse_day(coupon_date)
  toks = [t.strip('()[];:.,') for t in _date_text(line).split()]
  return any((ymd != want and any((w in DUE_WORDS for w in toks[max(0, i - 3):i])) for i, ymd in _full_dates(line)))
+SUBORDINATORS = ('whether', 'if', 'once', 'when', 'whenever', 'unless', 'until', 'where')
+NOT_CONDITIONS = (('when', 'due'),)
+MONTH_NUMBER = dict([(m, k + 1) for k, m in enumerate(MONTHS)] + [(m[:3], k + 1) for k, m in enumerate(MONTHS)] + [('sept', 9)])
+
+def _clauses(ln: str) -> list:
+ out, cur = ([], '')
+ for i, ch in enumerate(ln):
+  if ch in '.;:?!' and (i + 1 == len(ln) or ln[i + 1].isspace()):
+   out.append(cur)
+   cur = ''
+  else:
+   cur += ch
+ out.append(cur)
+ return out
+
+def _conditional(toks: list) -> bool:
+ for i, t in enumerate(toks):
+  if t in SUBORDINATORS and (not any((t == a and i + 1 < len(toks) and (toks[i + 1] == b) for a, b in NOT_CONDITIONS))):
+   return True
+ return any((toks[i:i + 2] == ['in', 'case'] for i in range(len(toks) - 1)))
+
+def _line_classes(ln: str) -> set:
+ out = set()
+ for cl in _clauses(ln):
+  toks = _tokens(cl)
+  c = {k for _s, _e, k in _matches(toks)} - {'B'}
+  if c & {'F', 'X', 'G'} and _conditional(toks):
+   c = c - {'F', 'X', 'G'} | {'I'}
+  out |= c
+ return out
+
+def _earlier_date(line: str, coupon_date: str) -> bool:
+ want = _parse_day(coupon_date)
+ if any((ymd < want for _i, ymd in _full_dates(line))):
+  return True
+ toks = [t.strip('()[];:.,') for t in _date_text(line).split()]
+ for i in range(len(toks) - 1):
+  mo, yr = (toks[i], toks[i + 1])
+  if mo in MONTH_NUMBER and len(yr) == 4 and _digits(yr) and (not (i > 0 and _digits(toks[i - 1]) and (len(toks[i - 1]) <= 2))):
+   if (int(yr), MONTH_NUMBER[mo]) < want[:2]:
+    return True
+ return False
 
 def _block_class(lines: list, coupon_date: str) -> str:
  forms = _date_forms(coupon_date)
- per = [{c for _s, _e, c in _matches(_tokens(ln))} - {'B'} for ln in lines]
+ per = [_line_classes(ln) for ln in lines]
  cls = set().union(*per) if per else set()
  f = 'F' in cls or 'X' in cls
  paid = 'P' in cls or 'N' in cls
@@ -515,7 +557,7 @@ def _block_class(lines: list, coupon_date: str) -> str:
   hits = [ln for ln, c in zip(lines, per) if ('F' in c or 'X' in c) and ('G' in c or 'X' in c) and _has_date(ln, forms)]
   if not hits:
    return 'MISSED'
-  return 'MIXED' if any((_other_due_date(ln, coupon_date) for ln in hits)) else 'FAILURE'
+  return 'MIXED' if any((_other_due_date(ln, coupon_date) or _earlier_date(ln, coupon_date) for ln in hits)) else 'FAILURE'
  if relief:
   return 'RELIEF'
  if paid:
@@ -985,4 +1027,4 @@ class CouponCover(gl.contract.Contract):
 
  @gl.public.view
  def get_rules(self) -> dict:
-  return {'kinds': list(KINDS), 'page_codes': list(PAGE_CODES), 'states': list(STATES), 'failure_words': list(FAILURE_WORDS), 'grace_over_words': list(GRACE_OVER_WORDS), 'paid_words': list(PAID_WORDS), 'intent_words': list(INTENT_WORDS), 'relief_words': list(RELIEF_WORDS), 'boilerplate_words': list(BOILERPLATE_WORDS), 'negators': list(NEGATORS), 'negation_window_words': NEGATION_WINDOW, 'grace_negation_window_words': GRACE_NEGATION_WINDOW, 'block': f'a line holding a valid ISIN starts a notice block, which runs to the next such line, at most {BLOCK_LINES} lines', 'about_this_coupon': "the block's first line holds the frozen ISIN and one of its lines prints the coupon date in an accepted form", 'date_forms': 'YYYY-MM-DD, DD.MM.YYYY (or D.M.YYYY), D Month YYYY, Month D YYYY, with Mon or Mon. (Sept for September); ordinals and commas read away; slashed dates not accepted', 'failure': 'failure wording, past-tense grace-over wording and the coupon date on one rendered line, no other due date on that line, and no paid, negated-failure, relief or intent wording anywhere in the block', 'failure_after_grace_words': list(FAILURE_AFTER_GRACE_WORDS), 'due_words': list(DUE_WORDS), 'isin_line': f'one ISIN only and at most {MAX_LINE_CHARS} characters, else no reading', 'pages': "every page must be read: a page that is down, not its publisher's or unreadable makes the reading NO_READING", 'agreement': 'exact: the kind, the anchored ISIN and the canonical coupon date', 'anchor_lines': ANCHOR_LINES, 'block_lines': BLOCK_LINES, 'max_copied_lines': MAX_COPIED, 'quote_min_chars': QUOTE_MIN, 'page_chars': PAGE_CHARS, 'min_payout_wei': _s(MIN_PAYOUT), 'premium': 'ceil(payout_wei x premium_bps / 10000)', 'minutes': {'reading': [MIN_READING_MINUTES, MAX_READING_MINUTES], 'confirm_gap': [MIN_GAP_MINUTES, MAX_GAP_MINUTES], 'confirm_window': [MIN_CONFIRM_MINUTES, MAX_CONFIRM_MINUTES]}, 'max_notice_pages': MAX_URLS}
+  return {'kinds': list(KINDS), 'page_codes': list(PAGE_CODES), 'states': list(STATES), 'failure_words': list(FAILURE_WORDS), 'grace_over_words': list(GRACE_OVER_WORDS), 'paid_words': list(PAID_WORDS), 'intent_words': list(INTENT_WORDS), 'relief_words': list(RELIEF_WORDS), 'boilerplate_words': list(BOILERPLATE_WORDS), 'negators': list(NEGATORS), 'negation_window_words': NEGATION_WINDOW, 'grace_negation_window_words': GRACE_NEGATION_WINDOW, 'block': f'a line holding a valid ISIN starts a notice block, which runs to the next such line, at most {BLOCK_LINES} lines', 'about_this_coupon': "the block's first line holds the frozen ISIN and one of its lines prints the coupon date in an accepted form", 'date_forms': 'YYYY-MM-DD, DD.MM.YYYY (or D.M.YYYY), D Month YYYY, Month D YYYY, with Mon or Mon. (Sept for September); ordinals and commas read away; slashed dates not accepted', 'failure': 'failure wording, past-tense grace-over wording and the coupon date on one rendered line, no other due date on that line, and no paid, negated-failure, relief or intent wording anywhere in the block', 'failure_after_grace_words': list(FAILURE_AFTER_GRACE_WORDS), 'due_words': list(DUE_WORDS), 'conditional_clause': 'a clause (cut at . ; : ? ! before a space) holding one of ' + ', '.join(SUBORDINATORS) + " or 'in case' (not 'when due') turns its failure and grace-over wording into intent", 'earlier_dates': "a full date before the coupon date, or a month and year before its month, on the failure's line: MIXED", 'isin_line': f'one ISIN only and at most {MAX_LINE_CHARS} characters, else no reading', 'pages': "every page must be read: a page that is down, not its publisher's or unreadable makes the reading NO_READING", 'agreement': 'exact: the kind, the anchored ISIN and the canonical coupon date', 'anchor_lines': ANCHOR_LINES, 'block_lines': BLOCK_LINES, 'max_copied_lines': MAX_COPIED, 'quote_min_chars': QUOTE_MIN, 'page_chars': PAGE_CHARS, 'min_payout_wei': _s(MIN_PAYOUT), 'premium': 'ceil(payout_wei x premium_bps / 10000)', 'minutes': {'reading': [MIN_READING_MINUTES, MAX_READING_MINUTES], 'confirm_gap': [MIN_GAP_MINUTES, MAX_GAP_MINUTES], 'confirm_window': [MIN_CONFIRM_MINUTES, MAX_CONFIRM_MINUTES]}, 'max_notice_pages': MAX_URLS}

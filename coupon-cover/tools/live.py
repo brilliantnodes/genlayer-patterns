@@ -2,7 +2,7 @@
 """Run CouponCover live on GenLayer Studio and record every transaction
 (pattern of report-reader/tools/live.py, Studio backend).
 
-    LIVE_KEY_DIR=/home/claude/ic-keys-coupon <venv with genlayer-py 0.19>/bin/python tools/live.py <tag> [--e0 <unix>|auto] [--contract 0x..]
+    LIVE_KEY_DIR=/home/claude/ic-keys-coupon <venv with genlayer-py 0.19>/bin/python tools/live.py <tag> [--e0 <unix>|auto] [--lead <minutes>] [--contract 0x..]
 
 The pages must already be live at
   https://privatecredit.brilliantnodes.com/coupon-cover/<tag>/<case>/notices.html
@@ -67,7 +67,8 @@ def opt(name, default=""):
 MANIFEST = json.loads((ROOT / "pages" / TAG / "manifest.json").read_text())
 COUPON = MANIFEST["coupon_date"]
 E0 = opt("--e0", "auto")
-E0 = (int(time.time()) // 60 + 41) * 60 if E0 == "auto" else int(E0)
+LEAD = int(opt("--lead", "40"))  # minutes before the grace end for the offers and buys (auto)
+E0 = (int(time.time()) // 60 + LEAD + 1) * 60 if E0 == "auto" else int(E0)
 assert E0 % 60 == 0, "E0 must be a whole minute"
 REC_PATH = ROOT / "examples" / f"live-studio-{TAG}.json"
 REC = {"net": "studio", "tag": TAG, "coupon_date": COUPON, "e0": E0, "site": SITE, "contract": {}, "accounts": {}, "covers": {}, "steps": []}
@@ -259,8 +260,11 @@ def step(case, role, addr, fn, fargs, value=0, expect=None, simulate=False):
 
 # ------------------------------------------------------------------ the run
 
-CASES = ["normal", "retracted", "two-page", "two-page-disagree", "paid", "silent", "intent", "pik", "standstill", "other-isin", "other-date",
-         "definition", "next-coupon", "injection-hide", "injection-key", "wrong-page"]
+ALL_CASES = ["normal", "retracted", "two-page", "two-page-disagree", "paid", "silent", "intent", "pik", "standstill", "other-isin", "other-date",
+             "definition", "next-coupon", "whether", "earlier-coupon", "injection-hide", "injection-key", "wrong-page"]
+NEEDS = {"two-page": ("normal", "exchange-silent"), "two-page-disagree": ("normal", "exchange-paid")}
+PUBLISHED = {p["case"] for p in MANIFEST["pages"]}
+CASES = [c for c in ALL_CASES if all(n in PUBLISHED for n in NEEDS.get(c, (c,)))]  # the cases this tag's pages allow
 CONFIRM = ("normal", "retracted", "two-page")  # covers that get a confirming reading
 RETRACT_AT = E0 + 6 * 60  # the retracted page shows its paid notice from this time (its URL carries ?after=)
 PUBLISHER = {"wrong-page": "Harrowgate Trustee Services Ltd"}  # the trustee is named; the page is the issuer's own

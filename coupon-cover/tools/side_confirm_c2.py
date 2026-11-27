@@ -1,4 +1,6 @@
-"""The side script used once in run c2 (see README, run c2): it sent the confirming
+"""Kept exactly as run, paths included (it does not read LIVE_KEY_DIR, unlike the other tools).
+
+The side script used once in run c2 (see README, run c2): it sent the confirming
 readings of the retracted and two-page covers with the run's own keys (never printed)
 while Studio was stalled, so they were stamped inside their windows. Kept as run."""
 import json, sys, time
