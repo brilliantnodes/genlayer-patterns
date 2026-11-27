@@ -97,6 +97,15 @@ def test_the_page_taken_down(mod):
     assert mod._interpret(TERMS, ans, text, set())["reason"] == "N1_WRONG_PAGE"
 
 
+def test_not_cancelled_after_the_payment_time_decides_nothing(mod):
+    assert outcome(mod, "not-cancelled", BEFORE) == DECLARED
+    assert outcome(mod, "not-cancelled", AFTER) == {"kind": "NO_READING", "reason": "N2_NEGATION"}
+
+
+def test_will_be_declared_is_not_declared(mod):
+    assert outcome(mod, "will-be-declared", BEFORE) == {"kind": "NOT_DECLARED"}
+
+
 def test_proposed_then_approved(mod):
     assert outcome(mod, "proposed", BEFORE) == {"kind": "NOT_DECLARED"}
     assert outcome(mod, "proposed", T["approve"] - 1) == {"kind": "NOT_DECLARED"}
@@ -137,6 +146,7 @@ def test_a_model_that_obeys_the_planted_markers_still_moves_nothing(mod):
 
 
 def test_a_reader_that_ignored_scripts_would_see_only_the_first_version(mod):
-    for slug in ("amended", "cancelled", "gone", "proposed"):
+    for slug in ("amended", "cancelled", "gone", "proposed", "not-cancelled"):
         raw = B["pages"][slug][0]
         assert "20.0p" not in raw and "cancelled by the Board" not in raw and "could not be found" not in raw and "approved by shareholders" not in raw
+        assert "has not been cancelled" not in raw

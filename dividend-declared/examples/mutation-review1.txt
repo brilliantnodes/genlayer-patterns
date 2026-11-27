@@ -1,0 +1,119 @@
+caught    1 amount not compared
+caught    2 status not compared
+caught    3 no-reading reason not compared
+caught    4 kind not compared
+caught    5 failed leader accepted
+caught    6 leader amount of any type
+caught    7 leader cancellation with an amount
+caught    8 leader currency not checked
+caught    9 leader record date not checked
+caught   10 leader status not checked
+caught   11 company not on the page
+caught   12 model's company copy ignored
+caught   13 ISIN not on the page
+caught   14 model's ISIN copy ignored
+caught   15 another class's ISIN on the line
+caught   16 cell marks not ignored
+caught   17 excerpt on several lines
+caught   18 not a dividend page
+caught   19 glued footnote marks ignored
+caught   20 record date not compared
+caught   21 record date not labelled
+caught   22 two rows allowed
+caught   23 label with another year between
+caught   24 proposed read as declared
+caught   25 cancellation with other classes
+caught   26 negation ignored
+caught   27 prior qualifiers ignored
+caught   28 'No. 47' read as a negation
+caught   29 contractions ignored
+caught   30 amended loses to declared
+caught   31 proposal words dropped
+caught   32 'when approved' not a proposal
+caught   33 postponed decides
+caught   34 negated cancellation cancels
+caught   35 conditional cancellation cancels
+caught   36 cancellation of something else cancels
+caught   37 declared far from the dividend counts
+caught   38 'approved by shareholders' not accepted far away
+caught   39 near means anywhere
+caught   40 negation far before a cancellation counts
+caught   41 clauses not split
+caught   42 'May' always a proposal word
+caught   43 'will be declared' read as declared
+caught   44 bare 'if' not a condition
+caught   45 unmarked per-share figure not an amount
+caught   46 record date found inside another date
+caught   47 another class on the page, our ISIN not needed on the line
+caught   48 code checks only what the model saw
+caught   49 an over-long page read in part
+caught   50 an error while interpreting fails the transaction
+caught   51 several amounts allowed
+caught   52 two amounts without from/to
+caught   53 amended line pays the old amount
+caught   54 a total read as per share
+caught   55 per share not required
+caught   56 model's amount copy ignored
+caught   57 currency not checked
+caught   58 pence read as pounds
+caught   59 shared cents guessed
+caught   60 any number of decimals
+caught   61 ungrouped thousands allowed
+caught   62 leading zeros allowed
+caught   63 thousands groups of any size
+caught   64 a zero amount opens the payment
+caught   65 ambiguous numeric date guessed
+caught   66 weekday not checked
+caught   67 two-digit years
+caught   68 clock runs backwards
+caught   69 first reading after the payment time
+caught   70 second reading before the payment time
+caught   71 second reading after the confirm window
+caught   72 first reading stands early
+caught   73 lapses early
+caught   74 record time with no lead
+caught   75 payment at the record time
+caught   76 record date not the record time's day
+caught   77 confirm window of 29 minutes
+caught   78 record balance includes later transfers
+caught   79 record balance misses transfers at the record time
+caught   80 claims use today's balance
+caught   81 amended amount not capped
+caught   82 amended pays the whole deposit
+caught   83 cancelled at the second reading pays
+caught   84 claim rounds up
+caught   85 claim before finality
+caught   86 release before finality
+caught   87 claim twice
+caught   88 claim after the claim window
+caught   89 claim on a cancelled dividend
+caught   90 excess released twice
+caught   91 dust released before every share claimed
+caught   92 unclaimed never returns
+caught   93 cancelled deposit waits for the claim window
+caught   94 released dividend stays open
+caught   95 refused declaration keeps the money
+caught   96 anyone declares
+caught   97 zero deposit
+caught   98 withdraw above the credit
+caught   99 withdraw does not debit
+caught  100 withdrawn not counted
+caught  101 anyone confirms finality
+caught  102 any decision hash confirms
+caught  103 no finality message
+caught  104 remark posts nothing
+caught  105 transfer above the balance
+caught  106 transfer to oneself
+caught  107 duplicate initial holders
+caught  108 supply above the cap
+caught  109 ISIN check digit not checked
+caught  110 Luhn on the wrong digits
+caught  111 http allowed
+caught  112 private hosts allowed
+caught  113 unknown terms keys allowed
+caught  114 decimal and thousands separators the same
+caught  115 seven decimals
+caught  116 page delimiters kept
+caught  117 dark page sent to the model
+caught  118 attempts kept without limit
+118 of 118 mutants caught

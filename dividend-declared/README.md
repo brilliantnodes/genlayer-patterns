@@ -26,26 +26,29 @@ A listed company announces a dividend: an amount per share, a record date, a pay
 
 | Check | Rule |
 |---|---|
-| Right page | the company name (whole words) and the ISIN (a 12-character token with a valid check digit) are printed on the page and in the model's copy; no other ISIN on the dividend's line |
+| Right page | the company name (whole words) and the ISIN (a 12-character token with a valid check digit) are printed on the page and in the model's copy; no other ISIN on the dividend's line; if the page shows another valid ISIN (another share class), the dividend's line must print ours |
 | Right line | the copied line is part of exactly one line of the page; every later check uses that **full** line, so a copy that leaves out "proposes" changes nothing |
-| Right row | the registered record date is on the line, labelled (`record date`, `on the register`: the nearest label before it, with no other year between); no other line shows that date with an amount (a history table with two rows for the date refuses) |
-| Status | a closed phrase table on the line (next table) |
-| Amount | exactly one amount of money on the line (on an amended line, exactly "from X to Y"), not a total (no million, m, bn after it), stated per share, printed exactly in the registered format; `24.5p` and `GBP 0.245` are both 24,500,000 x 10^-8 GBP |
-| Currency | a code or symbol names one currency; `p`, `pence` name GBP; `cents` or `c` count only if the line shows exactly one currency that uses them; `$` alone names none |
+| Right row | the registered record date is on the line as a whole date (not inside "17 December" for 7 December), labelled (`record date`, `on the register`: the nearest label before it, with no other year between); no other line shows that date with an amount (a history table with two rows for the date refuses) |
+| Status | a closed phrase table on the line, clause by clause (next table) |
+| Amount | exactly one amount on the line (on an amended line, exactly "from X to Y"); a number followed by "per share" or after "DPS" counts as an amount even with no currency, so "24.5 per share (2025: 22.0p)" is refused whichever number is copied; not a total (no million, m, bn after it); stated per share; printed exactly in the registered format. `24.5p` and `GBP 0.245` are both 24,500,000 x 10^-8 GBP |
+| Currency | a code or symbol names one currency; `p`, `pence` name GBP; `cents` or `c` count only if the line shows exactly one currency that uses them; `$` alone names none, and this also refuses `$0.245 (USD)`: write `US$0.245` or `USD 0.245` |
 | Dates | `2026-11-27`, `27 November 2026`, `27th Nov 2026`, `November 27, 2026`, `27/11/2026` (one number above 12), `2026/11/27`; `05/12/2026` is refused (5 December or May 12); a weekday must be the right one; two-digit years refused |
 
-### The phrase table (closed; applied by code to the full line)
+### The phrase table (closed; applied by code to the full line, clause by clause)
+
+A clause ends at `;` or at a full stop followed by a space and a letter (`24.5p`, `No. 47`, `Nov. 27` do not end one). Distances are in words, numbers not counted.
 
 | Class | Phrases | Effect |
 |---|---|---|
-| CANCELLED | cancelled, canceled, cancels, cancellation, withdrawn, withdraws, withdrew, rescinded, revoked | only if no other class is on the line; otherwise no reading |
-| PROPOSED | proposed, proposes, recommended, recommends, if approved, to be approved, subject to (shareholder) approval, intends, expects, expected ... | **not declared**: decides nothing, whatever else the line says |
-| AMENDED | amended, amends, amendment, revised, revises | wins over DECLARED |
-| DECLARED | declared, declares, declare, approved, will be paid, was paid, has been paid | |
+| HELD | postponed, suspended, deferred, delayed (and -s forms), on hold | anywhere on the line: no reading (`N2_STATUS`) |
+| CANCELLED | cancelled, canceled, cancels, cancellation, withdrawn, withdraws, withdrew, rescinded, revoked | a cancellation only if: no negation in the three words before it (else `N2_NEGATION`: "has not been cancelled"); no proposal, future or conditional word anywhere on the line (else `N2_STATUS`: "will be cancelled if ...", "may be withdrawn"); a dividend word within six words of it in its clause (else `N2_STATUS`: "the share buyback has been withdrawn"); and no counted DECLARED or AMENDED word (else `N2_STATUS`) |
+| PROPOSED | proposed, proposes, recommended, recommends, will be declared, to be declared, shall be declared, will declare, to be approved, when approved, upon approval, subject to, if, may (not next to a number: "27 May 2026" is a date), might, could, would, plan(s, ned), intend(s, ed), intention, expect(s, ed), anticipate(s, d), forecast(s), once, pending, conditional(ly), provided | **not declared**: decides nothing, whatever else the line says |
+| AMENDED | amended, amends, amendment, revised, revises | counts only within six words of a dividend word in its clause; wins over DECLARED |
+| DECLARED | declared, declares, declare, approved, will be paid, was paid, were paid, has been paid | counts only within six words of a dividend word in its clause; "approved" further away counts when its clause says by whom ("by shareholders", "at the general meeting") |
 | words that refer back | previously declared, already declared, as proposed, as recommended ... | count for nothing ("approved as proposed" is declared) |
-| negation | not, no (except "Dividend No. 47"), never, nor, without, unless, cannot, n't | no reading, unless the line is a cancellation |
+| negation | not, no (except "Dividend No. 47"), never, nor, without, unless, cannot, n't | no reading |
 
-"payable" is deliberately not on the table: "payable on 15 December if approved" is a proposal.
+"payable" is deliberately not on the table: "payable on 15 December if approved" is a proposal. A table row needs a dividend word near its status cell ("Final dividend 2026 \| declared \| 24.5p per share ...").
 
 ## Outcomes
 
@@ -102,7 +105,9 @@ The logged-in portal scan of 4,327 accepted entries (2,000 newest Projects, 2,00
 - **The deposit is the dividend's cash.** The contract does not convert currencies or check that the deposit equals the announced amount times the shares; holders get the deposit pro rata. The amount read matters when it changes.
 - A changed record date or currency at the second reading is a no reading, so the first reading stands. The printed payment date is not read; the registered payment time schedules the second reading.
 - Status words must be on the dividend's own line. A paragraph that renders as one line with several amounts (a comparative "(2025: 22.0p)", a yearly total) is refused, not guessed. A table whose rows carry no currency marker is not read.
-- A line that says an option of the dividend was withdrawn ("the scrip alternative has been withdrawn") with no other status word reads as cancelled. Pages are the issuer's; write the status plainly.
+- A cancellation is read only when it is plain: the cancellation word near a dividend word, with no negation just before it and no conditional or future word on the line. Anything else is a no reading.
+- **At the second reading, anything that is not a decided reading pays the holders in full** once the confirm window closes: the page taken down, a render that fails, a transaction Studio cancels (as happened to the history page in run s1), an amendment written in another order ("amended to 20.0p from 24.5p" is `N2_AMOUNT`), a postponement, a cancellation printed on another line than the dividend's. And if the page changes inside the confirm window, whoever reads first decides between the two versions. In real use, register a confirm window of days, and an issuer must have any amendment or cancellation on the page by the payment time.
+- The code checks the whole rendered page (up to 400,000 characters; a longer page is refused), while the model sees its first 12,000 characters: a dividend line further down cannot be copied, and is a no reading.
 - English month names and phrases only. 14 currencies (`get_rules()`).
 - A holder who does not claim before the claim window closes loses its share to the issuer. The window is a frozen term, visible before the record date; real dividends would use months or years (the demo uses 30 minutes).
 - The issuer's own shares are paid like anyone's (no treasury-share rule).
@@ -112,16 +117,16 @@ The logged-in portal scan of 4,327 accepted entries (2,000 newest Projects, 2,00
 
 ```bash
 # GenVM v0.2 (Studio): direct mode, pages and model mocked
-PYTHONPATH=. /path/to/venv02/bin/python -m pytest tests/direct -q          # 251 passed
+PYTHONPATH=. /path/to/venv02/bin/python -m pytest tests/direct -q          # 316 passed
 # GenVM v0.6 (Bradbury): the same tests against the ported build
-tools/test_v6.sh /path/to/venv06                                            # 251 passed
+tools/test_v6.sh /path/to/venv06                                            # 316 passed
 # mutation check: each deliberate break must fail the tests
-PYTHONPATH=. /path/to/venv02/bin/python tools/mutate.py                     # 100 of 100 caught
+PYTHONPATH=. /path/to/venv02/bin/python tools/mutate.py                     # 118 of 118 caught
 ```
 
-`tests/direct/test_dividend.py` covers the register, every declaration refusal (each credits the deposit back), every reading outcome and reason, the phrase traps, planted instructions (a planted line elsewhere, a planted cancellation and a planted amount inside the key line, a planted end-of-data marker), wrong pages, both readings, every money path with exact rounding, finality marks, withdrawals, the validator function and time edges (a transfer at the record time counts, one second later does not; a reading stamped before a close but processed after a later write is late). `tests/direct/test_dividend_rules.py` tables the date rules, the number grammar, ISIN check digits, the phrase table, currency markers and footnote marks. `tests/direct/test_pages.py` reads every live-run page by the contract's own rules, before and after its switch time, with an honest model copy and, where a page plants an instruction, one that obeys it.
+`tests/direct/test_dividend.py` covers the register, every declaration refusal (each credits the deposit back), every reading outcome and reason, the phrase traps, planted instructions (a planted line elsewhere, a planted cancellation and a planted amount inside the key line, a planted end-of-data marker), wrong pages, both readings, every money path with exact rounding, finality marks, withdrawals, the validator function and time edges (a transfer at the record time counts, one second later does not; a reading stamped before a close but processed after a later write is late). `tests/direct/test_dividend_rules.py` tables the date rules, the number grammar, ISIN check digits, the phrase table, currency markers and footnote marks. `tests/direct/test_dividend_review1.py` holds every probe line of the first independent review (future and conditional wording, postponements, negated or conditional or unrelated cancellations, status words in another clause, another share class on the page, unmarked per-share figures, a record date inside another date, a restated row past the model's 12,000 characters, an error while interpreting). `tests/direct/test_pages.py` reads every live-run page by the contract's own rules, before and after its switch time, with an honest model copy and, where a page plants an instruction, one that obeys it.
 
-**Mutation check** ([`tools/mutate.py`](tools/mutate.py)): **100 of 100** deliberate breaks caught ([`examples/mutation-phase1.txt`](examples/mutation-phase1.txt)): agreement fields, anchors, the phrase table, the number and date grammars, every deadline, every money path, finality marks, the register and the terms. One equivalent mutant is listed in the tool with the reason, not counted.
+**Mutation check** ([`tools/mutate.py`](tools/mutate.py)): **118 of 118** deliberate breaks caught ([`examples/mutation-review1.txt`](examples/mutation-review1.txt); phase 1: 100 of 100): agreement fields, anchors, the phrase table and its clause and nearness rules, the number and date grammars, every deadline, every money path, finality marks, the register, the terms, and the first review's rules. One equivalent mutant is listed in the tool with the reason, not counted.
 
 ## Live run (Studio)
 
@@ -132,7 +137,7 @@ python3 tools/live.py <tag> <E0_unix>              # examples/live-studio-<tag>.
 python3 tools/verify.py examples/live-studio-<tag>.json
 ```
 
-13 dividends on one share (Bob 700 shares, Carol 300): confirmed, amended (24.5p to 20.0p), cancelled, page taken down, a history table, proposed then approved, and seven refusals (wrong company, two rows, a planted line, a planted cancellation in the key line, planted end-of-data markers, a comparative amount, cents of no stated currency). Pages that change at a set time carry both versions and a short script that shows the right one for the reader's clock, as ClaimEscrow's register pages do; the later version is base64 in the script, so no reader sees both at once.
+15 dividends on one share (Bob 700 shares, Carol 300; run s2; s1 had the first 13): confirmed, amended (24.5p to 20.0p), cancelled, page taken down, a history table, proposed then approved, "has not been cancelled" at the second reading (a no reading: the first reading stands), "will be declared at the general meeting" (not declared, then lapsed), and seven refusals (wrong company, two rows, a planted line, a planted cancellation in the key line, planted end-of-data markers, a comparative amount, cents of no stated currency). Pages that change at a set time carry both versions and a short script that shows the right one for the reader's clock, as ClaimEscrow's register pages do; the later version is base64 in the script, so no reader sees both at once.
 
 ## Live results on Studio (run s1)
 
@@ -161,7 +166,9 @@ Contract [`0xF838D39AF210e46545E2D89bd35C11A2F3Be901C`](https://studio.genlayer.
 - **verify.py:** all 75 recorded transactions match the chain. The one flag is the history dividend's outcome.
 
 **What did not go as planned.**
-- **History page, second reading.** Studio cancelled it three times (`CANCELED`, `NO_MAJORITY`, no validator votes recorded), each time after about 7 minutes. The leader's own result was PAY_CONFIRMED each time. Studio's fee simulation of the same call failed with `GenVM internal error`. The first reading of the same page had been accepted at 15:53. Two of the three attempts were sent by hand from Bob's account, one with message fees taken from a successful second reading; they are kept apart in [`examples/live-studio-s1-extra.json`](examples/live-studio-s1-extra.json). Nothing was stored by any of them. After the confirm window closed, `settle` let the first reading stand (PAY_FIRST_STANDS): the same payout PAY_CONFIRMED would have given. The cause on Studio's side is not known.
+Run s1 used the phase-1 contract (commit 680ba5d); the first review's rule changes came after it, and run s2 repeats the cases on the new contract, with the history table's second reading (not shown live in s1).
+
+- **History page, second reading.** Studio cancelled it three times (`CANCELED`, `NO_MAJORITY`, no validator votes recorded), each time after about 7 minutes. The leader's own result was PAY_CONFIRMED each time. Studio's fee simulation of the same call failed with `GenVM internal error`. The first reading of the same page had been accepted at 15:53. Two of the three attempts were sent by hand from Bob's account, one with message fees taken from a successful second reading; they are kept apart in [`examples/live-studio-s1-extra.json`](examples/live-studio-s1-extra.json). Nothing was stored by any of them. After the confirm window closed, `settle` let the first reading stand (PAY_FIRST_STANDS): the same payout PAY_CONFIRMED would have given. The cause on Studio's side is not known. The third attempt was sent at 16:59:21 UTC, before the 17:05 close; its record shows 17:06:25 because the script recorded when the receipt came back, and SUCCESS is the leader's own execution of a transaction that Studio then cancelled. Steps now record `sent_at` as well.
 - **Fees.** Since late November 2026 Studio refuses a transaction with no fee distribution (`FeesDistributionMissing`). `tools/live.py` therefore attaches genlayer-py's estimate to every send. A withdrawal also carries an external-message allocation for its transfer, and a write that may post the finality message uses Studio's simulated estimate.
 - **Restart.** The script was stopped once after the declarations, while it waited for E0, to fix how it decodes receipts, and was resumed on the same contract (`--resume`).
 

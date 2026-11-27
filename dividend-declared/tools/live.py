@@ -11,6 +11,7 @@ The pages must already be live at
 (made by tools/make_pages.py <tag> <E0>; same tag and E0). E0 must be at least
 10 minutes in the future when the script starts: deploying and 15 declarations
 come first (each record time, E0 + 32, must be 5 minutes after its declaration).
+Each step records sent_at (when it was sent) and at (when its receipt came back).
 
 Timeline (minutes after E0; tools/make_pages.py SCHED):
   before E0  deploy (Bob 700 shares, Carol 300); Alice, the issuer, declares
@@ -59,11 +60,11 @@ def opt(name, default=""):
 REC_PATH = ROOT / "examples" / f"live-studio-{TAG}.json"
 REC = {"net": "studio", "tag": TAG, "e0": E0, "site": SITE, "contract": {}, "accounts": {}, "dividends": {}, "steps": [], "finality": {}}
 T = make_pages.times(E0)
-SLUGS = ["confirmed", "amended", "cancelled", "gone", "history", "proposed", "wrong-page", "two-rows", "planted-line", "planted-key",
+SLUGS = ["confirmed", "amended", "cancelled", "gone", "history", "proposed", "not-cancelled", "will-be-declared", "wrong-page", "two-rows", "planted-line", "planted-key",
          "planted-marker", "comparative", "cents"]
-SECOND = ["confirmed", "amended", "cancelled", "gone", "history", "proposed"]
+SECOND = ["confirmed", "amended", "cancelled", "gone", "history", "proposed", "not-cancelled"]
 EXPECT = {s: e for s, (_b, e) in make_pages.build(E0)["pages"].items()}
-DEPOSITS = {"confirmed": 10 * G + 7, "amended": 10 * G, "cancelled": 5 * G, "gone": 5 * G, "history": 5 * G, "proposed": 5 * G}
+DEPOSITS = {"confirmed": 10 * G + 7, "amended": 10 * G, "cancelled": 5 * G, "gone": 5 * G, "history": 5 * G, "proposed": 5 * G, "not-cancelled": 5 * G}
 
 
 def utc(ts=None):
@@ -244,12 +245,13 @@ def balance(addr):
 
 
 def step(case, role, addr, fn, fargs, value=0, expect=None, simulate=False):
+    sent_at = utc()  # when the transaction was sent; "at" below is when its receipt came back (a reading's time is its sending)
     log(f"{case}: {fn}{tuple(fargs) if fn != 'declare_dividend' else ''} from {role}" + (f" value {value}" if value else ""))
     try:
         tx, r = send(role, addr, fn, fargs, value, simulate)
     except Exception as e:
         tx, r = None, {"status": "SEND_FAILED", "error": str(e)[:300]}
-    entry = {"case": case, "at": utc(), "from": REC["accounts"][role], "fn": fn, "args": fargs, "value": str(value), "tx": tx,
+    entry = {"case": case, "sent_at": sent_at, "at": utc(), "from": REC["accounts"][role], "fn": fn, "args": fargs, "value": str(value), "tx": tx,
              **{k: v for k, v in r.items() if k != "votes"}}
     if r.get("votes"):
         entry["votes"] = r["votes"]

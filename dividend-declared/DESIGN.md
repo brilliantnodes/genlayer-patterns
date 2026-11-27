@@ -59,18 +59,23 @@ In this order; the first failure is the outcome.
 
 Outcome of a reading: `READ {status, amount, currency, record_date}`, `NOT_DECLARED` (proposed or recommended), or `NO_READING {reason}`. Validators accept only an exactly equal result: kind; for a READ the status, integer amount, currency and record date; for a no reading its reason. A malformed leader result is refused before comparison.
 
-## The phrase table (closed; whole words of the full line; longest phrase first, a word used once)
+## The phrase table (closed; whole words of each clause of the full line; longest phrase first, a word used once)
 
-| Class | Phrases |
-|---|---|
-| prior (used up, count for nothing) | previously declared, originally declared, already declared, previously announced, as proposed, previously proposed, originally proposed, as recommended, previously recommended |
-| CANCELLED | cancelled, canceled, cancels, cancellation, withdrawn, withdraws, withdrew, rescinded, revoked |
-| PROPOSED | proposed, proposes, propose, proposal, recommended, recommends, recommend, recommendation, if approved, to be approved, subject to approval, subject to shareholder(s) approval, subject to the approval, intends, intend, expects, expected |
-| AMENDED | amended, amends, amendment, revised, revises |
-| DECLARED | declared, declares, declare, approved, will be paid, was paid, were paid, has been paid |
-| negation | not, no (unless followed by a number: "Dividend No. 47"), never, nor, neither, without, unless, cannot, and n't contractions |
+Revised after independent review 1; the README's table is the full list. A clause ends at `;` or at a full stop followed by a space and a letter. Distances are in words, numbers not counted.
 
-Decision: CANCELLED only if it is the only class on the line, else `N2_STATUS`; then any negation is `N2_NEGATION`; then any proposal word means `NOT_DECLARED` (the usual "proposes ... which, if approved, will be paid"); then AMENDED (wins over DECLARED); then DECLARED; nothing found is `N2_STATUS`. "payable" and "declaration" are deliberately not on the table.
+| Class | Phrases (short) | Counts when |
+|---|---|---|
+| HELD | postponed, suspended, deferred, delayed, on hold | anywhere: `N2_STATUS` |
+| CANCELLED | cancelled, withdrawn, rescinded, revoked ... | see the decision below |
+| PROPOSED | proposed, recommended, will be declared, to be declared, will declare, subject to, if, when approved, may (not next to a number), might, could, would, plan, intend, expect, anticipate, forecast, once, pending, conditional, provided ... | anywhere on the line |
+| AMENDED | amended, amendment, revised ... | within 6 words of a dividend word in its clause |
+| DECLARED | declared, declare, approved, will be paid, was paid, has been paid | within 6 words of a dividend word in its clause; "approved" further away when followed by "by shareholders" / "at the (annual) general meeting" in a clause with a dividend word |
+| prior (used up) | previously declared, as proposed, as recommended ... | never |
+| negation | not, no (not before a number), never, nor, neither, without, unless, cannot, n't | |
+
+Decision: HELD → `N2_STATUS`. A cancellation word → `N2_NEGATION` if a negation is in the 3 words before it; `N2_STATUS` if any PROPOSED word is on the line, if it has no dividend word within 6 words in its clause, or if a counted DECLARED/AMENDED word is on the line; else CANCELLED. Otherwise: any negation → `N2_NEGATION`; any PROPOSED word → `NOT_DECLARED`; AMENDED; DECLARED; nothing counted → `N2_STATUS`.
+
+Other review-1 rules: a number followed by "per share" or after "DPS" counts as an amount without a currency (no copy can choose between two figures); the record date must be a whole token of the line; a page showing another valid ISIN needs ours on the dividend's line; code checks the whole render (up to 400,000 characters, longer refused) while the model sees the first 12,000; any error while interpreting is `N2_FORMAT`.
 
 ## Date rules (fixed)
 

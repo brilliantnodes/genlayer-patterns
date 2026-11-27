@@ -68,7 +68,8 @@ MAX_AHEAD_SECONDS = 6 * 366 * 86400
 MAX_ATTEMPTS_KEPT = 20
 MIN_LINE_CHARS = 12
 LABEL_CHARS = 80  # the record date follows its label within this many characters
-PAGE_CHARS = 12000
+PAGE_CHARS = 12000  # what the model sees
+FULL_CHARS = 400000  # what code checks: the rendered page up to this size; a longer page is refused
 RENDER_WAIT = "2s"
 PAGE_BEGIN = "=====PAGE BEGIN====="
 PAGE_END = "=====PAGE END====="
@@ -122,15 +123,21 @@ WEEKDAY_ABBR = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 LABEL_WORDS = ("record", "register")
 DIVIDEND_WORDS = ("dividend", "dividends", "distribution")
 
-# The closed phrase table. Matched on whole words of the full page line,
-# longest phrase first; a word used by one phrase is not used again.
+# The closed phrase table. Matched on whole words of each clause of the full page line (clauses end at ';'
+# and at a full stop before a space and a letter), longest phrase first; a word used by one phrase is not used
+# again. DECLARED, AMENDED and CANCELLED words count only near a dividend word (below).
 PHRASES = {
+    "HELD": (("postponed",), ("postpones",), ("suspended",), ("suspends",), ("deferred",), ("defers",), ("delayed",), ("delays",),
+             ("on", "hold")),
     "CANCELLED": (("cancelled",), ("canceled",), ("cancels",), ("cancellation",), ("withdrawn",), ("withdraws",), ("withdrew",),
                   ("rescinded",), ("revoked",)),
     "PROPOSED": (("proposed",), ("proposes",), ("propose",), ("proposal",), ("recommended",), ("recommends",), ("recommend",),
-                 ("recommendation",), ("if", "approved"), ("to", "be", "approved"), ("subject", "to", "approval"),
-                 ("subject", "to", "shareholder", "approval"), ("subject", "to", "shareholders", "approval"),
-                 ("subject", "to", "the", "approval"), ("intends",), ("intend",), ("expects",), ("expected",)),
+                 ("recommendation",), ("will", "be", "declared"), ("to", "be", "declared"), ("shall", "be", "declared"),
+                 ("will", "declare"), ("to", "be", "approved"), ("when", "approved"), ("upon", "approval"), ("subject", "to"), ("if",),
+                 ("may",), ("might",), ("could",), ("would",), ("plan",), ("plans",), ("planned",), ("intends",), ("intend",),
+                 ("intended",), ("intention",), ("expects",), ("expect",), ("expected",), ("anticipated",), ("anticipates",),
+                 ("anticipate",), ("forecast",), ("forecasts",), ("once",), ("pending",), ("conditional",), ("conditionally",),
+                 ("provided",)),
     "AMENDED": (("amended",), ("amends",), ("amendment",), ("revised",), ("revises",)),
     "DECLARED": (("declared",), ("declares",), ("declare",), ("approved",), ("will", "be", "paid"), ("was", "paid"),
                  ("were", "paid"), ("has", "been", "paid")),
@@ -140,6 +147,11 @@ PHRASES = {
 PRIOR = (("previously", "declared"), ("originally", "declared"), ("already", "declared"), ("previously", "announced"),
          ("as", "proposed"), ("previously", "proposed"), ("originally", "proposed"), ("as", "recommended"), ("previously", "recommended"))
 NEGATIONS = ("not", "no", "never", "nor", "neither", "without", "unless", "cannot")
+NEAR_WORDS = 6  # a status word counts only within this many words (numbers not counted) of a dividend word, in its clause
+NEG_BEFORE = 3  # a negation this close before a cancellation word makes the line a no reading
+# 'approved' far from the dividend word counts only when the clause says who approved it
+APPROVED_BY = (("by", "shareholders"), ("by", "the", "shareholders"), ("by", "members"), ("at", "the", "general", "meeting"),
+               ("at", "the", "annual", "general", "meeting"), ("at", "the", "agm"))
 
 # ------------------------------------------------- deterministic helpers
 
@@ -289,15 +301,16 @@ def _name_words(v) -> str:
     return " ".join(_words(v))
 
 
-def _clean_page(text) -> str:
-    """Cut the page to size and remove anything that looks like our own
-    delimiters, so page text cannot close the data block early."""
+def _clean_page(text, limit: int = PAGE_CHARS) -> str:
+    """Cut the page to `limit` characters on a line boundary and remove
+    anything that looks like our own delimiters, so page text cannot close
+    the data block early."""
     if isinstance(text, (bytes, bytearray)):
         text = bytes(text).decode("utf-8", errors="replace")
     text = str(text or "")
     text = text.replace(PAGE_BEGIN, " ").replace(PAGE_END, " ").replace("=====", " ")
-    if len(text) > PAGE_CHARS:
-        text = text[:PAGE_CHARS]
+    if len(text) > limit:
+        text = text[:limit]
         text = text[:text.rindex("\n")] if "\n" in text else ""
     return text
 
@@ -476,6 +489,9 @@ def _labelled(line: str, date_text: str) -> bool:
     the date, within LABEL_CHARS characters, with no other year between."""
     i = line.find(date_text)
     while i >= 0:
+        if not (_boundary_before(line, i) and _boundary_after(line, i + len(date_text))):
+            i = line.find(date_text, i + 1)
+            continue  # '7 december 2026' inside '17 december 2026'
         pre = line[:i]
         best = -1
         for w in LABEL_WORDS:
@@ -576,7 +592,11 @@ def _money(s: str, fmt: dict) -> list:
         before, start = _marker_before(s, i)
         after, end = _marker_after(s, j)
         if not before and not after:
-            continue
+            # a number stated per share is an amount even with no currency on it ('24.5 per share', 'DPS 24.5'),
+            # so a line with one cannot be read whichever number is copied
+            rest = s[j:].lstrip(" ")
+            if not (rest.startswith(("per share", "per ordinary share", "/share", "a share")) or s[:i].rstrip(" ").endswith("dps")):
+                continue
         k = end
         while k < len(s) and s[k] == " ":
             k += 1
@@ -666,42 +686,89 @@ def _from_to(line: str, toks: list) -> bool:
 # ------------------------------------------------------------ status table
 
 
+def _clauses(line: str) -> list:
+    """The line cut at ';' and at a full stop followed by a space and a
+    letter ('24.5p', 'No. 47' and 'Nov. 27' do not end a clause)."""
+    out, cur, i, n = [], "", 0, len(line)
+    while i < n:
+        c = line[i]
+        if c == ";" or (c == "." and i + 2 < n + 1 and line[i + 1:i + 2] == " " and line[i + 2:i + 3].isalpha()):
+            out.append(cur)
+            cur = ""
+        else:
+            cur += c
+        i += 1
+    out.append(cur)
+    return out
+
+
 def _status_of(line: str) -> str:
     """The closed phrase table on the full page line. Returns DECLARED,
-    AMENDED, CANCELLED, PROPOSED or a reason code, in this order:
-    CANCELLED only when no other class is on the line (otherwise
-    N2_STATUS); then any negation decides nothing (N2_NEGATION); then a
-    proposal word anywhere means PROPOSED, whatever else the line says
-    ('proposes ... which, if approved, will be paid'); then AMENDED, which
-    wins over DECLARED ('the declared dividend is amended to ...'); then
-    DECLARED; no class at all is N2_STATUS."""
-    w = _words(line)
-    used = [False] * len(w)
+    AMENDED, CANCELLED, PROPOSED or a reason code:
+    1. a postponement or suspension word (HELD) anywhere: N2_STATUS;
+    2. a cancellation word: a negation in the three words before it is
+       N2_NEGATION; any proposal or conditional word on the line is
+       N2_STATUS; no dividend word within six words of it in its clause is
+       N2_STATUS; a counted DECLARED or AMENDED word too is N2_STATUS;
+       otherwise CANCELLED;
+    3. any other negation: N2_NEGATION;
+    4. a proposal, future or conditional word anywhere: PROPOSED (not
+       declared), whatever else the line says;
+    5. AMENDED, which wins over DECLARED; 6. DECLARED; 7. N2_STATUS.
+    DECLARED and AMENDED words count only within six words (numbers not
+    counted) of a dividend word in their clause; 'approved' further away
+    counts when its clause says by whom ('by shareholders', 'at the general
+    meeting'). 'May' next to a number is the month."""
     phrases = [(p, "PRIOR") for p in PRIOR] + [(p, cls) for cls, ps in PHRASES.items() for p in ps]
     phrases.sort(key=lambda x: -len(x[0]))
-    found = set()
-    for p, cls in phrases:
-        for k in range(len(w) - len(p) + 1):
-            if tuple(w[k:k + len(p)]) == p and not any(used[k:k + len(p)]):
+    found, cancels, neg_line = set(), [], False
+    for clause in _clauses(line):
+        w = _words(clause)
+        content, k0 = [], 0
+        for x in w:
+            content.append(k0)
+            if not any(c in DIGITS for c in x):
+                k0 += 1
+        divs = [content[k] for k, x in enumerate(w) if x in DIVIDEND_WORDS]
+        negs = []
+        for k, x in enumerate(w):
+            if (x in NEGATIONS and not (x == "no" and k + 1 < len(w) and all(c in DIGITS for c in w[k + 1]))) \
+                    or (x == "t" and k > 0 and w[k - 1].endswith("n")):
+                negs.append(k)  # 'Dividend No. 47' is a number, not a negation; won't, isn't, hasn't are
+        neg_line = neg_line or bool(negs)
+        used = [False] * len(w)
+        for p, cls in phrases:
+            for k in range(len(w) - len(p) + 1):
+                if tuple(w[k:k + len(p)]) != p or any(used[k:k + len(p)]):
+                    continue
+                if p == ("may",) and ((k > 0 and all(c in DIGITS for c in w[k - 1])) or (k + 1 < len(w) and all(c in DIGITS for c in w[k + 1]))):
+                    continue  # 27 May 2026
                 for q in range(k, k + len(p)):
                     used[q] = True
-                if cls != "PRIOR":
+                a, b = content[k], content[k + len(p) - 1]
+                near = any(abs(d - a) <= NEAR_WORDS or abs(d - b) <= NEAR_WORDS for d in divs)
+                if cls == "CANCELLED":
+                    cancels.append({"near": near, "neg": any(k - NEG_BEFORE <= j < k for j in negs)})
+                elif cls in ("DECLARED", "AMENDED"):
+                    if near or (p == ("approved",) and divs and any(tuple(w[k + 1:k + 1 + len(by)]) == by for by in APPROVED_BY)):
+                        found.add(cls)
+                elif cls != "PRIOR":
                     found.add(cls)
-    neg = False
-    for k, x in enumerate(w):
-        if x in NEGATIONS and not (x == "no" and k + 1 < len(w) and all(c in DIGITS for c in w[k + 1])):
-            neg = True  # 'Dividend No. 47' is a number, not a negation
-        if x == "t" and k > 0 and w[k - 1].endswith("n"):
-            neg = True  # won't, isn't, hasn't
-    if "CANCELLED" in found:
-        return "CANCELLED" if found == {"CANCELLED"} else "N2_STATUS"
-    if neg:
+    if "HELD" in found:
+        return "N2_STATUS"
+    if cancels:
+        if any(c["neg"] for c in cancels):
+            return "N2_NEGATION"
+        if "PROPOSED" in found or not all(c["near"] for c in cancels) or found & {"DECLARED", "AMENDED"}:
+            return "N2_STATUS"
+        return "CANCELLED"
+    if neg_line:
         return "N2_NEGATION"
     if "PROPOSED" in found:
         return "PROPOSED"
     if "AMENDED" in found:
         return "AMENDED"
-    if found == {"DECLARED"}:
+    if "DECLARED" in found:
         return "DECLARED"
     return "N2_STATUS"
 
@@ -750,10 +817,13 @@ def _interpret(t: dict, ans, page: str, marks=None) -> dict:
         return _no("N2_NO_LINE")  # not a dividend page at all (a history table's rows need not repeat the word)
     if marks and any(tok in marks for tok in line.split(" ")):
         return _no("N2_FORMAT")  # a footnote mark glued to a number or word on this line
-    if any(x != isin for x in _isin_tokens(line.upper())):
+    on_line = _isin_tokens(line.upper())
+    if any(x != isin for x in on_line):
         return _no("N1_WRONG_PAGE")  # another share class's line
-    rd = _norm(ans.get("record_date"))
-    if rd == "" or rd not in line or _parse_date(rd) != t["record_date"] or not _labelled(line, rd):
+    if isin not in on_line and any(x != isin for x in _isin_tokens(str(page).upper())):
+        return _no("N1_WRONG_PAGE")  # the page shows another class too: the dividend's line must name ours
+    rd, dline = _date_norm(ans.get("record_date")), _date_norm(line)
+    if rd == "" or not _has_token(dline, rd) or _parse_date(rd) != t["record_date"] or not _labelled(dline, rd):
         return _no("N2_RECORD_DATE")
     fmt = t["number_format"]
     forms = _date_forms(t["record_date"])
@@ -907,24 +977,32 @@ def _glued_marks(html) -> set:
 
 
 def _fetch(url: str) -> tuple:
+    """The whole rendered page (for code), and the footnote marks."""
     try:
-        text = _clean_page(gl.nondet.web.render(url, mode="text", wait_after_loaded=RENDER_WAIT))
+        raw = gl.nondet.web.render(url, mode="text", wait_after_loaded=RENDER_WAIT)
+        raw = bytes(raw).decode("utf-8", errors="replace") if isinstance(raw, (bytes, bytearray)) else str(raw or "")
+        if len(raw) > FULL_CHARS:
+            return "", set(), True
+        text = _clean_page(raw, FULL_CHARS)
         marks = _glued_marks(gl.nondet.web.render(url, mode="html", wait_after_loaded=RENDER_WAIT))
     except Exception:
-        return "", set()
-    return text, marks
+        return "", set(), False
+    return text, marks, False
 
 
 def _read(t: dict) -> dict:
     """Runs inside the non-deterministic block on every node."""
-    page, marks = _fetch(t["url"])
+    page, marks, too_long = _fetch(t["url"])
+    if too_long:
+        return _no("N2_FORMAT")  # longer than FULL_CHARS: refused, never read in part
     if page.strip() == "":
         return _no("N1_PAGE_DARK")
     try:
-        ans = _parse_llm_json(gl.nondet.exec_prompt(_prompt(t, page)))
+        # the model sees the first PAGE_CHARS; code checks the whole page (two rows, other ISINs, anchors)
+        ans = _parse_llm_json(gl.nondet.exec_prompt(_prompt(t, _clean_page(page, PAGE_CHARS))))
+        return _interpret(t, ans, page, marks)
     except Exception:
         return _no("N2_FORMAT")
-    return _interpret(t, ans, page, marks)
 
 
 # ------------------------------------------------------------- the terms

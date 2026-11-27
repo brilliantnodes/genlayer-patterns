@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = "contracts/dividend_declared.py"
-TESTS = ["tests/direct/test_dividend.py", "tests/direct/test_dividend_rules.py"]
+TESTS = ["tests/direct/test_dividend.py", "tests/direct/test_dividend_rules.py", "tests/direct/test_dividend_review1.py", "tests/direct/test_pages.py"]
 
 MUTANTS = [
     # what validators must agree on
@@ -35,25 +35,48 @@ MUTANTS = [
     ("model's company copy ignored", " or f\" {name} \" not in f\" {_name_words(ans.get('company_name_on_page'))} \":", ":"),
     ("ISIN not on the page", " or isin not in _isin_tokens(str(page).upper()):", ":"),
     ("model's ISIN copy ignored", "if copied_isin != isin or ", "if "),
-    ("another class's ISIN on the line", "if any(x != isin for x in _isin_tokens(line.upper())):", "if False:"),
+    ("another class's ISIN on the line", "if any(x != isin for x in on_line):", "if False:"),
     ("cell marks not ignored", "if _flat(copy) in _flat(ln)]", "if copy in ln]"),
     ("excerpt on several lines", "if len(hits) > 1:\n        return _no(\"N2_TWO_ROWS\")", "if False:\n        return _no(\"N2_TWO_ROWS\")"),
     ("not a dividend page", "if not any(x in DIVIDEND_WORDS for x in _words(page)):", "if False:"),
     ("glued footnote marks ignored", 'if marks and any(tok in marks for tok in line.split(" ")):', "if False:"),
     ("record date not compared", ' or _parse_date(rd) != t["record_date"] or ', " or "),
-    ("record date not labelled", " or not _labelled(line, rd):", ":"),
+    ("record date not labelled", " or not _labelled(dline, rd):", ":"),
     ("two rows allowed", "if any(k != hits[0] and _shows_date(ln, forms) and _money(ln, fmt) for k, ln in enumerate(lines)):", "if False:"),
     ("label with another year between", "if len(seg) <= LABEL_CHARS and not has_year:", "if len(seg) <= LABEL_CHARS:"),
     # the phrase table
     ("proposed read as declared", 'if st == "PROPOSED":\n        return {"kind": "NOT_DECLARED"}', 'if st == "PROPOSED":\n        st = "DECLARED"'),
-    ("cancellation with other classes", 'return "CANCELLED" if found == {"CANCELLED"} else "N2_STATUS"', 'return "CANCELLED"'),
-    ("negation ignored", 'if neg:\n        return "N2_NEGATION"', 'if False:\n        return "N2_NEGATION"'),
+    ("cancellation with other classes", ' or found & {"DECLARED", "AMENDED"}:', ":"),
+    ("negation ignored", 'if neg_line:\n        return "N2_NEGATION"', 'if False:\n        return "N2_NEGATION"'),
     ("prior qualifiers ignored", 'phrases = [(p, "PRIOR") for p in PRIOR] + [', "phrases = ["),
     ("'No. 47' read as a negation", ' and not (x == "no" and k + 1 < len(w) and all(c in DIGITS for c in w[k + 1]))', ""),
-    ("contractions ignored", 'if x == "t" and k > 0 and w[k - 1].endswith("n"):', "if False:"),
+    ("contractions ignored", 'or (x == "t" and k > 0 and w[k - 1].endswith("n")):', "or False:"),
     ("amended loses to declared", 'if "AMENDED" in found:\n        return "AMENDED"', 'if False:\n        return "AMENDED"'),
-    ("proposal words dropped", '("subject", "to", "the", "approval"), ("intends",)', '("subject", "to", "the", "approval"), ("intendz",)'),
-    ("'if approved' not a proposal", '("if", "approved"), ("to", "be", "approved")', '("to", "be", "approved")'),
+    ("proposal words dropped", '("intends",), ("intend",),', '("intendz",), ("intend",),'),
+    ("'when approved' not a proposal", '("when", "approved"), ', ""),
+    # review 1: status rules
+    ("postponed decides", 'if "HELD" in found:\n        return "N2_STATUS"', 'if False:\n        return "N2_STATUS"'),
+    ("negated cancellation cancels", 'if any(c["neg"] for c in cancels):\n            return "N2_NEGATION"', 'if False:\n            return "N2_NEGATION"'),
+    ("conditional cancellation cancels", 'if "PROPOSED" in found or not all(c["near"] for c in cancels)', 'if not all(c["near"] for c in cancels)'),
+    ("cancellation of something else cancels", 'if "PROPOSED" in found or not all(c["near"] for c in cancels) or ', 'if "PROPOSED" in found or '),
+    ("declared far from the dividend counts", 'if near or (p == ("approved",) and divs and any(', 'if True or (p == ("approved",) and divs and any('),
+    ("'approved by shareholders' not accepted far away", 'if near or (p == ("approved",) and divs and any(tuple(w[k + 1:k + 1 + len(by)]) == by for by in APPROVED_BY)):', "if near:"),
+    ("near means anywhere", "NEAR_WORDS = 6  #", "NEAR_WORDS = 60  #"),
+    ("negation far before a cancellation counts", "NEG_BEFORE = 3  #", "NEG_BEFORE = 30  #"),
+    ("clauses not split", "    for clause in _clauses(line):", "    for clause in [line]:"),
+    ("'May' always a proposal word", '                if p == ("may",) and ((k > 0', '                if False and ((k > 0'),
+    ("'will be declared' read as declared", '("will", "be", "declared"), ', ""),
+    ("bare 'if' not a condition", '("subject", "to"), ("if",),', '("subject", "to"),'),
+    # review 1: amounts, record date, share class, full page
+    ("unmarked per-share figure not an amount", '            if not (rest.startswith(("per share", "per ordinary share", "/share", "a share")) or s[:i].rstrip(" ").endswith("dps")):\n                continue',
+     '            continue'),
+    ("record date found inside another date", '        if not (_boundary_before(line, i) and _boundary_after(line, i + len(date_text))):\n            i = line.find(date_text, i + 1)\n            continue',
+     '        if False:\n            i = line.find(date_text, i + 1)\n            continue'),
+    ("another class on the page, our ISIN not needed on the line", "    if isin not in on_line and any(x != isin for x in _isin_tokens(str(page).upper())):", "    if False:"),
+    ("code checks only what the model saw", "        return _interpret(t, ans, page, marks)", "        return _interpret(t, ans, _clean_page(page, PAGE_CHARS), marks)"),
+    ("an over-long page read in part", "        if len(raw) > FULL_CHARS:\n            return \"\", set(), True", "        if False:\n            return \"\", set(), True"),
+    ("an error while interpreting fails the transaction", "        return _interpret(t, ans, page, marks)\n    except Exception:\n        return _no(\"N2_FORMAT\")",
+     "    except ValueError:\n        return _no(\"N2_FORMAT\")\n    return _interpret(t, ans, page, marks)"),
     # amounts and currency
     ("several amounts allowed", "if len(toks) == 1:\n        tok = toks[0]", "if len(toks) >= 1:\n        tok = toks[0]"),
     ("two amounts without from/to", 'elif st == "AMENDED" and len(toks) == 2 and _from_to(line, toks):', "elif len(toks) == 2:"),
@@ -139,8 +162,11 @@ MUTANTS = [
 # Equivalent mutant, not counted: removing "rd not in line" from the record date
 # check changes nothing, because _labelled() also requires the copied date on the
 # line (it searches for it there); the explicit check is kept for clarity.
+# Likewise, _has_token(dline, rd) in _interpret is backed by the token check inside _labelled (and the
+# other way round), so removing either one alone changes nothing; the _labelled one is counted above,
+# tested directly.
 EQUIVALENT = [
-    ("record date not on the line", 'if rd == "" or rd not in line or ', 'if rd == "" or '),
+    ("record date not on the line", 'if rd == "" or not _has_token(dline, rd) or ', 'if rd == "" or '),
 ]
 
 

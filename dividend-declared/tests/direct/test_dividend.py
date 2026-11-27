@@ -411,7 +411,7 @@ def test_a_zero_amount_opens_nothing(env):
 
 def test_cancelled_at_the_first_reading_returns_the_deposit(env):
     declare(env)
-    line = "The previously declared final dividend of 24.5p per share (record date 27 November 2026) has been cancelled and will not be paid."
+    line = "The final dividend has been cancelled: the previously declared 24.5p per share (record date 27 November 2026) will not be paid."
     r = read(env, answer(line), page_with(line))
     assert r["status"] == "CANCELLED" and r["decided"] == "CANCELLED" and r["amount"] == "0"
     s = state(env)
@@ -492,11 +492,11 @@ def test_a_line_copied_in_part_is_read_in_full(env):
 HISTORY = f"""{COMPANY}
 ISIN {ISIN}
 Dividend history
-Interim 2026: 11.0p per share | record date 5 June 2026 | paid 30 June 2026
-Final 2025: 22.0p per share | record date 28 November 2025 | paid 15 December 2025
-Final 2026: 24.5p per share | record date 27 November 2026 | declared, will be paid 15 December 2026
+Interim dividend 2026 | paid | 11.0p per share | record date 5 June 2026 | payment date 30 June 2026
+Final dividend 2025 | paid | 22.0p per share | record date 28 November 2025 | payment date 15 December 2025
+Final dividend 2026 | declared | 24.5p per share | record date 27 November 2026 | payment date 15 December 2026
 """
-HIST_LINE = "Final 2026: 24.5p per share | record date 27 November 2026 | declared, will be paid 15 December 2026"
+HIST_LINE = "Final dividend 2026 | declared | 24.5p per share | record date 27 November 2026 | payment date 15 December 2026"
 
 
 def test_a_history_table_is_anchored_on_the_record_date(env):
@@ -504,7 +504,7 @@ def test_a_history_table_is_anchored_on_the_record_date(env):
     r = read(env, answer(HIST_LINE), HISTORY)
     assert r["status"] == "DECLARED" and r["amount"] == str(A1)
     declare(env)
-    wrong_row = "Final 2025: 22.0p per share | record date 28 November 2025 | paid 15 December 2025"
+    wrong_row = "Final dividend 2025 | paid | 22.0p per share | record date 28 November 2025 | payment date 15 December 2025"
     no(env, answer(wrong_row, "22.0p", "28 November 2025"), HISTORY, "N2_RECORD_DATE", did="2")
 
 
@@ -517,7 +517,7 @@ def test_a_table_row_copied_without_its_cell_marks_is_found(env):
 
 def test_two_rows_for_the_record_date_refuse(env):
     declare(env)
-    two = HISTORY + "Final 2026 (amended): 20.0p per share | record date 27 November 2026 | amended\n"
+    two = HISTORY + "Final dividend 2026 (restated) | declared | 20.0p per share | record date 27 November 2026\n"
     no(env, answer(HIST_LINE), two, "N2_TWO_ROWS")
     no(env, answer("per share | record date"), HISTORY, "N2_TWO_ROWS")  # an excerpt found on several lines
 
@@ -705,7 +705,7 @@ def test_an_amended_amount_pays_its_share_of_the_deposit(env, line, amount, pool
 
 def test_cancelled_at_the_second_reading(env):
     opened(env)
-    line = "The final dividend of 24.5p per share (record date 27 November 2026) has been withdrawn by the Board."
+    line = "The final dividend has been withdrawn by the Board (24.5p per share, record date 27 November 2026)."
     r = read(env, answer(line), page_with(line), at=PAY + 60)
     assert r["decided"] == "CANCELLED" and state(env)["second"]["status"] == "CANCELLED"
     deliver(env)
@@ -844,7 +844,7 @@ def test_two_dividends_at_once_keep_their_money_apart(env):
     declare(env)
     declare(env, value=3 * G)
     read(env)
-    line = "The final dividend of 24.5p per share (record date 27 November 2026) has been cancelled."
+    line = "The final dividend has been cancelled (24.5p per share, record date 27 November 2026)."
     read(env, answer(line), page_with(line), did="2")
     read(env, at=PAY)
     deliver(env)
@@ -929,7 +929,7 @@ def test_malformed_leader_results_are_refused_before_any_comparison(env, mod):
 def test_get_rules(env):
     r = env.c.get_rules()
     assert "N2_TWO_ROWS" in r["reasons"] and r["outcomes"] == ["PAY_CONFIRMED", "PAY_AMENDED", "PAY_FIRST_STANDS", "CANCELLED", "LAPSED"]
-    assert "if approved" in r["phrases"]["PROPOSED"] and "pence" in r["currencies"]["GBP"]["minors"]
+    assert "will be declared" in r["phrases"]["PROPOSED"] and "postponed" in r["phrases"]["HELD"] and "pence" in r["currencies"]["GBP"]["minors"]
 
 
 def test_attempts_are_counted_and_the_kept_list_is_capped(env):

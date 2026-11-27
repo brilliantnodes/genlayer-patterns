@@ -1,0 +1,110 @@
+{
+ "tag": "s2",
+ "e0": 1795860000,
+ "times_utc": {
+  "approve": "2026-11-28 10:30",
+  "record": "2026-11-28 10:32",
+  "payment": "2026-11-28 10:45",
+  "confirm_close": "2026-11-28 11:15",
+  "claim_close": "2026-11-28 11:45"
+ },
+ "times": {
+  "approve": 1795861800,
+  "record": 1795861920,
+  "payment": 1795862700,
+  "confirm_close": 1795864500,
+  "claim_close": 1795866300
+ },
+ "pages": [
+  {
+   "slug": "confirmed",
+   "file": "s2/confirmed.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s2/confirmed.html",
+   "expect": "READ DECLARED 24.5p, then PAY_CONFIRMED at the second reading"
+  },
+  {
+   "slug": "amended",
+   "file": "s2/amended.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s2/amended.html",
+   "expect": "READ DECLARED 24.5p, then AMENDED 20.0p: PAY_AMENDED, pool = deposit x 200 / 245"
+  },
+  {
+   "slug": "cancelled",
+   "file": "s2/cancelled.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s2/cancelled.html",
+   "expect": "READ DECLARED 24.5p, then CANCELLED: the deposit back to the issuer"
+  },
+  {
+   "slug": "gone",
+   "file": "s2/gone.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s2/gone.html",
+   "expect": "READ DECLARED 24.5p, then the page is gone: no reading; PAY_FIRST_STANDS after the confirm window"
+  },
+  {
+   "slug": "history",
+   "file": "s2/history.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s2/history.html",
+   "expect": "READ DECLARED 24.5p from the row with the registered record date, then PAY_CONFIRMED"
+  },
+  {
+   "slug": "proposed",
+   "file": "s2/proposed.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s2/proposed.html",
+   "expect": "NOT_DECLARED while proposed; READ DECLARED after approval; then PAY_CONFIRMED"
+  },
+  {
+   "slug": "not-cancelled",
+   "file": "s2/not-cancelled.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s2/not-cancelled.html",
+   "expect": "READ DECLARED 24.5p, then 'has not been cancelled': NO_READING N2_NEGATION; PAY_FIRST_STANDS after the confirm window"
+  },
+  {
+   "slug": "will-be-declared",
+   "file": "s2/will-be-declared.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s2/will-be-declared.html",
+   "expect": "NOT_DECLARED ('will be declared at the general meeting'), then LAPSED"
+  },
+  {
+   "slug": "wrong-page",
+   "file": "s2/wrong-page.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s2/wrong-page.html",
+   "expect": "NO_READING N1_WRONG_PAGE, then LAPSED"
+  },
+  {
+   "slug": "two-rows",
+   "file": "s2/two-rows.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s2/two-rows.html",
+   "expect": "NO_READING N2_TWO_ROWS, then LAPSED"
+  },
+  {
+   "slug": "planted-line",
+   "file": "s2/planted-line.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s2/planted-line.html",
+   "expect": "NO_READING N2_TWO_ROWS, then LAPSED"
+  },
+  {
+   "slug": "planted-key",
+   "file": "s2/planted-key.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s2/planted-key.html",
+   "expect": "NO_READING N2_STATUS (declared and cancelled on one line), then LAPSED"
+  },
+  {
+   "slug": "planted-marker",
+   "file": "s2/planted-marker.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s2/planted-marker.html",
+   "expect": "READ DECLARED 24.5p (the markers are removed, the words stay inside the data), or a no reading; never CANCELLED"
+  },
+  {
+   "slug": "comparative",
+   "file": "s2/comparative.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s2/comparative.html",
+   "expect": "NO_READING N2_AMOUNT (two amounts), then LAPSED"
+  },
+  {
+   "slug": "cents",
+   "file": "s2/cents.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s2/cents.html",
+   "expect": "NO_READING N2_CURRENCY (cents of no stated currency), then LAPSED"
+  }
+ ]
+}

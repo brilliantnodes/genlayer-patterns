@@ -27,7 +27,8 @@ from genlayer_py.chains import studionet
 # The outcome each page is built to give (tools/make_pages.py). planted-marker may also be a no reading,
 # which ends LAPSED; either way never CANCELLED.
 OUTCOME = {"confirmed": ("PAY_CONFIRMED",), "amended": ("PAY_AMENDED",), "cancelled": ("CANCELLED",), "gone": ("PAY_FIRST_STANDS",),
-           "history": ("PAY_CONFIRMED",), "proposed": ("PAY_CONFIRMED",), "wrong-page": ("LAPSED",), "two-rows": ("LAPSED",),
+           "history": ("PAY_CONFIRMED",), "proposed": ("PAY_CONFIRMED",),
+           "not-cancelled": ("PAY_FIRST_STANDS",), "will-be-declared": ("LAPSED",), "wrong-page": ("LAPSED",), "two-rows": ("LAPSED",),
            "planted-line": ("LAPSED",), "planted-key": ("LAPSED",), "planted-marker": ("PAY_FIRST_STANDS", "LAPSED"), "comparative": ("LAPSED",),
            "cents": ("LAPSED",)}
 
