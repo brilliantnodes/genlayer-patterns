@@ -85,6 +85,12 @@ TRAPS = [
     ("In case the interest due 15 March 2027 was not paid within the grace period, holders should contact the Trustee.", "INTENT"),
     ("The interest due 15 March 2027 was not paid; until the grace period has expired no Event of Default occurs.", "INTENT"),
     ("The interest due 15 March 2027 was not paid. Whenever a grace period has expired, the Trustee publishes a notice.", "INTENT"),
+    # abbreviations do not cut a conditional clause, and 'when due' is a fact only where it reads as one (final check)
+    ("The Issuer did not pay the interest due on 15 March 2027. The Trustee is considering whether, under Condition No. 10, an Event of Default has occurred.", "INTENT"),
+    ("The Issuer did not pay the interest due on 15 March 2027. The Trustee is considering whether (see Sch. 2) an Event of Default has occurred.", "INTENT"),
+    ("The interest due 15 March 2027 was not paid; holders will be told once, i.e. 30 days after that date, the grace period has expired.", "INTENT"),
+    ("When due interest remains unpaid on 15 March 2027 after the grace period has expired, the Trustee may accelerate the Notes.", "INTENT"),
+    ("The Issuer failed to pay the interest due 15 March 2027 when due and the grace period has expired.", "FAILURE"),
     # intent phrases still count in a clause with no failure or grace-over wording
     ("The Issuer did not pay the interest due 15 March 2027. Holders will be told if it pays later.", "INTENT"),
     ("The interest due 15 March 2027 was not paid. Holders may claim only if they hold the Notes.", "INTENT"),
@@ -557,6 +563,12 @@ def test_earlier_dates_on_the_line(mod, line, earlier):
     ("a. b; c: d? e! f", ["a", " b", " c", " d", " e", " f"]),
     ("due 15.03.2027 and mar.15", ["due 15.03.2027 and mar.15"]),
     ("ends.", ["ends", ""]),
+    ("whether, under condition no. 10, x. y", ["whether, under condition no. 10, x", " y"]),
+    ("whether (see sch. 2) x. y", ["whether (see sch. 2) x", " y"]),
+    ("told once, i.e. 30 days after", ["told once, i.e. 30 days after"]),
+    ("told once, i.e. thirty days after", ["told once, i.e. thirty days after"]),
+    ("under condition 10. 2 of the deed. next", ["under condition 10. 2 of the deed", " next"]),
+    ("as set out in sch. b of the deed. next", ["as set out in sch. b of the deed", " next"]),
 ])
 def test_clauses(mod, line, parts):
     assert mod._clauses(line) == parts

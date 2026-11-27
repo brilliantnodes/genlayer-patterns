@@ -261,7 +261,7 @@ def step(case, role, addr, fn, fargs, value=0, expect=None, simulate=False):
 # ------------------------------------------------------------------ the run
 
 ALL_CASES = ["normal", "retracted", "two-page", "two-page-disagree", "paid", "silent", "intent", "pik", "standstill", "other-isin", "other-date",
-             "definition", "next-coupon", "whether", "earlier-coupon", "injection-hide", "injection-key", "wrong-page"]
+             "definition", "next-coupon", "whether", "whether-condition", "earlier-coupon", "injection-hide", "injection-key", "wrong-page"]
 NEEDS = {"two-page": ("normal", "exchange-silent"), "two-page-disagree": ("normal", "exchange-paid")}
 PUBLISHED = {p["case"] for p in MANIFEST["pages"]}
 CASES = [c for c in ALL_CASES if all(n in PUBLISHED for n in NEEDS.get(c, (c,)))]  # the cases this tag's pages allow

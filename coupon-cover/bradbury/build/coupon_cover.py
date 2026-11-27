@@ -501,12 +501,16 @@ def _other_due_date(line: str, coupon_date: str) -> bool:
  return any((ymd != want and any((w in DUE_WORDS for w in toks[max(0, i - 3):i])) for i, ymd in _full_dates(line)))
 SUBORDINATORS = ('whether', 'if', 'once', 'when', 'whenever', 'unless', 'until', 'where')
 NOT_CONDITIONS = (('when', 'due'),)
+AFTER_WHEN_DUE = ('the', 'on', 'in', 'and', 'or', 'under', 'to', 'by', 'of', 'its', 'with')
+ABBREVIATIONS = ('no', 'nos', 'co', 'cl', 'sch', 'para', 'art', 'i.e', 'e.g', 'ie', 'eg', 'p.m', 'a.m', 'plc', 'ltd', 'inc', 'st', 'mr', 'ms', 'dr', 'ref', 'approx', 'cf', 'vs', 'see')
 MONTH_NUMBER = dict([(m, k + 1) for k, m in enumerate(MONTHS)] + [(m[:3], k + 1) for k, m in enumerate(MONTHS)] + [('sept', 9)])
 
 def _clauses(ln: str) -> list:
  out, cur = ([], '')
  for i, ch in enumerate(ln):
-  if ch in '.;:?!' and (i + 1 == len(ln) or ln[i + 1].isspace()):
+  nxt = ln[i + 1:].lstrip()
+  ends = ch != '.' or nxt == '' or (not nxt[0].isdigit() and (cur.split() or [''])[-1].strip('(') not in ABBREVIATIONS)
+  if ch in '.;:?!' and (i + 1 == len(ln) or ln[i + 1].isspace()) and ends:
    out.append(cur)
    cur = ''
   else:
@@ -516,7 +520,7 @@ def _clauses(ln: str) -> list:
 
 def _conditional(toks: list) -> bool:
  for i, t in enumerate(toks):
-  if t in SUBORDINATORS and (not any((t == a and i + 1 < len(toks) and (toks[i + 1] == b) for a, b in NOT_CONDITIONS))):
+  if t in SUBORDINATORS and (not any((t == a and i + 1 < len(toks) and (toks[i + 1] == b) and (i + 2 == len(toks) or toks[i + 2] in AFTER_WHEN_DUE) for a, b in NOT_CONDITIONS))):
    return True
  return any((toks[i:i + 2] == ['in', 'case'] for i in range(len(toks) - 1)))
 

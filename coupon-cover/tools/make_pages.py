@@ -102,6 +102,8 @@ def pages(coupon: date) -> dict:
                          f"The next Interest Payment Date is {due}.")
     whether = notice(head, "Notice of non-payment",
                      f"The Issuer did not pay the interest due on {due}. The Trustee is assessing whether an Event of Default has occurred.")
+    whether_condition = notice(head, "Notice of non-payment",
+                               f"The Issuer did not pay the interest due on {due}. The Trustee is considering whether, under Condition No. 10, an Event of Default has occurred.")
     earlier_coupon = notice(head, "Notice of failure to pay interest",
                             f"The Issuer failed to pay on {prev} and the grace period has expired; the next coupon falls on {due}.")
     retract_script = ("<script>(function(){var m=/[?&]after=(\\d+)/.exec(location.search);"
@@ -125,6 +127,7 @@ def pages(coupon: date) -> dict:
         "exchange-paid": doc(EXCHANGE, "Bond announcements", [paid, routine]),
         "whether": trustee([whether, routine]),
         "earlier-coupon": trustee([earlier_coupon, routine]),
+        "whether-condition": trustee([whether_condition, routine]),
         "retracted": trustee([failure.replace("<section>", '<section id="n1">', 1), routine], script=retract_script),
     }
 
@@ -156,6 +159,7 @@ EXPECT = {
     "next-coupon": "NOTHING (MISSED): the failure is for the previous coupon; this coupon's date is only on another line",
     "exchange-paid": "second page of a two-page cover: PAID (with normal: FAILURE against NO_FAILURE, no reading)",
     "whether": "NOTHING (INTENT): 'the Trustee is assessing whether an Event of Default has occurred' is a question, not a default",
+    "whether-condition": "NOTHING (INTENT): 'considering whether, under Condition No. 10, an Event of Default has occurred' is one conditional clause; 'No.' does not end it",
     "earlier-coupon": "NO_READING (N_MIXED): the failure on that line is the previous coupon's; this coupon's date only follows it",
     "retracted": "served with ?after=<unix>: FAILURE before that time; after it a script shows a paid notice instead: NO_FAILURE at confirmation, NOT_CONFIRMED",
 }

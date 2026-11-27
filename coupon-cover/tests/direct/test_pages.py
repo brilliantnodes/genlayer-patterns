@@ -49,6 +49,7 @@ EXPECT = {
     "retracted": ("FAILURE", "FAILURE"),
     "whether": ("NOTHING", "INTENT"),
     "earlier-coupon": ("NO_READING", "N_MIXED"),
+    "whether-condition": ("NOTHING", "INTENT"),
 }
 
 
