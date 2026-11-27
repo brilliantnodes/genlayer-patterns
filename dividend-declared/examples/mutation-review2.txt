@@ -1,0 +1,130 @@
+caught    1 amount not compared
+caught    2 status not compared
+caught    3 no-reading reason not compared
+caught    4 kind not compared
+caught    5 failed leader accepted
+caught    6 leader amount of any type
+caught    7 leader cancellation with an amount
+caught    8 leader currency not checked
+caught    9 leader record date not checked
+caught   10 leader status not checked
+caught   11 company not on the page
+caught   12 model's company copy ignored
+caught   13 ISIN not on the page
+caught   14 model's ISIN copy ignored
+caught   15 another class's ISIN on the line
+caught   16 cell marks not ignored
+caught   17 excerpt on several lines
+caught   18 not a dividend page
+caught   19 glued footnote marks ignored
+caught   20 record date not compared
+caught   21 record date not labelled
+caught   22 two rows allowed
+caught   23 label with another year between
+caught   24 proposed read as declared
+caught   25 cancellation with other classes
+caught   26 negation ignored
+caught   27 prior qualifiers ignored
+caught   28 'No. 47' read as a negation
+caught   29 contractions ignored
+caught   30 amended loses to declared
+caught   31 proposal words dropped
+caught   32 'when approved' not a proposal
+caught   33 postponed decides
+caught   34 negated cancellation cancels
+caught   35 conditional cancellation cancels
+caught   36 cancellation of something else cancels
+caught   37 declared far from the dividend counts
+MISSED   38 'approved by shareholders' not accepted far away
+caught   39 near means anywhere
+caught   40 negation far before a cancellation counts
+caught   41 clauses not split
+caught   42 'May' always a proposal word
+caught   43 'will be declared' read as declared
+caught   44 bare 'if' not a condition
+caught   45 every clause decides
+caught   46 two dividends in the deciding clause
+caught   47 record date in no single clause allowed
+caught   48 brackets counted in distances
+caught   49 amount span counted in distances
+caught   50 'cancel' not a cancellation word
+caught   51 full-page limit raised
+caught   52 unmarked per-share figure not an amount
+caught   53 record date found inside another date
+caught   54 another class on the page, our ISIN not needed on the line
+caught   55 code checks only what the model saw
+caught   56 an over-long page read in part
+caught   57 an error while interpreting fails the transaction
+caught   58 several amounts allowed
+caught   59 two amounts without from/to
+caught   60 amended line pays the old amount
+caught   61 a total read as per share
+caught   62 per share not required
+caught   63 model's amount copy ignored
+caught   64 currency not checked
+caught   65 pence read as pounds
+caught   66 shared cents guessed
+caught   67 any number of decimals
+caught   68 ungrouped thousands allowed
+caught   69 leading zeros allowed
+caught   70 thousands groups of any size
+caught   71 a zero amount opens the payment
+caught   72 ambiguous numeric date guessed
+caught   73 weekday not checked
+caught   74 two-digit years
+caught   75 clock runs backwards
+caught   76 first reading after the payment time
+caught   77 second reading before the payment time
+caught   78 second reading after the confirm window
+caught   79 first reading stands early
+caught   80 lapses early
+caught   81 record time with no lead
+caught   82 payment at the record time
+caught   83 record date not the record time's day
+caught   84 confirm window of 29 minutes
+caught   85 record balance includes later transfers
+caught   86 record balance misses transfers at the record time
+caught   87 claims use today's balance
+caught   88 amended amount not capped
+caught   89 amended pays the whole deposit
+caught   90 cancelled at the second reading pays
+caught   91 claim rounds up
+caught   92 claim before finality
+caught   93 release before finality
+caught   94 claim twice
+caught   95 claim after the claim window
+caught   96 claim on a cancelled dividend
+caught   97 excess released twice
+caught   98 dust released before every share claimed
+caught   99 unclaimed never returns
+caught  100 cancelled deposit waits for the claim window
+caught  101 released dividend stays open
+caught  102 refused declaration keeps the money
+caught  103 anyone declares
+caught  104 zero deposit
+caught  105 withdraw above the credit
+caught  106 withdraw does not debit
+caught  107 withdrawn not counted
+caught  108 anyone confirms finality
+caught  109 any decision hash confirms
+caught  110 no finality message
+caught  111 remark posts nothing
+caught  112 transfer above the balance
+caught  113 transfer to oneself
+caught  114 duplicate initial holders
+caught  115 supply above the cap
+caught  116 ISIN check digit not checked
+caught  117 Luhn on the wrong digits
+caught  118 http allowed
+caught  119 private hosts allowed
+caught  120 unknown terms keys allowed
+caught  121 decimal and thousands separators the same
+caught  122 seven decimals
+caught  123 page delimiters kept
+caught  124 dark page sent to the model
+caught  125 attempts kept without limit
+124 of 125 mutants caught
+
+# after adding test_approved_far_from_the_dividend_counts_only_when_it_says_by_whom (contract unchanged):
+caught   38 'approved by shareholders' not accepted far away
+1 of 1 mutants caught

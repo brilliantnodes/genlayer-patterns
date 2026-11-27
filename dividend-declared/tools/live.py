@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run DividendDeclared live on GenLayer Studio and record every transaction.
 
-    python3 tools/live.py <tag> <E0_unix> [--contract 0x..] [--resume]
+    python3 tools/live.py <tag> <E0_unix> [--contract 0x..] [--resume] [--cases a,b,c]
 
 Needs genlayer-py 0.19 or later (Studio's fee distribution). --resume goes on from
 an existing record after the declarations, with the same accounts.
@@ -64,7 +64,13 @@ SLUGS = ["confirmed", "amended", "cancelled", "gone", "history", "proposed", "no
          "planted-marker", "comparative", "cents"]
 SECOND = ["confirmed", "amended", "cancelled", "gone", "history", "proposed", "not-cancelled"]
 EXPECT = {s: e for s, (_b, e) in make_pages.build(E0)["pages"].items()}
-DEPOSITS = {"confirmed": 10 * G + 7, "amended": 10 * G, "cancelled": 5 * G, "gone": 5 * G, "history": 5 * G, "proposed": 5 * G, "not-cancelled": 5 * G}
+SLUGS.insert(SLUGS.index("not-cancelled") + 1, "other-cancelled")
+SECOND.append("other-cancelled")
+if "--cases" in args:  # a shorter run on some of the pages, e.g. --cases confirmed,cancelled,history
+    _only = opt("--cases").split(",")
+    SLUGS[:] = [x for x in SLUGS if x in _only]
+    SECOND[:] = [x for x in SECOND if x in _only]
+DEPOSITS = {"confirmed": 10 * G + 7, "amended": 10 * G, "cancelled": 5 * G, "gone": 5 * G, "history": 5 * G, "proposed": 5 * G, "not-cancelled": 5 * G, "other-cancelled": 5 * G}
 
 
 def utc(ts=None):
@@ -399,8 +405,9 @@ def run(addr, ids):
         step(f"{slug}: first reading", "carol", addr, "read", [ids[slug]], expect=REC["dividends"][slug]["expect"])
     step("confirmed: second reading before the payment time (refused)", "carol", addr, "read", [ids["confirmed"]], expect="error: opens at the payment time")
 
-    until(T["approve"] + 60)
-    step("proposed: read again after approval", "carol", addr, "read", [ids["proposed"]], expect="READ DECLARED: OPEN")
+    if "proposed" in ids:
+        until(T["approve"] + 60)
+        step("proposed: read again after approval", "carol", addr, "read", [ids["proposed"]], expect="READ DECLARED: OPEN")
     until(T["record"] + 60)
     step("Bob transfers 200 shares to Carol (after the record time)", "bob", addr, "transfer", [REC["accounts"]["carol"], 200], expect="does not count")
 

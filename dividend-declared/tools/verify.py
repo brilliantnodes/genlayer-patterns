@@ -28,7 +28,7 @@ from genlayer_py.chains import studionet
 # which ends LAPSED; either way never CANCELLED.
 OUTCOME = {"confirmed": ("PAY_CONFIRMED",), "amended": ("PAY_AMENDED",), "cancelled": ("CANCELLED",), "gone": ("PAY_FIRST_STANDS",),
            "history": ("PAY_CONFIRMED",), "proposed": ("PAY_CONFIRMED",),
-           "not-cancelled": ("PAY_FIRST_STANDS",), "will-be-declared": ("LAPSED",), "wrong-page": ("LAPSED",), "two-rows": ("LAPSED",),
+           "not-cancelled": ("PAY_FIRST_STANDS",), "other-cancelled": ("PAY_CONFIRMED",), "will-be-declared": ("LAPSED",), "wrong-page": ("LAPSED",), "two-rows": ("LAPSED",),
            "planted-line": ("LAPSED",), "planted-key": ("LAPSED",), "planted-marker": ("PAY_FIRST_STANDS", "LAPSED"), "comparative": ("LAPSED",),
            "cents": ("LAPSED",)}
 

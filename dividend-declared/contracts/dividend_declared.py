@@ -69,7 +69,7 @@ MAX_ATTEMPTS_KEPT = 20
 MIN_LINE_CHARS = 12
 LABEL_CHARS = 80  # the record date follows its label within this many characters
 PAGE_CHARS = 12000  # what the model sees
-FULL_CHARS = 400000  # what code checks: the rendered page up to this size; a longer page is refused
+FULL_CHARS = 100000  # what code checks: the rendered page up to this size; a longer page is refused
 RENDER_WAIT = "2s"
 PAGE_BEGIN = "=====PAGE BEGIN====="
 PAGE_END = "=====PAGE END====="
@@ -129,7 +129,7 @@ DIVIDEND_WORDS = ("dividend", "dividends", "distribution")
 PHRASES = {
     "HELD": (("postponed",), ("postpones",), ("suspended",), ("suspends",), ("deferred",), ("defers",), ("delayed",), ("delays",),
              ("on", "hold")),
-    "CANCELLED": (("cancelled",), ("canceled",), ("cancels",), ("cancellation",), ("withdrawn",), ("withdraws",), ("withdrew",),
+    "CANCELLED": (("cancelled",), ("canceled",), ("cancel",), ("cancels",), ("cancellation",), ("withdrawn",), ("withdraws",), ("withdrew",),
                   ("rescinded",), ("revoked",)),
     "PROPOSED": (("proposed",), ("proposes",), ("propose",), ("proposal",), ("recommended",), ("recommends",), ("recommend",),
                  ("recommendation",), ("will", "be", "declared"), ("to", "be", "declared"), ("shall", "be", "declared"),
@@ -702,34 +702,87 @@ def _clauses(line: str) -> list:
     return out
 
 
-def _status_of(line: str) -> str:
+AMOUNT_WORDS = ("gbp", "eur", "usd", "chf", "p", "pence", "penny", "c", "ct", "cent", "cents")
+
+
+def _clause_words(clause: str) -> tuple:
+    """The clause's words, and for each whether it is left out when measuring
+    distances: words in brackets ('(record date 27 November 2026)') and the
+    span 'of <amount> per (ordinary) share'. Numbers are never counted."""
+    w, skip, cur, depth, start_depth = [], [], "", 0, 0
+    for ch in clause.lower() + " ":
+        if ch.isalnum():
+            if cur == "":
+                start_depth = depth
+            cur += ch
+            continue
+        if cur:
+            w.append(cur)
+            skip.append(start_depth > 0)
+            cur = ""
+        if ch == "(":
+            depth += 1
+        elif ch == ")" and depth > 0:
+            depth -= 1
+    for k, x in enumerate(w):
+        if x != "of":
+            continue
+        j = k + 1
+        while j < len(w) and (any(c in DIGITS for c in w[j]) or w[j] in AMOUNT_WORDS):
+            j += 1
+        if j > k + 1 and j < len(w) and w[j] == "per" and any(any(c in DIGITS for c in y) for y in w[k + 1:j]):
+            end = j + 1
+            if end < len(w) and w[end] == "ordinary":
+                end += 1
+            if end < len(w) and w[end] in ("share", "shares"):
+                end += 1
+            for q in range(k, end):
+                skip[q] = True
+    return w, skip
+
+
+def _status_of(line: str, rd: str = "") -> str:
     """The closed phrase table on the full page line. Returns DECLARED,
-    AMENDED, CANCELLED, PROPOSED or a reason code:
-    1. a postponement or suspension word (HELD) anywhere: N2_STATUS;
+    AMENDED, CANCELLED, PROPOSED or a reason code.
+    With the copied record date `rd`, the deciding words (DECLARED, AMENDED,
+    CANCELLED) count only in the clause that holds the labelled record date,
+    and that clause must name one dividend only (else N2_STATUS): another
+    dividend's status on the same line ('...; last year's special dividend
+    was withdrawn') decides nothing. Postponement, proposal and negation
+    words count anywhere on the line, since they can only refuse.
+    1. a postponement or suspension word (HELD): N2_STATUS;
     2. a cancellation word: a negation in the three words before it is
        N2_NEGATION; any proposal or conditional word on the line is
-       N2_STATUS; no dividend word within six words of it in its clause is
-       N2_STATUS; a counted DECLARED or AMENDED word too is N2_STATUS;
-       otherwise CANCELLED;
+       N2_STATUS; no dividend word within six words of it is N2_STATUS; a
+       counted DECLARED or AMENDED word too is N2_STATUS; otherwise
+       CANCELLED;
     3. any other negation: N2_NEGATION;
-    4. a proposal, future or conditional word anywhere: PROPOSED (not
-       declared), whatever else the line says;
+    4. a proposal, future or conditional word anywhere: PROPOSED;
     5. AMENDED, which wins over DECLARED; 6. DECLARED; 7. N2_STATUS.
-    DECLARED and AMENDED words count only within six words (numbers not
-    counted) of a dividend word in their clause; 'approved' further away
-    counts when its clause says by whom ('by shareholders', 'at the general
-    meeting'). 'May' next to a number is the month."""
+    Distances count words, leaving out numbers, words in brackets and
+    'of <amount> per share'; 'approved' further away counts when its clause
+    says by whom. 'May' next to a number is the month."""
     phrases = [(p, "PRIOR") for p in PRIOR] + [(p, cls) for cls, ps in PHRASES.items() for p in ps]
     phrases.sort(key=lambda x: -len(x[0]))
+    clauses = _clauses(line)
+    deciding = None
+    if rd:
+        hold = [i for i, c in enumerate(clauses) if _has_token(_date_norm(c), rd) and _labelled(_date_norm(c), rd)]
+        if not hold:
+            return "N2_STATUS"
+        deciding = hold[0]
     found, cancels, neg_line = set(), [], False
-    for clause in _clauses(line):
-        w = _words(clause)
+    for ci, clause in enumerate(clauses):
+        w, skip = _clause_words(clause)
+        decides = deciding is None or ci == deciding
         content, k0 = [], 0
-        for x in w:
+        for k, x in enumerate(w):
             content.append(k0)
-            if not any(c in DIGITS for c in x):
+            if not skip[k] and not any(c in DIGITS for c in x):
                 k0 += 1
         divs = [content[k] for k, x in enumerate(w) if x in DIVIDEND_WORDS]
+        if deciding is not None and ci == deciding and len(divs) > 1:
+            return "N2_STATUS"  # 'the final dividend ..., unlike the interim dividend, which was cancelled'
         negs = []
         for k, x in enumerate(w):
             if (x in NEGATIONS and not (x == "no" and k + 1 < len(w) and all(c in DIGITS for c in w[k + 1]))) \
@@ -748,9 +801,10 @@ def _status_of(line: str) -> str:
                 a, b = content[k], content[k + len(p) - 1]
                 near = any(abs(d - a) <= NEAR_WORDS or abs(d - b) <= NEAR_WORDS for d in divs)
                 if cls == "CANCELLED":
-                    cancels.append({"near": near, "neg": any(k - NEG_BEFORE <= j < k for j in negs)})
+                    if decides:
+                        cancels.append({"near": near, "neg": any(k - NEG_BEFORE <= j < k for j in negs)})
                 elif cls in ("DECLARED", "AMENDED"):
-                    if near or (p == ("approved",) and divs and any(tuple(w[k + 1:k + 1 + len(by)]) == by for by in APPROVED_BY)):
+                    if decides and (near or (p == ("approved",) and divs and any(tuple(w[k + 1:k + 1 + len(by)]) == by for by in APPROVED_BY))):
                         found.add(cls)
                 elif cls != "PRIOR":
                     found.add(cls)
@@ -829,7 +883,7 @@ def _interpret(t: dict, ans, page: str, marks=None) -> dict:
     forms = _date_forms(t["record_date"])
     if any(k != hits[0] and _shows_date(ln, forms) and _money(ln, fmt) for k, ln in enumerate(lines)):
         return _no("N2_TWO_ROWS")  # a history table with two rows for this record date, or a planted copy
-    st = _status_of(line)
+    st = _status_of(line, rd)
     if st in REASONS:
         return _no(st)
     if st == "PROPOSED":

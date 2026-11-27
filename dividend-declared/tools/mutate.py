@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = "contracts/dividend_declared.py"
-TESTS = ["tests/direct/test_dividend.py", "tests/direct/test_dividend_rules.py", "tests/direct/test_dividend_review1.py", "tests/direct/test_pages.py"]
+TESTS = ["tests/direct/test_dividend.py", "tests/direct/test_dividend_rules.py", "tests/direct/test_dividend_review1.py", "tests/direct/test_dividend_review2.py", "tests/direct/test_pages.py"]
 
 MUTANTS = [
     # what validators must agree on
@@ -59,14 +59,22 @@ MUTANTS = [
     ("negated cancellation cancels", 'if any(c["neg"] for c in cancels):\n            return "N2_NEGATION"', 'if False:\n            return "N2_NEGATION"'),
     ("conditional cancellation cancels", 'if "PROPOSED" in found or not all(c["near"] for c in cancels)', 'if not all(c["near"] for c in cancels)'),
     ("cancellation of something else cancels", 'if "PROPOSED" in found or not all(c["near"] for c in cancels) or ', 'if "PROPOSED" in found or '),
-    ("declared far from the dividend counts", 'if near or (p == ("approved",) and divs and any(', 'if True or (p == ("approved",) and divs and any('),
-    ("'approved by shareholders' not accepted far away", 'if near or (p == ("approved",) and divs and any(tuple(w[k + 1:k + 1 + len(by)]) == by for by in APPROVED_BY)):', "if near:"),
+    ("declared far from the dividend counts", "if decides and (near or (p == (\"approved\",) and divs and any(", "if decides and (True or (p == (\"approved\",) and divs and any("),
+    ("'approved by shareholders' not accepted far away", 'if decides and (near or (p == ("approved",) and divs and any(tuple(w[k + 1:k + 1 + len(by)]) == by for by in APPROVED_BY))):', "if decides and near:"),
     ("near means anywhere", "NEAR_WORDS = 6  #", "NEAR_WORDS = 60  #"),
     ("negation far before a cancellation counts", "NEG_BEFORE = 3  #", "NEG_BEFORE = 30  #"),
-    ("clauses not split", "    for clause in _clauses(line):", "    for clause in [line]:"),
+    ("clauses not split", "    clauses = _clauses(line)\n", "    clauses = [line]\n"),
     ("'May' always a proposal word", '                if p == ("may",) and ((k > 0', '                if False and ((k > 0'),
     ("'will be declared' read as declared", '("will", "be", "declared"), ', ""),
     ("bare 'if' not a condition", '("subject", "to"), ("if",),', '("subject", "to"),'),
+    # review 2: the record-date clause decides; distances
+    ("every clause decides", "        deciding = hold[0]\n", "        deciding = None\n"),
+    ("two dividends in the deciding clause", "if deciding is not None and ci == deciding and len(divs) > 1:", "if False:"),
+    ("record date in no single clause allowed", '        if not hold:\n            return "N2_STATUS"\n        deciding = hold[0]', "        deciding = hold[0] if hold else None"),
+    ("brackets counted in distances", "            skip.append(start_depth > 0)", "            skip.append(False)"),
+    ("amount span counted in distances", "            for q in range(k, end):\n                skip[q] = True", "            pass"),
+    ("'cancel' not a cancellation word", '("cancel",), ', ""),
+    ("full-page limit raised", "FULL_CHARS = 100000  #", "FULL_CHARS = 400000  #"),
     # review 1: amounts, record date, share class, full page
     ("unmarked per-share figure not an amount", '            if not (rest.startswith(("per share", "per ordinary share", "/share", "a share")) or s[:i].rstrip(" ").endswith("dps")):\n                continue',
      '            continue'),

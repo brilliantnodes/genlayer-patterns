@@ -111,7 +111,9 @@ def build(e0: int) -> dict:
                 f"at the close of business on {rec} (the record date).")
     amended = (f"The final dividend has been amended from 24.5p to 20.0p per share, payable on {pay} to shareholders on the register "
                f"at the close of business on {rec} (the record date).")
-    cancelled = f"The final dividend has been cancelled by the Board: the previously declared 24.5p per share (record date {rec}) will not be paid."
+    cancelled = f"The previously declared final dividend of 24.5p per share (record date {rec}) has been cancelled by the Board and will not be paid."
+    other_cancelled = (f"The final dividend of 24.5p per share, record date {rec}, will be paid as declared on {pay}; "
+                       "the special dividend announced in June has been cancelled.")
     proposed = (f"The Board proposes a final dividend of 24.5p per share which, if approved at the general meeting, will be paid on {pay} "
                 f"to shareholders on the register at the close of business on {rec} (the record date).")
     approved = (f"The final dividend of 24.5p per share was approved by shareholders at the general meeting and will be paid on {pay} "
@@ -158,6 +160,8 @@ def build(e0: int) -> dict:
                      "NOT_DECLARED while proposed; READ DECLARED after approval; then PAY_CONFIRMED"),
         "not-cancelled": (announce(declared, later=(t["payment"], "div-line", html.escape(not_cancelled))),
                           "READ DECLARED 24.5p, then 'has not been cancelled': NO_READING N2_NEGATION; PAY_FIRST_STANDS after the confirm window"),
+        "other-cancelled": (announce(declared, later=(t["payment"], "div-line", html.escape(other_cancelled))),
+                            "READ DECLARED 24.5p, then the final dividend still declared and another dividend cancelled on the same line: PAY_CONFIRMED"),
         # refusals at the first reading (each lapses at the payment time; the deposit goes back)
         "will-be-declared": (announce(future), "NOT_DECLARED ('will be declared at the general meeting'), then LAPSED"),
         "wrong-page": (announce(declared, company=OTHER_COMPANY, isin=OTHER_ISIN), "NO_READING N1_WRONG_PAGE, then LAPSED"),

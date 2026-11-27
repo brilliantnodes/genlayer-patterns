@@ -559,7 +559,6 @@ def test_an_ambiguous_numeric_record_date_is_refused(env):
     ("A final dividend of 24.5p per share, record date 27 November 2026.", "N2_STATUS"),
     ("The Board has not declared a final dividend of 24.5p per share, record date 27 November 2026.", "N2_NEGATION"),
     ("The final dividend of 24.5p per share, record date 27 November 2026, won't be paid before January.", "N2_NEGATION"),
-    ("The final dividend of 24.5p per share (record date 27 November 2026) will be paid; the scrip alternative has been withdrawn.", "N2_STATUS"),
 ])
 def test_status_refusals(env, line, reason):
     declare(env)
@@ -568,7 +567,7 @@ def test_status_refusals(env, line, reason):
 
 def test_dividend_number_is_not_a_negation(env):
     declare(env)
-    line = "Dividend No. 47: a final dividend of 24.5p per share has been declared, record date 27 November 2026."
+    line = "Final dividend No. 47 of 24.5p per share has been declared, record date 27 November 2026."
     assert read(env, answer(line), page_with(line))["status"] == "DECLARED"
 
 

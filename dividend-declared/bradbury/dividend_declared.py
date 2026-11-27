@@ -21,7 +21,7 @@ MAX_ATTEMPTS_KEPT = 20
 MIN_LINE_CHARS = 12
 LABEL_CHARS = 80
 PAGE_CHARS = 12000
-FULL_CHARS = 400000
+FULL_CHARS = 100000
 RENDER_WAIT = '2s'
 PAGE_BEGIN = '=====PAGE BEGIN====='
 PAGE_END = '=====PAGE END====='
@@ -47,7 +47,7 @@ WEEKDAYS = ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 
 WEEKDAY_ABBR = ('mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun')
 LABEL_WORDS = ('record', 'register')
 DIVIDEND_WORDS = ('dividend', 'dividends', 'distribution')
-PHRASES = {'HELD': (('postponed',), ('postpones',), ('suspended',), ('suspends',), ('deferred',), ('defers',), ('delayed',), ('delays',), ('on', 'hold')), 'CANCELLED': (('cancelled',), ('canceled',), ('cancels',), ('cancellation',), ('withdrawn',), ('withdraws',), ('withdrew',), ('rescinded',), ('revoked',)), 'PROPOSED': (('proposed',), ('proposes',), ('propose',), ('proposal',), ('recommended',), ('recommends',), ('recommend',), ('recommendation',), ('will', 'be', 'declared'), ('to', 'be', 'declared'), ('shall', 'be', 'declared'), ('will', 'declare'), ('to', 'be', 'approved'), ('when', 'approved'), ('upon', 'approval'), ('subject', 'to'), ('if',), ('may',), ('might',), ('could',), ('would',), ('plan',), ('plans',), ('planned',), ('intends',), ('intend',), ('intended',), ('intention',), ('expects',), ('expect',), ('expected',), ('anticipated',), ('anticipates',), ('anticipate',), ('forecast',), ('forecasts',), ('once',), ('pending',), ('conditional',), ('conditionally',), ('provided',)), 'AMENDED': (('amended',), ('amends',), ('amendment',), ('revised',), ('revises',)), 'DECLARED': (('declared',), ('declares',), ('declare',), ('approved',), ('will', 'be', 'paid'), ('was', 'paid'), ('were', 'paid'), ('has', 'been', 'paid'))}
+PHRASES = {'HELD': (('postponed',), ('postpones',), ('suspended',), ('suspends',), ('deferred',), ('defers',), ('delayed',), ('delays',), ('on', 'hold')), 'CANCELLED': (('cancelled',), ('canceled',), ('cancel',), ('cancels',), ('cancellation',), ('withdrawn',), ('withdraws',), ('withdrew',), ('rescinded',), ('revoked',)), 'PROPOSED': (('proposed',), ('proposes',), ('propose',), ('proposal',), ('recommended',), ('recommends',), ('recommend',), ('recommendation',), ('will', 'be', 'declared'), ('to', 'be', 'declared'), ('shall', 'be', 'declared'), ('will', 'declare'), ('to', 'be', 'approved'), ('when', 'approved'), ('upon', 'approval'), ('subject', 'to'), ('if',), ('may',), ('might',), ('could',), ('would',), ('plan',), ('plans',), ('planned',), ('intends',), ('intend',), ('intended',), ('intention',), ('expects',), ('expect',), ('expected',), ('anticipated',), ('anticipates',), ('anticipate',), ('forecast',), ('forecasts',), ('once',), ('pending',), ('conditional',), ('conditionally',), ('provided',)), 'AMENDED': (('amended',), ('amends',), ('amendment',), ('revised',), ('revises',)), 'DECLARED': (('declared',), ('declares',), ('declare',), ('approved',), ('will', 'be', 'paid'), ('was', 'paid'), ('were', 'paid'), ('has', 'been', 'paid'))}
 PRIOR = (('previously', 'declared'), ('originally', 'declared'), ('already', 'declared'), ('previously', 'announced'), ('as', 'proposed'), ('previously', 'proposed'), ('originally', 'proposed'), ('as', 'recommended'), ('previously', 'recommended'))
 NEGATIONS = ('not', 'no', 'never', 'nor', 'neither', 'without', 'unless', 'cannot')
 NEAR_WORDS = 6
@@ -493,19 +493,62 @@ def _clauses(line: str) -> list:
   i += 1
  out.append(cur)
  return out
+AMOUNT_WORDS = ('gbp', 'eur', 'usd', 'chf', 'p', 'pence', 'penny', 'c', 'ct', 'cent', 'cents')
 
-def _status_of(line: str) -> str:
+def _clause_words(clause: str) -> tuple:
+ w, skip, cur, depth, start_depth = ([], [], '', 0, 0)
+ for ch in clause.lower() + ' ':
+  if ch.isalnum():
+   if cur == '':
+    start_depth = depth
+   cur += ch
+   continue
+  if cur:
+   w.append(cur)
+   skip.append(start_depth > 0)
+   cur = ''
+  if ch == '(':
+   depth += 1
+  elif ch == ')' and depth > 0:
+   depth -= 1
+ for k, x in enumerate(w):
+  if x != 'of':
+   continue
+  j = k + 1
+  while j < len(w) and (any((c in DIGITS for c in w[j])) or w[j] in AMOUNT_WORDS):
+   j += 1
+  if j > k + 1 and j < len(w) and (w[j] == 'per') and any((any((c in DIGITS for c in y)) for y in w[k + 1:j])):
+   end = j + 1
+   if end < len(w) and w[end] == 'ordinary':
+    end += 1
+   if end < len(w) and w[end] in ('share', 'shares'):
+    end += 1
+   for q in range(k, end):
+    skip[q] = True
+ return (w, skip)
+
+def _status_of(line: str, rd: str='') -> str:
  phrases = [(p, 'PRIOR') for p in PRIOR] + [(p, cls) for cls, ps in PHRASES.items() for p in ps]
  phrases.sort(key=lambda x: -len(x[0]))
+ clauses = _clauses(line)
+ deciding = None
+ if rd:
+  hold = [i for i, c in enumerate(clauses) if _has_token(_date_norm(c), rd) and _labelled(_date_norm(c), rd)]
+  if not hold:
+   return 'N2_STATUS'
+  deciding = hold[0]
  found, cancels, neg_line = (set(), [], False)
- for clause in _clauses(line):
-  w = _words(clause)
+ for ci, clause in enumerate(clauses):
+  w, skip = _clause_words(clause)
+  decides = deciding is None or ci == deciding
   content, k0 = ([], 0)
-  for x in w:
+  for k, x in enumerate(w):
    content.append(k0)
-   if not any((c in DIGITS for c in x)):
+   if not skip[k] and (not any((c in DIGITS for c in x))):
     k0 += 1
   divs = [content[k] for k, x in enumerate(w) if x in DIVIDEND_WORDS]
+  if deciding is not None and ci == deciding and (len(divs) > 1):
+   return 'N2_STATUS'
   negs = []
   for k, x in enumerate(w):
    if x in NEGATIONS and (not (x == 'no' and k + 1 < len(w) and all((c in DIGITS for c in w[k + 1])))) or (x == 't' and k > 0 and w[k - 1].endswith('n')):
@@ -523,9 +566,10 @@ def _status_of(line: str) -> str:
     a, b = (content[k], content[k + len(p) - 1])
     near = any((abs(d - a) <= NEAR_WORDS or abs(d - b) <= NEAR_WORDS for d in divs))
     if cls == 'CANCELLED':
-     cancels.append({'near': near, 'neg': any((k - NEG_BEFORE <= j < k for j in negs))})
+     if decides:
+      cancels.append({'near': near, 'neg': any((k - NEG_BEFORE <= j < k for j in negs))})
     elif cls in ('DECLARED', 'AMENDED'):
-     if near or (p == ('approved',) and divs and any((tuple(w[k + 1:k + 1 + len(by)]) == by for by in APPROVED_BY))):
+     if decides and (near or (p == ('approved',) and divs and any((tuple(w[k + 1:k + 1 + len(by)]) == by for by in APPROVED_BY)))):
       found.add(cls)
     elif cls != 'PRIOR':
      found.add(cls)
@@ -595,7 +639,7 @@ def _interpret(t: dict, ans, page: str, marks=None) -> dict:
  forms = _date_forms(t['record_date'])
  if any((k != hits[0] and _shows_date(ln, forms) and _money(ln, fmt) for k, ln in enumerate(lines))):
   return _no('N2_TWO_ROWS')
- st = _status_of(line)
+ st = _status_of(line, rd)
  if st in REASONS:
   return _no(st)
  if st == 'PROPOSED':
