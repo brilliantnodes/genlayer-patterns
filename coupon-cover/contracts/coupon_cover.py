@@ -21,8 +21,9 @@ credit default swap settles a failure to pay.
      page, every copied line must be printed there, every notice about this
      coupon must have been copied, and a closed phrase table classes each
      notice block (defined below). Only an affirmative failure-to-pay notice
-     for this ISIN and this coupon date, which also says the grace period is
-     over or an event of default has occurred, is a FAILURE.
+     for this ISIN that prints, on one line, the failure, the coupon date and
+     that the grace period is over (past tense) or an event of default has
+     occurred, is a FAILURE. Words elsewhere in the block can only spoil it.
   4. SEEN TWICE. A first FAILURE reading opens a confirmation; nothing is
      paid yet. From confirm_gap minutes later, for confirm_window minutes,
      a second reading decides: FAILURE again pays the buyer the payout; an
@@ -101,7 +102,6 @@ PAGE_CODES = ("FAILURE", "PAID", "RELIEF", "SILENT", "INTENT", "MISSED",
               "N_DARK", "N_TOO_LONG", "N_WRONG_PAGE", "N_FORMAT", "N_QUOTE", "N_INCOMPLETE", "N_UNCLASSED", "N_MIXED", "N_TOO_MANY", "N_SOURCES_DISAGREE")
 NO_FAILURE_CODES = ("PAID", "RELIEF")
 NOTHING_CODES = ("SILENT", "INTENT", "MISSED")
-ABSENT_CODES = ("N_DARK", "N_WRONG_PAGE")  # a page that is down or not the source's adds nothing, for or against
 STATES = ("OFFERED", "ACTIVE", "CONFIRMING", "TRIGGERED", "NOT_CONFIRMED", "EXPIRED", "LAPSED", "WITHDRAWN")
 FINAL_STATES = ("TRIGGERED", "NOT_CONFIRMED", "EXPIRED", "LAPSED", "WITHDRAWN")
 
@@ -133,14 +133,22 @@ FAILURE_WORDS = (  # explicit failure to pay, non-payment, payment default
     "no interest was paid", "no interest has been paid", "no amount was paid", "no amount has been paid",
     "has not received", "have not received", "did not receive", "was not received", "not been received",
     "was not made", "were not made", "has not been made", "have not been made", "without payment", "without any payment",
+    "failed to remedy", "did not remedy", "failed to cure", "did not cure",
 )
-GRACE_OVER_WORDS = (  # needed with failure wording: the grace period is over, or an event of default has occurred
+FAILURE_AFTER_GRACE_WORDS = (  # past-tense failure wording that itself says the grace period went by: failure and grace-over at once
+    "was not paid within the grace period", "were not paid within the grace period", "has not been paid within the grace period",
+    "have not been paid within the grace period", "had not been paid within the grace period", "was not made within the grace period",
+    "were not made within the grace period", "has not been made within the grace period", "failed to pay within the grace period",
+    "did not pay within the grace period", "was not paid within the applicable grace period", "failed to pay within the applicable grace period",
+    "did not pay within the applicable grace period", "did not pay by the end of the grace period", "failed to pay by the end of the grace period",
+    "was not paid by the end of the grace period", "had not been paid by the end of the grace period", "failed to pay before the end of the grace period",
+    "did not pay before the end of the grace period",
+)
+GRACE_OVER_WORDS = (  # needed with failure wording, past tense only: the grace period is over, or an event of default has occurred
     "grace period has expired", "grace period expired", "grace period has ended", "grace period ended",
     "grace period has elapsed", "grace period elapsed", "grace period has lapsed", "grace period lapsed",
-    "grace period has passed", "grace period passed", "expiry of the grace period", "expiration of the grace period",
-    "end of the grace period", "within the grace period", "within the applicable grace period", "event of default has occurred",
-    "event of default occurred", "event of default is continuing", "constitutes an event of default", "constituted an event of default",
-    "declared an event of default",
+    "grace period has passed", "grace period passed", "event of default has occurred", "event of default occurred",
+    "event of default is continuing", "declared an event of default",
 )
 PAID_WORDS = (  # an affirmative payment
     "has been paid", "have been paid", "had been paid", "was paid", "were paid", "has paid", "have paid", "had paid",
@@ -163,7 +171,9 @@ INTENT_WORDS = (  # intentions, the grace period still running, conditions: deci
     "would constitute", "will constitute", "may constitute", "could constitute", "would result", "may result", "could result",
     "would become", "may become", "in the event that", "potential event of default", "payment is permitted", "permitted to pay",
     "permitted to make", "may still", "may be paid", "may be made", "may pay", "be paid within the grace period",
-    "be made within the grace period",
+    "be made within the grace period", "is an event of default", "constitutes an event of default", "will be an event of default",
+    "may remedy", "may cure", "to remedy", "to cure", "if it", "if not", "only if", "at the end of the grace period",
+    "before the end of the grace period", "by the end of the grace period",
 )
 RELIEF_WORDS = (  # payment in kind, standstill, forbearance, waiver, deferral, exchange: never a failure in this version
     "payment in kind", "paid in kind", "pay in kind", "pik", "pik interest", "pik election", "capitalised interest",
@@ -181,7 +191,8 @@ NEGATORS = ("no", "not", "never", "neither", "nor", "without", "none", "nothing"
 NEGATION_WINDOW = 2  # failure and paid wording count as negated if a negator is among the two words before them
 GRACE_NEGATION_WINDOW = 1  # 'no event of default'
 
-TABLES = (("F", FAILURE_WORDS), ("G", GRACE_OVER_WORDS), ("P", PAID_WORDS), ("I", INTENT_WORDS), ("R", RELIEF_WORDS), ("B", BOILERPLATE_WORDS))
+DUE_WORDS = ("due", "interest", "coupon", "payable")  # another full date right after one of these names another payment
+TABLES = (("F", FAILURE_WORDS), ("X", FAILURE_AFTER_GRACE_WORDS), ("G", GRACE_OVER_WORDS), ("P", PAID_WORDS), ("I", INTENT_WORDS), ("R", RELIEF_WORDS), ("B", BOILERPLATE_WORDS))
 
 # ------------------------------------------------------------- deterministic helpers
 
@@ -650,7 +661,7 @@ def _matches(toks: list) -> list:
                 found.append((i, i + n, cls))
     kept = []
     for s, e, cls in found:
-        if cls in ("F", "P"):
+        if cls in ("F", "X", "P"):
             neg = _negated(toks, s, NEGATION_WINDOW)
             if neg and cls == "P":
                 continue
@@ -667,23 +678,67 @@ def _matches(toks: list) -> list:
     return out
 
 
-def _block_class(text: str) -> str:
+def _full_dates(line: str) -> list:
+    """Every full date printed on the line in an accepted form, as
+    (index of its first word, (y, m, d))."""
+    toks = [t.strip("()[];:") for t in _date_text(line).split()]
+    names = {}
+    for k, mo in enumerate(MONTHS):
+        names[mo] = names[mo[:3]] = k + 1
+    names["sept"] = 9
+    out = []
+    for i, t in enumerate(toks):
+        ymd = None
+        core = t.rstrip(".")
+        if len(core) == 10 and core[4] == "-" and core[7] == "-" and _digits(core[:4]) and _digits(core[5:7]) and _digits(core[8:]):
+            ymd = (int(core[:4]), int(core[5:7]), int(core[8:]))
+        elif core.count(".") == 2 and all(_digits(p) for p in core.split(".")):
+            dd, mm, yy = core.split(".")
+            if len(yy) == 4 and len(dd) <= 2 and len(mm) <= 2:
+                ymd = (int(yy), int(mm), int(dd))
+        elif i + 2 < len(toks) and _digits(core) and len(core) <= 2 and toks[i + 1].rstrip(".") in names and len(toks[i + 2].rstrip(".")) == 4 and _digits(toks[i + 2].rstrip(".")):
+            ymd = (int(toks[i + 2].rstrip(".")), names[toks[i + 1].rstrip(".")], int(core))
+        elif i + 2 < len(toks) and core in names and _digits(toks[i + 1].rstrip(".")) and len(toks[i + 1].rstrip(".")) <= 2 and len(toks[i + 2].rstrip(".")) == 4 and _digits(toks[i + 2].rstrip(".")):
+            ymd = (int(toks[i + 2].rstrip(".")), names[core], int(toks[i + 1].rstrip(".")))
+        if ymd is not None:
+            try:
+                datetime(ymd[0], ymd[1], ymd[2], tzinfo=timezone.utc)
+            except ValueError:
+                continue
+            out.append((i, ymd))
+    return out
+
+
+def _other_due_date(line: str, coupon_date: str) -> bool:
+    """The line prints a full date other than the coupon date right after
+    'due', 'interest', 'coupon' or 'payable' (within three words)."""
+    want = _parse_day(coupon_date)
+    toks = [t.strip("()[];:.,") for t in _date_text(line).split()]
+    return any(ymd != want and any(w in DUE_WORDS for w in toks[max(0, i - 3):i]) for i, ymd in _full_dates(line))
+
+
+def _block_class(lines: list, coupon_date: str) -> str:
     """One notice block's class, from the closed tables (see get_rules).
-    FAILURE needs failure wording AND grace-over wording, and none of the
-    other tables; failure wording beside intentions or conditions decides
-    nothing; beside paid or relief wording it is MIXED."""
-    cls = {c for _s, _e, c in _matches(_tokens(text))} - {"B"}
-    f, g = "F" in cls, "G" in cls
+    Words anywhere in the block may only spoil a failure: paid, negated
+    failure or relief wording makes it MIXED, intent or condition wording
+    makes it INTENT. FAILURE needs failure wording, grace-over wording and
+    the coupon date on one rendered line, and no other due date on that
+    line (MIXED); failure wording without that line is MISSED."""
+    forms = _date_forms(coupon_date)
+    per = [{c for _s, _e, c in _matches(_tokens(ln))} - {"B"} for ln in lines]
+    cls = set().union(*per) if per else set()
+    f = "F" in cls or "X" in cls
     paid = "P" in cls or "N" in cls
     relief, intent = "R" in cls, "I" in cls
     if f and (paid or relief):
         return "MIXED"
     if f and intent:
         return "INTENT"
-    if f and g:
-        return "FAILURE"
     if f:
-        return "MISSED"  # missed on the due date, grace period not stated as over: decides nothing
+        hits = [ln for ln, c in zip(lines, per) if ("F" in c or "X" in c) and ("G" in c or "X" in c) and _has_date(ln, forms)]
+        if not hits:
+            return "MISSED"  # missed on the due date, or the grace period not said to be over on the notice's own line: decides nothing
+        return "MIXED" if any(_other_due_date(ln, coupon_date) for ln in hits) else "FAILURE"
     if relief:
         return "RELIEF"
     if paid:
@@ -730,7 +785,9 @@ def _page_code(terms: dict, source: str, page: str, ans) -> str:
         return "N_INCOMPLETE"  # a notice about this coupon that the model did not copy
     if not relevant:
         return "SILENT"
-    classes = [_block_class(" ".join(lines[blocks[k][0]:blocks[k][1] + 1])) for k in relevant]
+    if any(len(_isins(lines[blocks[k][0]])) > 1 or len(lines[blocks[k][0]]) > MAX_LINE_CHARS for k in relevant):
+        return "N_UNCLASSED"  # an ISIN line naming two bonds, or several notices run together on one line
+    classes = [_block_class(lines[blocks[k][0]:blocks[k][1] + 1], terms["coupon_date"]) for k in relevant]
     if "NONE" in classes:
         return "N_UNCLASSED"
     if "MIXED" in classes:
@@ -744,17 +801,17 @@ def _page_code(terms: dict, source: str, page: str, ans) -> str:
 
 
 def _kind_of(codes: list) -> str:
-    """Combine the pages: a FAILURE (or a NO_FAILURE) on one page stands if
-    every other page agrees, says nothing, is down or is not the source's;
-    the two against each other is no reading."""
+    """Combine the pages: every page must have been read. A FAILURE (or a
+    NO_FAILURE) on one page stands only if every other page agrees or says
+    nothing; a page that is down, not its publisher's or not readable makes
+    the whole reading NO_READING, so a dropped page can never let the other
+    decide; FAILURE against NO_FAILURE is no reading."""
     def kind(c):
         if c == "FAILURE":
             return "FAILURE"
         if c in NO_FAILURE_CODES:
             return "NO_FAILURE"
-        if c in NOTHING_CODES:
-            return "NOTHING"
-        return "ABSENT" if c in ABSENT_CODES else "NO_READING"
+        return "NOTHING" if c in NOTHING_CODES else "NO_READING"
 
     ks = [kind(c) for c in codes]
     if "NO_READING" in ks or ks == []:
@@ -764,7 +821,7 @@ def _kind_of(codes: list) -> str:
     for k in ("FAILURE", "NO_FAILURE"):
         if k in ks:
             return k
-    return "NOTHING" if all(k == "NOTHING" for k in ks) else "NO_READING"
+    return "NOTHING"
 
 
 def _result(terms: dict, codes: list) -> dict:
@@ -1243,7 +1300,10 @@ class CouponCover(gl.Contract):
             "block": f"a line holding a valid ISIN starts a notice block, which runs to the next such line, at most {BLOCK_LINES} lines",
             "about_this_coupon": "the block's first line holds the frozen ISIN and one of its lines prints the coupon date in an accepted form",
             "date_forms": "YYYY-MM-DD, DD.MM.YYYY (or D.M.YYYY), D Month YYYY, Month D YYYY, with Mon or Mon. (Sept for September); ordinals and commas read away; slashed dates not accepted",
-            "failure": "failure wording and grace-over wording in the block, and no paid, negated-failure, relief or intent wording in it",
+            "failure": "failure wording, past-tense grace-over wording and the coupon date on one rendered line, no other due date on that line, and no paid, negated-failure, relief or intent wording anywhere in the block",
+            "failure_after_grace_words": list(FAILURE_AFTER_GRACE_WORDS), "due_words": list(DUE_WORDS),
+            "isin_line": f"one ISIN only and at most {MAX_LINE_CHARS} characters, else no reading",
+            "pages": "every page must be read: a page that is down, not its publisher's or unreadable makes the reading NO_READING",
             "agreement": "exact: the kind, the anchored ISIN and the canonical coupon date",
             "anchor_lines": ANCHOR_LINES, "block_lines": BLOCK_LINES, "max_copied_lines": MAX_COPIED, "quote_min_chars": QUOTE_MIN, "page_chars": PAGE_CHARS,
             "min_payout_wei": _s(MIN_PAYOUT), "premium": "ceil(payout_wei x premium_bps / 10000)",

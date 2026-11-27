@@ -23,43 +23,65 @@ def first_read(e, text, ans=None, **kw):
 # ------------------------------------------------------------------ the phrase traps, one block at a time
 
 TRAPS = [
-    # explicit failure after the grace period
+    # explicit failure after the grace period, on one line with the coupon date
     ("The Issuer failed to pay the interest due on 15 March 2027 and the grace period has expired.", "FAILURE"),
     ("The interest due 15 March 2027 was not paid within the grace period.", "FAILURE"),
     ("Payment of the interest due 15 March 2027 was not made within the grace period.", "FAILURE"),
-    ("No payment has been made and the grace period has expired.", "FAILURE"),
-    ("The coupon remains unpaid; the grace period ended on 14 April 2027.", "FAILURE"),
-    ("Non-payment of interest: an Event of Default has occurred.", "FAILURE"),
-    ("The Issuer didn’t pay the coupon and the grace period lapsed without payment.", "FAILURE"),
-    ("Payment default: the grace period has elapsed.", "FAILURE"),
-    ("The Issuer didn't pay the interest; the grace period has expired.", "FAILURE"),
-    ("The interest hasn\u2019t been paid and the grace period has ended.", "FAILURE"),
-    ("The Trustee has not received the interest due; the grace period has passed.", "FAILURE"),
+    ("No payment has been made on the interest due 15 March 2027 and the grace period has expired.", "FAILURE"),
+    ("The coupon of 15 March 2027 remains unpaid; the grace period ended on 14 April 2027.", "FAILURE"),
+    ("Non-payment of interest due 15 March 2027: an Event of Default has occurred.", "FAILURE"),
+    ("The Issuer didn\u2019t pay the coupon of 15 March 2027 and the grace period lapsed without payment.", "FAILURE"),
+    ("Payment default on the coupon of 15 March 2027: the grace period has elapsed.", "FAILURE"),
+    ("The Trustee has not received the interest due 15 March 2027; the grace period has passed.", "FAILURE"),
+    ("The Issuer didn't pay the interest due 15 March 2027; the grace period has expired.", "FAILURE"),
+    ("The interest due 15 March 2027 hasn\u2019t been paid and the grace period has ended.", "FAILURE"),
+    ("The Issuer failed to pay by the end of the grace period the interest due 15 March 2027.", "FAILURE"),
+    ("The Issuer failed to remedy the non-payment of the interest due 15 March 2027; an Event of Default has occurred.", "FAILURE"),
+    ("An Event of Default is continuing following the failure to pay the interest due 15 March 2027.", "FAILURE"),
+    ("The Trustee has declared an Event of Default following non-payment of the interest due 15 March 2027.", "FAILURE"),
     # the boilerplate of a real notice does not spoil a failure
-    ("The Issuer failed to pay within the grace period. Capitalised terms have the meanings given in the Trust Deed. "
+    ("The Issuer failed to pay within the grace period the interest due 15 March 2027. Capitalised terms have the meanings given in the Trust Deed. "
      "A further announcement will be made in due course. Nothing in this notice constitutes a waiver of any rights; the Trustee acts without prejudice.", "FAILURE"),
     # 'ISIN No.' is not a negation: the look-back stops at a word with digits
-    ("Notes (ISIN No. QZCALDRB2906) failed to pay the interest; grace period expired", "FAILURE"),
+    ("Notes (ISIN No. QZCALDRB2906) failed to pay the interest due 15 March 2027; grace period expired", "FAILURE"),
+    # failure and grace-over wording without the coupon date on that line: the line does not say which coupon
+    ("The Issuer failed to pay the interest and the grace period has expired.", "MISSED"),
     # missed on the due date only: the grace period runs, nothing is decided
     ("Non-payment of interest due 15 March 2027.", "MISSED"),
     ("The Issuer did not pay the interest on its due date.", "MISSED"),
-    ("The interest was not paid on its due date; no Event of Default has occurred.", "MISSED"),
+    ("The interest due 15 March 2027 was not paid on its due date; no Event of Default has occurred.", "MISSED"),
+    ("The interest due 15 March 2027 was not paid on time; payment within the grace period remains possible.", "MISSED"),
+    # the grace period still running, definitions and conditions (independent review 1)
+    ("The Issuer did not pay the interest due 15 March 2027 and may remedy the non-payment within the grace period of 30 days.", "INTENT"),
+    ("Failure to pay the interest due 15 March 2027 within the grace period is an Event of Default.", "INTENT"),
+    ("Failure to pay interest due 15 March 2027 within 30 days of the due date constitutes an Event of Default under Condition 10(a).", "INTENT"),
+    ("The interest due 15 March 2027 was not paid; holders will be notified if it is not paid within the grace period.", "INTENT"),
+    ("The interest due 15 March 2027 was not paid. The Trustee will publish a further notice at the end of the grace period.", "INTENT"),
+    ("For the interest due 15 March 2027, an Event of Default has occurred only if the grace period has expired without payment.", "INTENT"),
+    ("The Issuer did not pay on 15 March 2027. Failure to pay within 30 days will be an Event of Default.", "INTENT"),
+    ("The Issuer did not pay on 15 March 2027 and has 30 days to cure the non-payment.", "INTENT"),
     # intentions, the grace period being used, conditions, future tense
     ("The Issuer did not pay the interest due on 15 March 2027. The Issuer will use the grace period.", "INTENT"),
     ("The Issuer has elected to use the grace period.", "INTENT"),
     ("The Issuer expects to pay the interest within the grace period.", "INTENT"),
-    ("The Issuer failed to pay; it expects to pay before the end of the grace period.", "INTENT"),
+    ("The Issuer failed to pay on 15 March 2027; it expects to pay before the end of the grace period.", "INTENT"),
     ("The interest due 15 March 2027 has not yet been paid.", "INTENT"),
     ("If the Issuer fails to pay by the end of the grace period, this would constitute an Event of Default.", "INTENT"),
     ("Failure to pay within the grace period may constitute an Event of Default.", "INTENT"),
-    ("The Issuer failed to pay; the grace period has expired. Payment will be made on 30 April 2027.", "INTENT"),
+    ("The Issuer failed to pay the interest due 15 March 2027; the grace period has expired. Payment will be made on 30 April 2027.", "INTENT"),
     ("A potential Event of Default may arise from the failure to pay.", "INTENT"),
     ("The Issuer has until the end of the grace period to pay; it did not pay on 15 March 2027.", "INTENT"),
+    ("The Issuer did not pay on the due date; payment is permitted within the grace period.", "INTENT"),
+    ("The interest was not paid on 15 March 2027 and may still be paid within the grace period.", "INTENT"),
+    ("The interest will be paid within the grace period.", "INTENT"),
+    # another due date on the failure's own line
+    ("The Issuer failed to pay the interest due on 15 September 2026; the grace period has expired. The next interest is due 15 March 2027.", "MIXED"),
     # paid, and negated failure wording
     ("The interest due on 15 March 2027 was paid within the grace period.", "PAID"),
     ("The interest due on 15 March 2027 has been paid in full.", "PAID"),
     ("Payment was made to holders on 9 April 2027.", "PAID"),
     ("The Issuer has not failed to pay; no Event of Default has occurred.", "PAID"),
+    ("The Issuer has not failed to pay within the grace period the interest due 15 March 2027.", "PAID"),
     ("There has been no payment default in respect of the interest due 15 March 2027.", "PAID"),
     ("The Issuer will use the grace period. Update: the interest was paid on 9 April 2027.", "PAID"),
     # payment in kind, standstill, forbearance, waiver, deferral, exchange: never a failure in this version
@@ -70,16 +92,9 @@ TRAPS = [
     ("The interest payment has been deferred under the terms of the Notes.", "RELIEF"),
     ("The Issuer launched an exchange offer for the Notes.", "RELIEF"),
     # failure beside paid or relief wording: two classes in one block
-    ("The Issuer failed to pay and the grace period has expired; holders of a majority have agreed a standstill.", "MIXED"),
+    ("The Issuer failed to pay the interest due 15 March 2027 and the grace period has expired; holders of a majority have agreed a standstill.", "MIXED"),
     ("The Issuer failed to pay within the grace period. The holders have waived the Event of Default.", "MIXED"),
     ("The interest was paid in full. The Issuer failed to pay the principal; the grace period has expired.", "MIXED"),
-    # a definition of a default, or a payment still allowed, is not a default
-    ("The Issuer did not pay on 15 March 2027. Failure to pay within 30 days is an Event of Default.", "MISSED"),
-    ("The Issuer did not pay on the due date; payment is permitted within the grace period.", "INTENT"),
-    ("The interest was not paid on 15 March 2027 and may still be paid within the grace period.", "INTENT"),
-    ("The interest will be paid within the grace period.", "INTENT"),
-    ("An Event of Default is continuing following the failure to pay.", "FAILURE"),
-    ("The Trustee has declared an Event of Default following non-payment.", "FAILURE"),
     # nothing the tables know
     ("Notice of meeting of holders.", "NONE"),
     ("The Issuer did not fail to pay.", "NONE"),
@@ -88,9 +103,45 @@ TRAPS = [
 ]
 
 
+def klass(mod, text, coupon="2027-03-15"):
+    """A block's class; each '\\n' in the text is a rendered line."""
+    return mod._block_class([mod._norm(ln) for ln in text.split("\n") if ln.strip()], coupon)
+
+
 @pytest.mark.parametrize("text,cls", TRAPS)
 def test_phrase_traps(mod, text, cls):
-    assert mod._block_class(text) == cls
+    assert klass(mod, text) == cls
+
+
+BLOCK_TRAPS = [
+    # outside words may only veto, never complete (independent review 1)
+    ("The Issuer failed to pay the interest due on 15 September 2026. The grace period has expired.\nThe next Interest Payment Date is 15 March 2027.", "MISSED"),
+    ("The Issuer did not pay the interest due on 15 March 2027 on that date.\nAn Event of Default has occurred under the revolving credit facility.", "MISSED"),
+    ("The interest due 15 March 2027 was not paid on its due date.\nThis page is updated when a grace period has expired.", "MISSED"),
+    ("The Issuer failed to pay the interest.\nCoupon of 15 March 2027: the grace period has expired.", "MISSED"),
+    ("The Issuer failed to pay the interest due 15 March 2027 and the grace period has expired.\nUpdate: the interest has since been paid in full.", "MIXED"),
+    ("The Issuer failed to pay the interest due 15 March 2027 and the grace period has expired.\nThe Issuer expects to pay on 30 April 2027.", "INTENT"),
+    ("Notice of failure to pay\nThe Issuer failed to pay the interest due on 15 March 2027. The grace period expired on 14 April 2027 and an Event of Default has occurred.", "FAILURE"),
+]
+
+
+@pytest.mark.parametrize("text,cls", BLOCK_TRAPS)
+def test_outside_words_only_veto(mod, text, cls):
+    assert klass(mod, text) == cls
+
+
+@pytest.mark.parametrize("line,other", [
+    ("failed to pay the interest due on 15 september 2026; the grace period has expired", True),
+    ("failed to pay the coupon 2026-09-15; grace period expired", True),
+    ("interest payable 15.09.2026 was not paid", True),
+    ("the interest due on september 15, 2026 was not paid", True),
+    ("failed to pay the interest due on 15 march 2027. the grace period expired on 14 april 2027", False),
+    ("the interest due 15 march 2027 was not paid", False),
+    ("notice dated 16 april 2027: the interest due 15 march 2027 was not paid", False),
+    ("interest due on the 31 february 2027 was not paid", False),
+])
+def test_another_due_date_on_the_line(mod, line, other):
+    assert mod._other_due_date(line, "2027-03-15") is other
 
 
 def test_every_phrase_is_whole_words_and_the_tables_do_not_repeat(mod):
@@ -107,7 +158,7 @@ def test_a_failure_phrase_inside_a_longer_paid_phrase_is_dropped(mod):
 
 
 def test_negated_paid_wording_is_dropped_not_turned_into_failure(mod):
-    assert mod._block_class("It is not paid in full.") == "MISSED"  # 'not paid' counts; 'paid in full' after 'not' is dropped
+    assert klass(mod, "It is not paid in full.") == "MISSED"  # 'not paid' counts; 'paid in full' after 'not' is dropped
     assert "P" not in {c for _s, _e, c in mod._matches(mod._tokens("the coupon was not paid within the grace period"))}
 
 
@@ -182,6 +233,26 @@ def test_page_codes(env, notices, kind, pcode):
     r = first_read(env, page(*notices))
     assert (r["kind"], code(r)) == (kind, pcode), r
     assert state(env) == "ACTIVE"
+
+
+@pytest.mark.parametrize("notice,pcode", [
+    # a failure for last year's coupon and a line naming the next payment date: never this coupon's failure
+    (OTHER_DATE_FAILURE + ["The next Interest Payment Date is 15 March 2027."], "MISSED"),
+    # an event of default under another facility, on its own line
+    ([ISIN_LINE, "The interest due on 15 March 2027 was not paid on that date.", "Separately, an Event of Default has occurred under the revolving credit facility."], "MISSED"),
+    # a footer with grace wording inside the block
+    ([ISIN_LINE, "Non-payment of interest due 15 March 2027.", "Notices on this page are updated after any grace period has expired."], "MISSED"),
+    # an ISIN line naming two bonds
+    ([f"Calderbrook Energy plc Notes (ISIN {ISIN} and {ISIN_OTHER})", FAILURE[2]], "N_UNCLASSED"),
+    # several notices run together on one rendered line
+    ([" ".join(FAILURE + ROUTINE)], "N_UNCLASSED"),
+    ([ISIN_LINE + " " + "notice " * 90, FAILURE[2]], "N_UNCLASSED"),
+])
+def test_outside_words_cannot_complete_a_failure(env, notice, pcode):
+    text = page(notice)
+    copied = [ln if len(ln) <= 600 else ISIN_LINE for ln in isin_lines(text)]  # a line over 600 characters is copied in part
+    r = first_read(env, text, ans=answer(copied))
+    assert r["leader_pages"] == [pcode] and r["kind"] != "FAILURE", r
 
 
 def test_a_notice_about_two_coupons_decides_nothing(env):
@@ -349,9 +420,9 @@ def test_the_prompt_asks_only_for_copies(mod):
 
 
 @pytest.mark.parametrize("codes,kind", [
-    (["FAILURE", "SILENT"], "FAILURE"), (["FAILURE", "FAILURE"], "FAILURE"), (["FAILURE", "N_DARK"], "FAILURE"), (["FAILURE", "N_WRONG_PAGE"], "FAILURE"),
+    (["FAILURE", "SILENT"], "FAILURE"), (["FAILURE", "FAILURE"], "FAILURE"), (["FAILURE", "N_DARK"], "NO_READING"), (["FAILURE", "N_WRONG_PAGE"], "NO_READING"),
     (["FAILURE", "INTENT"], "FAILURE"), (["FAILURE", "PAID"], "NO_READING"), (["RELIEF", "FAILURE"], "NO_READING"), (["FAILURE", "N_QUOTE"], "NO_READING"),
-    (["FAILURE", "N_TOO_LONG"], "NO_READING"), (["PAID", "SILENT"], "NO_FAILURE"), (["PAID", "N_DARK"], "NO_FAILURE"), (["SILENT", "SILENT"], "NOTHING"),
+    (["FAILURE", "N_TOO_LONG"], "NO_READING"), (["PAID", "SILENT"], "NO_FAILURE"), (["PAID", "N_DARK"], "NO_READING"), (["N_WRONG_PAGE", "PAID"], "NO_READING"), (["SILENT", "SILENT"], "NOTHING"),
     (["SILENT", "N_DARK"], "NO_READING"), (["N_DARK", "N_DARK"], "NO_READING"), (["N_WRONG_PAGE"], "NO_READING"), (["MISSED"], "NOTHING"), ([], "NO_READING"),
 ])
 def test_combining_pages(mod, codes, kind):
@@ -378,10 +449,17 @@ def test_two_pages_failure_against_paid_is_no_reading(env):
     assert r["kind"] == "NO_READING" and r["leader_pages"] == ["FAILURE", "PAID"]
 
 
-def test_two_pages_one_down(env):
+def test_two_pages_one_down_is_no_reading(env):
+    """A dropped page never lets the other decide: the trustee's FAILURE with
+    the exchange page down could otherwise outrun an exchange 'paid' notice."""
     active(env, terms(notice_pages=TWO_PAGES))
     r = two_pages(env, page(FAILURE), "")
-    assert r["kind"] == "FAILURE" and r["leader_pages"] == ["FAILURE", "N_DARK"]
+    assert r["kind"] == "NO_READING" and r["leader_pages"] == ["FAILURE", "N_DARK"]
+    r = two_pages(env, page(PAID), "", at=READ_OPEN + 120)
+    assert r["kind"] == "NO_READING" and state(env) == "ACTIVE"
+    r = two_pages(env, page(FAILURE), page(PAID, head=EXCH_HEAD), b_ans=answer(isin_lines(page(PAID, head=EXCH_HEAD)), kind="other", source=SOURCE_B),
+                  at=READ_OPEN + 180)
+    assert r["kind"] == "NO_READING" and r["leader_pages"] == ["FAILURE", "N_WRONG_PAGE"]
 
 
 # ------------------------------------------------------------------ the validators' equivalence check
@@ -421,8 +499,11 @@ def test_a_leader_with_the_wrong_number_of_pages_is_rejected_even_when_its_kind_
 def test_agreement_is_on_the_kind_not_on_the_leaders_page_codes(env):
     active(env, terms(notice_pages=TWO_PAGES))
     two_pages(env, page(FAILURE), page(ROUTINE, head=EXCH_HEAD))
-    mocks(env, {URL: (page(FAILURE), answer(isin_lines(page(FAILURE)))), URL_B: ("", None)})  # this validator finds the exchange page down
+    b = page(INTENT, head=EXCH_HEAD)  # this validator's exchange page also shows an intent notice: a different code, the same kind
+    mocks(env, {URL: (page(FAILURE), answer(isin_lines(page(FAILURE)))), URL_B: (b, answer(isin_lines(b), source=SOURCE_B))})
     assert env.vm.run_validator() is True
+    mocks(env, {URL: (page(FAILURE), answer(isin_lines(page(FAILURE)))), URL_B: ("", None)})  # this one finds the exchange page down
+    assert env.vm.run_validator() is False
 
 
 def test_silence_and_a_notice_are_different_readings(env):

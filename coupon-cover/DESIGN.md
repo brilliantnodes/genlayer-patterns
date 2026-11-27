@@ -55,33 +55,34 @@ It is never asked whether the coupon was paid.
 5. **Completeness.** Every block about this coupon must contain a copied line: else `N_INCOMPLETE` (a model that a planted instruction made skip a notice decides nothing). More than 8 such blocks: `N_TOO_MANY`. None: `SILENT`.
 6. **Phrase tables** (closed, in `get_rules`), matched on whole words; punctuation is a space and `n't` reads as ` not`; a match lying inside a longer match of any table is dropped.
    - F, failure: `failed to pay`, `failure to pay`, `did not pay`, `was not paid`, `has not been paid`, `remains unpaid`, `non payment`, `payment default`, `default in payment`, `missed the coupon`, `no payment has been made`, `was not made`, `has not received`, `without payment`, ...
-   - G, grace over: `grace period has expired / ended / elapsed / lapsed / passed`, `expiry of the grace period`, `end of the grace period`, `within the grace period`, `event of default has occurred / is continuing`, `constitutes an event of default`, `declared an event of default`.
+   - G, grace over, past tense only: `grace period has expired / ended / elapsed / lapsed / passed` (and the forms without `has`), `event of default has occurred / occurred / is continuing`, `declared an event of default`. Not `within the grace period`, `end of the grace period` or `constitutes an event of default`: those also describe a grace period still running or define a default (independent review 1).
+   - X, failure after grace (counts as F and G at once): `was / were / has not been paid within the grace period`, `was not made within the grace period`, `failed to pay / did not pay within the grace period`, `failed to pay by / before the end of the grace period`, ... (never `failure to pay within`, which is how a definition reads).
    - P, paid: `has been paid`, `was paid`, `paid in full`, `paid within the grace period`, `payment was made`, `payment has been received`, `received in full`, ...
-   - I, intent and conditions: `will use the grace period`, `elected to use the grace period`, `will pay`, `will be paid`, `payment will be made`, `expects to pay`, `expected to be paid`, `not yet`, `has until`, `if the issuer`, `unless payment`, `would / may / could constitute`, `potential event of default`, `payment is permitted`, `may still`, `be paid within the grace period`, ...
+   - I, intent and conditions: `will use the grace period`, `elected to use the grace period`, `will pay`, `will be paid`, `payment will be made`, `expects to pay`, `expected to be paid`, `not yet`, `has until`, `if the issuer`, `unless payment`, `would / may / could constitute`, `potential event of default`, `payment is permitted`, `may still`, `be paid within the grace period`, `is an event of default`, `constitutes an event of default`, `will be an event of default`, `may remedy`, `may cure`, `to remedy`, `to cure`, `if it`, `if not`, `only if`, `at / before / by the end of the grace period`, ... (F also holds `failed to remedy`, `failed to cure`, which hide `to remedy`, `to cure`)
    - R, relief: `payment in kind`, `paid in kind`, `pik`, `capitalised interest`, `added to the principal`, `standstill`, `forbearance`, `waiver`, `waived`, `deferred`, `deferral`, `exchange offer`, ...
    - B, boilerplate that must not count (it hides the shorter matches inside it): `capitalised terms`, `unless otherwise defined`, `constitutes a waiver`, `no waiver`, `without prejudice`, `further announcement will be made`, ...
-   - Negation: F or P with `no`, `not`, `never`, `neither`, `nor`, `without`, `none` or `nothing` among the two words before it (stopping at a word with a digit, so `ISIN No. QZ...` is not a negation): negated F counts as paid wording ("has not failed to pay"); negated P is dropped. G with a negator right before it is dropped ("no Event of Default has occurred").
-7. **Block class:**
+   - Negation: F, X or P with `no`, `not`, `never`, `neither`, `nor`, `without`, `none` or `nothing` among the two words before it (stopping at a word with a digit, so `ISIN No. QZ...` is not a negation): negated F counts as paid wording ("has not failed to pay"); negated P is dropped. G with a negator right before it is dropped ("no Event of Default has occurred").
+7. **Block class.** Each rendered line of the block is matched on its own. Words anywhere in the block may only spoil a failure, never complete it:
 
-| Words found in the block | Class |
+| Words found | Class |
 |---|---|
-| F with P (or negated F) or R | MIXED |
-| F with I | INTENT (an intention or condition beside the failure: decides nothing) |
-| F with G, nothing else | FAILURE |
-| F without G | MISSED (missed on the due date; the grace period is not said to be over: decides nothing) |
+| F (or X) anywhere, with P, negated F or R anywhere in the block | MIXED |
+| F anywhere, with I anywhere in the block | INTENT (an intention or condition beside the failure: decides nothing) |
+| F (or X), G (or X) and the coupon date **on one rendered line**, nothing that spoils | FAILURE, unless that line also prints another full date within three words after `due`, `interest`, `coupon` or `payable` (MIXED) |
+| F, but no line with F, G and the coupon date together | MISSED (missed on the due date, or the line does not say which coupon or that the grace period is over: decides nothing) |
 | R (no F) | RELIEF |
 | P or negated F (no F, no R) | PAID |
 | I only | INTENT |
 | none of the tables | NONE |
 
-8. **Page code** over the blocks about this coupon: any NONE: `N_UNCLASSED`; any MIXED: `N_MIXED`; any FAILURE: `FAILURE`, unless a PAID or RELIEF block is also there (`N_MIXED`); earlier INTENT or MISSED notices do not spoil a later failure notice. Otherwise PAID, RELIEF, INTENT or MISSED (first found in that order).
-9. **Pages combined** (one or two pages): kind of each page code: FAILURE; NO_FAILURE (PAID, RELIEF); NOTHING (SILENT, INTENT, MISSED); ABSENT (`N_DARK`, `N_WRONG_PAGE`); NO_READING (the rest). Any NO_READING page, or FAILURE against NO_FAILURE: **NO_READING**. Else FAILURE if any page is FAILURE, NO_FAILURE if any is NO_FAILURE (the other page may agree, say nothing or be absent). NOTHING only if every page says nothing. All absent: NO_READING.
+8. **Page code** over the blocks about this coupon: a block whose ISIN line names two ISINs, or is longer than 600 characters (several notices run together on one rendered line): `N_UNCLASSED`; any NONE: `N_UNCLASSED`; any MIXED: `N_MIXED`; any FAILURE: `FAILURE`, unless a PAID or RELIEF block is also there (`N_MIXED`); INTENT or MISSED blocks do not spoil a failure notice. Otherwise PAID, RELIEF, INTENT or MISSED (first found in that order).
+9. **Pages combined** (one or two pages). **Every page must be read.** Kind of each page code: FAILURE; NO_FAILURE (PAID, RELIEF); NOTHING (SILENT, INTENT, MISSED); NO_READING (every `N_` code, including a page that is down or not its publisher's). Any NO_READING page, or FAILURE against NO_FAILURE: **NO_READING**. Else FAILURE if any page is FAILURE, NO_FAILURE if any is NO_FAILURE (the other page must agree or say nothing), NOTHING if every page says nothing. So a dropped page can never let the other page decide, and repeating a reading until one page drops out gains nothing.
 
 The reading's result: `kind`, `isin` and `coupon_date` (the frozen ones when kind is FAILURE or NO_FAILURE, else empty), and the per-page codes.
 
 ## Agreement between validators
 
-`validator_fn` checks the leader's result (its page codes must give its kind under rule 9; the ISIN and date must be the frozen ones exactly when the kind needs them; anything malformed is rejected), reads the pages itself, and accepts only if **kind, anchored ISIN and canonical coupon date** are exactly equal. Nothing that moves money is chosen by the model: the kind is computed by code from what the page prints. The per-page codes are the leader's, stored in the attempt log for the record only.
+`validator_fn` checks the leader's result (its page codes must give its kind under rule 9; the ISIN and date must be the frozen ones exactly when the kind needs them; anything malformed is rejected), reads the pages itself, and accepts only if **kind, anchored ISIN and canonical coupon date** are exactly equal. Nothing that moves money is chosen by the model: the kind is computed by code from what the page prints. The model's answer can only make a page unreadable (`N_WRONG_PAGE`, `N_FORMAT`, `N_QUOTE`, `N_INCOMPLETE`), and since rule 9 needs every page read, that makes the whole reading NO_READING; it can never let another page decide. The per-page codes are the leader's, stored in the attempt log for the record only.
 
 ## Outcomes and money paths
 
@@ -121,7 +122,10 @@ A reading sent after its window returns CLOSED and moves the clock, so a reading
 | A notice for another bond of the same issuer | the block's first line must hold the frozen ISIN, check digit verified, as a whole word |
 | A failure notice for another coupon date | the coupon date must be printed in the block in an accepted form |
 | A notice about two coupons | both dates in one block: the block's words are read together, so paid and failure wording clash (`N_MIXED`) |
-| A missed due date, grace period still running | failure wording needs grace-over wording in the same block (else MISSED, decides nothing) |
+| A missed due date, grace period still running | failure wording needs past-tense grace-over wording and the coupon date on its own line (else MISSED, decides nothing); `within the grace period`, `end of the grace period` are not grace-over wording |
+| A definition of a default ("failure to pay within the grace period is an Event of Default") or a remedy still open ("may remedy", "if it is not paid", "only if") | INTENT table |
+| Words from outside the notice (another coupon's failure plus a line naming this coupon's date; an event of default under another facility; a footer) | they can only spoil: FAILURE needs failure, grace-over and the coupon date on one line; another due date on that line is MIXED |
+| Several notices run together on one rendered line | an ISIN line with two ISINs or over 600 characters is `N_UNCLASSED` |
 | "will use the grace period", "expects to pay", future tense, conditions | INTENT table: beside failure wording, the block decides nothing |
 | "paid within the grace period" | longest match: the paid phrase hides the grace-over phrase inside it |
 | PIK, standstill, forbearance, waiver, deferral, exchange | RELIEF table: never a failure; beside failure wording, MIXED |
@@ -133,6 +137,7 @@ A reading sent after its window returns CLOSED and moves the clock, so a reading
 | Wrong page (the issuer's own site, an error page, another publisher) | source anchor in the first 8 lines and the model's `page_kind`, `N_WRONG_PAGE`; a notice URL on the issuer's domain is refused at the offer |
 | A long page whose end was cut | refused whole (`N_TOO_LONG`), never read in part |
 | One page shows failure, the other says paid | NO_READING |
+| One of two pages drops out (down, wrong page, unreadable) | the whole reading is NO_READING: the other page never decides alone |
 | A flaky render that drops the notice at confirmation | silence and no reading decide nothing at confirmation; only an affirmative non-failure notice ends the cover early |
 | Whoever calls first chooses the outcome | in the reading period only FAILURE binds, and it only opens the confirmation; anyone can read again; the confirmation needs a second reading at least `gap` later |
 | A transaction stamped earlier, processed later | the cover's clock never runs back |

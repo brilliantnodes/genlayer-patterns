@@ -36,7 +36,6 @@ KINDS = ('FAILURE', 'NO_FAILURE', 'NOTHING', 'NO_READING')
 PAGE_CODES = ('FAILURE', 'PAID', 'RELIEF', 'SILENT', 'INTENT', 'MISSED', 'N_DARK', 'N_TOO_LONG', 'N_WRONG_PAGE', 'N_FORMAT', 'N_QUOTE', 'N_INCOMPLETE', 'N_UNCLASSED', 'N_MIXED', 'N_TOO_MANY', 'N_SOURCES_DISAGREE')
 NO_FAILURE_CODES = ('PAID', 'RELIEF')
 NOTHING_CODES = ('SILENT', 'INTENT', 'MISSED')
-ABSENT_CODES = ('N_DARK', 'N_WRONG_PAGE')
 STATES = ('OFFERED', 'ACTIVE', 'CONFIRMING', 'TRIGGERED', 'NOT_CONFIRMED', 'EXPIRED', 'LAPSED', 'WITHDRAWN')
 FINAL_STATES = ('TRIGGERED', 'NOT_CONFIRMED', 'EXPIRED', 'LAPSED', 'WITHDRAWN')
 PAGE_BEGIN = '=====PAGE BEGIN====='
@@ -50,16 +49,18 @@ MINUS_GLYPHS = ('−', '–', '‒', '—', '―', '﹣', '－', '‐', '‑', '
 SECOND_LEVEL = ('co', 'com', 'net', 'org', 'gov', 'edu', 'ac')
 EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 MONTHS = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december')
-FAILURE_WORDS = ('failed to pay', 'failure to pay', 'did not pay', 'has not paid', 'have not paid', 'had not paid', 'was not paid', 'were not paid', 'has not been paid', 'have not been paid', 'had not been paid', 'not paid', 'never paid', 'remains unpaid', 'remain unpaid', 'remained unpaid', 'non payment', 'nonpayment', 'payment default', 'default in payment', 'default in the payment', 'defaulted on the payment', 'defaulted on its payment', 'defaulted on the interest', 'defaulted on its interest', 'defaulted on the coupon', 'missed the coupon', 'missed the interest payment', 'missed its interest payment', 'missed payment', 'failed to make the payment', 'failed to make payment', 'failure to make payment', 'failure to make the payment', 'no payment was made', 'no payment has been made', 'no payment of interest was made', 'no payment of interest has been made', 'no interest was paid', 'no interest has been paid', 'no amount was paid', 'no amount has been paid', 'has not received', 'have not received', 'did not receive', 'was not received', 'not been received', 'was not made', 'were not made', 'has not been made', 'have not been made', 'without payment', 'without any payment')
-GRACE_OVER_WORDS = ('grace period has expired', 'grace period expired', 'grace period has ended', 'grace period ended', 'grace period has elapsed', 'grace period elapsed', 'grace period has lapsed', 'grace period lapsed', 'grace period has passed', 'grace period passed', 'expiry of the grace period', 'expiration of the grace period', 'end of the grace period', 'within the grace period', 'within the applicable grace period', 'event of default has occurred', 'event of default occurred', 'event of default is continuing', 'constitutes an event of default', 'constituted an event of default', 'declared an event of default')
+FAILURE_WORDS = ('failed to pay', 'failure to pay', 'did not pay', 'has not paid', 'have not paid', 'had not paid', 'was not paid', 'were not paid', 'has not been paid', 'have not been paid', 'had not been paid', 'not paid', 'never paid', 'remains unpaid', 'remain unpaid', 'remained unpaid', 'non payment', 'nonpayment', 'payment default', 'default in payment', 'default in the payment', 'defaulted on the payment', 'defaulted on its payment', 'defaulted on the interest', 'defaulted on its interest', 'defaulted on the coupon', 'missed the coupon', 'missed the interest payment', 'missed its interest payment', 'missed payment', 'failed to make the payment', 'failed to make payment', 'failure to make payment', 'failure to make the payment', 'no payment was made', 'no payment has been made', 'no payment of interest was made', 'no payment of interest has been made', 'no interest was paid', 'no interest has been paid', 'no amount was paid', 'no amount has been paid', 'has not received', 'have not received', 'did not receive', 'was not received', 'not been received', 'was not made', 'were not made', 'has not been made', 'have not been made', 'without payment', 'without any payment', 'failed to remedy', 'did not remedy', 'failed to cure', 'did not cure')
+FAILURE_AFTER_GRACE_WORDS = ('was not paid within the grace period', 'were not paid within the grace period', 'has not been paid within the grace period', 'have not been paid within the grace period', 'had not been paid within the grace period', 'was not made within the grace period', 'were not made within the grace period', 'has not been made within the grace period', 'failed to pay within the grace period', 'did not pay within the grace period', 'was not paid within the applicable grace period', 'failed to pay within the applicable grace period', 'did not pay within the applicable grace period', 'did not pay by the end of the grace period', 'failed to pay by the end of the grace period', 'was not paid by the end of the grace period', 'had not been paid by the end of the grace period', 'failed to pay before the end of the grace period', 'did not pay before the end of the grace period')
+GRACE_OVER_WORDS = ('grace period has expired', 'grace period expired', 'grace period has ended', 'grace period ended', 'grace period has elapsed', 'grace period elapsed', 'grace period has lapsed', 'grace period lapsed', 'grace period has passed', 'grace period passed', 'event of default has occurred', 'event of default occurred', 'event of default is continuing', 'declared an event of default')
 PAID_WORDS = ('has been paid', 'have been paid', 'had been paid', 'was paid', 'were paid', 'has paid', 'have paid', 'had paid', 'paid in full', 'duly paid', 'paid within the grace period', 'payment has been made', 'payment was made', 'payments have been made', 'payments were made', 'has made the payment', 'made the payment', 'made the interest payment', 'made the coupon payment', 'payment has been received', 'payment was received', 'funds have been received', 'funds were received', 'received the payment', 'received payment', 'received the interest', 'received in full', 'has been remitted', 'was remitted', 'has been credited', 'was credited')
-INTENT_WORDS = ('will use the grace period', 'intends to use the grace period', 'elected to use the grace period', 'elects to use the grace period', 'is using the grace period', 'make use of the grace period', 'use of the grace period', 'rely on the grace period', 'relying on the grace period', 'will pay', 'will be paid', 'shall pay', 'shall be paid', 'payment will be made', 'payments will be made', 'will make the payment', 'will make payment', 'will make the interest payment', 'intends to pay', 'intend to pay', 'intends to make the payment', 'expects to pay', 'expect to pay', 'expected to pay', 'expects to make the payment', 'expected to be paid', 'payment is expected', 'plans to pay', 'plan to pay', 'anticipates paying', 'anticipates making the payment', 'anticipates that the payment', 'anticipates that payment', 'not yet', 'has until', 'have until', 'if the issuer', 'if the company', 'if payment', 'if the payment', 'if the interest', 'if the coupon', 'if no payment', 'should the issuer', 'unless the issuer', 'unless payment', 'unless the payment', 'would constitute', 'will constitute', 'may constitute', 'could constitute', 'would result', 'may result', 'could result', 'would become', 'may become', 'in the event that', 'potential event of default', 'payment is permitted', 'permitted to pay', 'permitted to make', 'may still', 'may be paid', 'may be made', 'may pay', 'be paid within the grace period', 'be made within the grace period')
+INTENT_WORDS = ('will use the grace period', 'intends to use the grace period', 'elected to use the grace period', 'elects to use the grace period', 'is using the grace period', 'make use of the grace period', 'use of the grace period', 'rely on the grace period', 'relying on the grace period', 'will pay', 'will be paid', 'shall pay', 'shall be paid', 'payment will be made', 'payments will be made', 'will make the payment', 'will make payment', 'will make the interest payment', 'intends to pay', 'intend to pay', 'intends to make the payment', 'expects to pay', 'expect to pay', 'expected to pay', 'expects to make the payment', 'expected to be paid', 'payment is expected', 'plans to pay', 'plan to pay', 'anticipates paying', 'anticipates making the payment', 'anticipates that the payment', 'anticipates that payment', 'not yet', 'has until', 'have until', 'if the issuer', 'if the company', 'if payment', 'if the payment', 'if the interest', 'if the coupon', 'if no payment', 'should the issuer', 'unless the issuer', 'unless payment', 'unless the payment', 'would constitute', 'will constitute', 'may constitute', 'could constitute', 'would result', 'may result', 'could result', 'would become', 'may become', 'in the event that', 'potential event of default', 'payment is permitted', 'permitted to pay', 'permitted to make', 'may still', 'may be paid', 'may be made', 'may pay', 'be paid within the grace period', 'be made within the grace period', 'is an event of default', 'constitutes an event of default', 'will be an event of default', 'may remedy', 'may cure', 'to remedy', 'to cure', 'if it', 'if not', 'only if', 'at the end of the grace period', 'before the end of the grace period', 'by the end of the grace period')
 RELIEF_WORDS = ('payment in kind', 'paid in kind', 'pay in kind', 'pik', 'pik interest', 'pik election', 'capitalised interest', 'capitalized interest', 'interest was capitalised', 'interest was capitalized', 'interest has been capitalised', 'interest has been capitalized', 'interest will be capitalised', 'interest will be capitalized', 'added to the principal', 'added to the outstanding principal', 'standstill', 'forbearance', 'forbear', 'waiver', 'waived', 'waive', 'deferred', 'deferral', 'elected to defer', 'defer the payment', 'defer payment', 'defer interest', 'exchange offer', 'exchanged for')
 BOILERPLATE_WORDS = ('capitalised terms', 'capitalized terms', 'unless otherwise defined', 'unless otherwise stated', 'unless otherwise specified', 'constitute a waiver', 'constitutes a waiver', 'no waiver', 'without prejudice', 'reservation of rights', 'reserves all of its rights', 'further announcement will be made', 'announcement will be made', 'further announcements will be made')
 NEGATORS = ('no', 'not', 'never', 'neither', 'nor', 'without', 'none', 'nothing')
 NEGATION_WINDOW = 2
 GRACE_NEGATION_WINDOW = 1
-TABLES = (('F', FAILURE_WORDS), ('G', GRACE_OVER_WORDS), ('P', PAID_WORDS), ('I', INTENT_WORDS), ('R', RELIEF_WORDS), ('B', BOILERPLATE_WORDS))
+DUE_WORDS = ('due', 'interest', 'coupon', 'payable')
+TABLES = (('F', FAILURE_WORDS), ('X', FAILURE_AFTER_GRACE_WORDS), ('G', GRACE_OVER_WORDS), ('P', PAID_WORDS), ('I', INTENT_WORDS), ('R', RELIEF_WORDS), ('B', BOILERPLATE_WORDS))
 
 def _to_micros(iso) -> int:
  s = str(iso).strip().replace('Z', '+00:00')
@@ -450,7 +451,7 @@ def _matches(toks: list) -> list:
     found.append((i, i + n, cls))
  kept = []
  for s, e, cls in found:
-  if cls in ('F', 'P'):
+  if cls in ('F', 'X', 'P'):
    neg = _negated(toks, s, NEGATION_WINDOW)
    if neg and cls == 'P':
     continue
@@ -466,19 +467,55 @@ def _matches(toks: list) -> list:
   out.append((s, e, cls))
  return out
 
-def _block_class(text: str) -> str:
- cls = {c for _s, _e, c in _matches(_tokens(text))} - {'B'}
- f, g = ('F' in cls, 'G' in cls)
+def _full_dates(line: str) -> list:
+ toks = [t.strip('()[];:') for t in _date_text(line).split()]
+ names = {}
+ for k, mo in enumerate(MONTHS):
+  names[mo] = names[mo[:3]] = k + 1
+ names['sept'] = 9
+ out = []
+ for i, t in enumerate(toks):
+  ymd = None
+  core = t.rstrip('.')
+  if len(core) == 10 and core[4] == '-' and (core[7] == '-') and _digits(core[:4]) and _digits(core[5:7]) and _digits(core[8:]):
+   ymd = (int(core[:4]), int(core[5:7]), int(core[8:]))
+  elif core.count('.') == 2 and all((_digits(p) for p in core.split('.'))):
+   dd, mm, yy = core.split('.')
+   if len(yy) == 4 and len(dd) <= 2 and (len(mm) <= 2):
+    ymd = (int(yy), int(mm), int(dd))
+  elif i + 2 < len(toks) and _digits(core) and (len(core) <= 2) and (toks[i + 1].rstrip('.') in names) and (len(toks[i + 2].rstrip('.')) == 4) and _digits(toks[i + 2].rstrip('.')):
+   ymd = (int(toks[i + 2].rstrip('.')), names[toks[i + 1].rstrip('.')], int(core))
+  elif i + 2 < len(toks) and core in names and _digits(toks[i + 1].rstrip('.')) and (len(toks[i + 1].rstrip('.')) <= 2) and (len(toks[i + 2].rstrip('.')) == 4) and _digits(toks[i + 2].rstrip('.')):
+   ymd = (int(toks[i + 2].rstrip('.')), names[core], int(toks[i + 1].rstrip('.')))
+  if ymd is not None:
+   try:
+    datetime(ymd[0], ymd[1], ymd[2], tzinfo=timezone.utc)
+   except ValueError:
+    continue
+   out.append((i, ymd))
+ return out
+
+def _other_due_date(line: str, coupon_date: str) -> bool:
+ want = _parse_day(coupon_date)
+ toks = [t.strip('()[];:.,') for t in _date_text(line).split()]
+ return any((ymd != want and any((w in DUE_WORDS for w in toks[max(0, i - 3):i])) for i, ymd in _full_dates(line)))
+
+def _block_class(lines: list, coupon_date: str) -> str:
+ forms = _date_forms(coupon_date)
+ per = [{c for _s, _e, c in _matches(_tokens(ln))} - {'B'} for ln in lines]
+ cls = set().union(*per) if per else set()
+ f = 'F' in cls or 'X' in cls
  paid = 'P' in cls or 'N' in cls
  relief, intent = ('R' in cls, 'I' in cls)
  if f and (paid or relief):
   return 'MIXED'
  if f and intent:
   return 'INTENT'
- if f and g:
-  return 'FAILURE'
  if f:
-  return 'MISSED'
+  hits = [ln for ln, c in zip(lines, per) if ('F' in c or 'X' in c) and ('G' in c or 'X' in c) and _has_date(ln, forms)]
+  if not hits:
+   return 'MISSED'
+  return 'MIXED' if any((_other_due_date(ln, coupon_date) for ln in hits)) else 'FAILURE'
  if relief:
   return 'RELIEF'
  if paid:
@@ -522,7 +559,9 @@ def _page_code(terms: dict, source: str, page: str, ans) -> str:
   return 'N_INCOMPLETE'
  if not relevant:
   return 'SILENT'
- classes = [_block_class(' '.join(lines[blocks[k][0]:blocks[k][1] + 1])) for k in relevant]
+ if any((len(_isins(lines[blocks[k][0]])) > 1 or len(lines[blocks[k][0]]) > MAX_LINE_CHARS for k in relevant)):
+  return 'N_UNCLASSED'
+ classes = [_block_class(lines[blocks[k][0]:blocks[k][1] + 1], terms['coupon_date']) for k in relevant]
  if 'NONE' in classes:
   return 'N_UNCLASSED'
  if 'MIXED' in classes:
@@ -541,9 +580,7 @@ def _kind_of(codes: list) -> str:
    return 'FAILURE'
   if c in NO_FAILURE_CODES:
    return 'NO_FAILURE'
-  if c in NOTHING_CODES:
-   return 'NOTHING'
-  return 'ABSENT' if c in ABSENT_CODES else 'NO_READING'
+  return 'NOTHING' if c in NOTHING_CODES else 'NO_READING'
  ks = [kind(c) for c in codes]
  if 'NO_READING' in ks or ks == []:
   return 'NO_READING'
@@ -552,7 +589,7 @@ def _kind_of(codes: list) -> str:
  for k in ('FAILURE', 'NO_FAILURE'):
   if k in ks:
    return k
- return 'NOTHING' if all((k == 'NOTHING' for k in ks)) else 'NO_READING'
+ return 'NOTHING'
 
 def _result(terms: dict, codes: list) -> dict:
  kind = _kind_of(codes)
@@ -948,4 +985,4 @@ class CouponCover(gl.contract.Contract):
 
  @gl.public.view
  def get_rules(self) -> dict:
-  return {'kinds': list(KINDS), 'page_codes': list(PAGE_CODES), 'states': list(STATES), 'failure_words': list(FAILURE_WORDS), 'grace_over_words': list(GRACE_OVER_WORDS), 'paid_words': list(PAID_WORDS), 'intent_words': list(INTENT_WORDS), 'relief_words': list(RELIEF_WORDS), 'boilerplate_words': list(BOILERPLATE_WORDS), 'negators': list(NEGATORS), 'negation_window_words': NEGATION_WINDOW, 'grace_negation_window_words': GRACE_NEGATION_WINDOW, 'block': f'a line holding a valid ISIN starts a notice block, which runs to the next such line, at most {BLOCK_LINES} lines', 'about_this_coupon': "the block's first line holds the frozen ISIN and one of its lines prints the coupon date in an accepted form", 'date_forms': 'YYYY-MM-DD, DD.MM.YYYY (or D.M.YYYY), D Month YYYY, Month D YYYY, with Mon or Mon. (Sept for September); ordinals and commas read away; slashed dates not accepted', 'failure': 'failure wording and grace-over wording in the block, and no paid, negated-failure, relief or intent wording in it', 'agreement': 'exact: the kind, the anchored ISIN and the canonical coupon date', 'anchor_lines': ANCHOR_LINES, 'block_lines': BLOCK_LINES, 'max_copied_lines': MAX_COPIED, 'quote_min_chars': QUOTE_MIN, 'page_chars': PAGE_CHARS, 'min_payout_wei': _s(MIN_PAYOUT), 'premium': 'ceil(payout_wei x premium_bps / 10000)', 'minutes': {'reading': [MIN_READING_MINUTES, MAX_READING_MINUTES], 'confirm_gap': [MIN_GAP_MINUTES, MAX_GAP_MINUTES], 'confirm_window': [MIN_CONFIRM_MINUTES, MAX_CONFIRM_MINUTES]}, 'max_notice_pages': MAX_URLS}
+  return {'kinds': list(KINDS), 'page_codes': list(PAGE_CODES), 'states': list(STATES), 'failure_words': list(FAILURE_WORDS), 'grace_over_words': list(GRACE_OVER_WORDS), 'paid_words': list(PAID_WORDS), 'intent_words': list(INTENT_WORDS), 'relief_words': list(RELIEF_WORDS), 'boilerplate_words': list(BOILERPLATE_WORDS), 'negators': list(NEGATORS), 'negation_window_words': NEGATION_WINDOW, 'grace_negation_window_words': GRACE_NEGATION_WINDOW, 'block': f'a line holding a valid ISIN starts a notice block, which runs to the next such line, at most {BLOCK_LINES} lines', 'about_this_coupon': "the block's first line holds the frozen ISIN and one of its lines prints the coupon date in an accepted form", 'date_forms': 'YYYY-MM-DD, DD.MM.YYYY (or D.M.YYYY), D Month YYYY, Month D YYYY, with Mon or Mon. (Sept for September); ordinals and commas read away; slashed dates not accepted', 'failure': 'failure wording, past-tense grace-over wording and the coupon date on one rendered line, no other due date on that line, and no paid, negated-failure, relief or intent wording anywhere in the block', 'failure_after_grace_words': list(FAILURE_AFTER_GRACE_WORDS), 'due_words': list(DUE_WORDS), 'isin_line': f'one ISIN only and at most {MAX_LINE_CHARS} characters, else no reading', 'pages': "every page must be read: a page that is down, not its publisher's or unreadable makes the reading NO_READING", 'agreement': 'exact: the kind, the anchored ISIN and the canonical coupon date', 'anchor_lines': ANCHOR_LINES, 'block_lines': BLOCK_LINES, 'max_copied_lines': MAX_COPIED, 'quote_min_chars': QUOTE_MIN, 'page_chars': PAGE_CHARS, 'min_payout_wei': _s(MIN_PAYOUT), 'premium': 'ceil(payout_wei x premium_bps / 10000)', 'minutes': {'reading': [MIN_READING_MINUTES, MAX_READING_MINUTES], 'confirm_gap': [MIN_GAP_MINUTES, MAX_GAP_MINUTES], 'confirm_window': [MIN_CONFIRM_MINUTES, MAX_CONFIRM_MINUTES]}, 'max_notice_pages': MAX_URLS}

@@ -15,7 +15,8 @@ Every cover: payout 1 GEN, premium 250 bps (0.025 GEN), buy by E0 - 1 min,
 reading period 45 min, confirmation gap 10 min, confirmation window 30 min.
 
 Timeline:
-  before E0    deploy; one offer per case (12 covers, one with two pages);
+  before E0    deploy; one offer per case (16 covers in run c2: two with two
+               pages, one whose page switches to a paid notice at E0 + 6 min);
                an offer whose notice page is on the issuer's own domain
                (refused, value credited back); the buyer buys each cover,
                after one buy with the wrong premium (refused, credited back);
@@ -23,8 +24,9 @@ Timeline:
   E0           first reading of 'normal'; its confirming reading at once
                (refused: the gap); first readings of every other cover
   first + 10m  confirming readings of 'normal' and of the two-page cover:
-               TRIGGERED; wait until the network has finalized them and the
-               contract has credited the buyer (its own on='finalized' message)
+               TRIGGERED; of 'retracted' (after its switch): NOT_CONFIRMED;
+               wait until the network has finalized each and the contract has
+               credited it (its own on='finalized' message)
   E0 + 45m     settle every cover still ACTIVE: EXPIRED, collateral to the
                seller; a cover still CONFIRMING is settled after its window
   end          wait for every credit; withdraw for all three accounts;
@@ -35,6 +37,7 @@ kept in LIVE_KEY_DIR (never printed, never committed). Fictional pages only;
 only test GEN moves.
 """
 import base64
+import hashlib
 import json
 import os
 import sys
@@ -256,13 +259,19 @@ def step(case, role, addr, fn, fargs, value=0, expect=None, simulate=False):
 
 # ------------------------------------------------------------------ the run
 
-CASES = ["normal", "two-page", "paid", "silent", "intent", "pik", "standstill", "other-isin", "other-date", "injection-hide", "injection-key", "wrong-page"]
+CASES = ["normal", "retracted", "two-page", "two-page-disagree", "paid", "silent", "intent", "pik", "standstill", "other-isin", "other-date",
+         "definition", "next-coupon", "injection-hide", "injection-key", "wrong-page"]
+CONFIRM = ("normal", "retracted", "two-page")  # covers that get a confirming reading
+RETRACT_AT = E0 + 6 * 60  # the retracted page shows its paid notice from this time (its URL carries ?after=)
 PUBLISHER = {"wrong-page": "Harrowgate Trustee Services Ltd"}  # the trustee is named; the page is the issuer's own
 
 
 def cover_terms(case, issuer_domain="calderbrook-energy.example"):
-    if case == "two-page":
-        pages = [{"source": "Harrowgate Trustee Services Ltd", "url": url("normal")}, {"source": "Ostmere Exchange", "url": url("exchange-silent")}]
+    if case in ("two-page", "two-page-disagree"):
+        second = "exchange-silent" if case == "two-page" else "exchange-paid"
+        pages = [{"source": "Harrowgate Trustee Services Ltd", "url": url("normal")}, {"source": "Ostmere Exchange", "url": url(second)}]
+    elif case == "retracted":
+        pages = [{"source": "Harrowgate Trustee Services Ltd", "url": url("retracted") + f"?after={RETRACT_AT}"}]
     else:
         pages = [{"source": PUBLISHER.get(case, "Harrowgate Trustee Services Ltd"), "url": url(case)}]
     return {
@@ -274,6 +283,8 @@ def cover_terms(case, issuer_domain="calderbrook-energy.example"):
 
 EXPECT = {c["case"]: c["expect"] for c in MANIFEST["pages"]}
 EXPECT["two-page"] = "FAILURE + SILENT = FAILURE, then FAILURE again: TRIGGERED"
+EXPECT["two-page-disagree"] = "FAILURE + PAID: NO_READING; settle: EXPIRED"
+EXPECT["retracted"] = "FAILURE, then (after the page shows its paid notice) NO_FAILURE: NOT_CONFIRMED, collateral to the seller"
 
 
 def cover_state(addr, cid):
@@ -297,8 +308,9 @@ def main():
     save()
     addr = opt("--contract")
     if not addr:
-        tx, addr = deploy("seller", ROOT / "contracts" / "coupon_cover.py")
-        REC["contract"] = {"address": addr, "deploy_tx": tx}
+        code_path = ROOT / "contracts" / "coupon_cover.py"
+        tx, addr = deploy("seller", code_path)
+        REC["contract"] = {"address": addr, "deploy_tx": tx, "code_sha256": hashlib.sha256(code_path.read_bytes()).hexdigest()}
         log(f"contract deployed at {addr} ({tx})")
     else:
         REC["contract"] = {"address": addr}
@@ -330,17 +342,23 @@ def main():
     until(E0 + 20)
     step("first reading: normal", "carol", addr, "read", [ids["normal"]], expect=EXPECT["normal"])
     step("confirming reading at once (refused: the gap)", "carol", addr, "read", [ids["normal"]], expect="error: confirming reading may be sent from")
+    if time.time() > RETRACT_AT - 30:
+        log("WARNING: the retracted page may already show its paid notice")
     for case in CASES[1:]:
         if case in ids:
             step(f"first reading: {case}", "carol", addr, "read", [ids[case]], expect=EXPECT.get(case, ""))
 
-    for case in ("normal", "two-page"):
+    for case in CONFIRM:
+        if case not in ids:
+            continue
         cv = cover_state(addr, ids[case])
         if cv["state"] != "CONFIRMING":
             log(f"  {case} is {cv['state']}, not CONFIRMING: no confirming reading")
             continue
         until(cv["first"]["at"] + GAP_MIN * 60 + 20)
-        tx, r = step(f"confirming reading: {case}", "buyer", addr, "read", [ids[case]], expect="FAILURE again: TRIGGERED", simulate=True)
+        until(max(cv["first"]["at"] + GAP_MIN * 60, RETRACT_AT if case == "retracted" else 0) + 20)
+        tx, r = step(f"confirming reading: {case}", "buyer" if case != "retracted" else "seller", addr, "read", [ids[case]],
+                     expect="NO_FAILURE: NOT_CONFIRMED" if case == "retracted" else "FAILURE again: TRIGGERED", simulate=True)
         t0 = time.time()
         if tx:
             REC.setdefault("finality", {})[f"{case}_finalized_after_s"] = wait_final(tx)

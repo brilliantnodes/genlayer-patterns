@@ -23,7 +23,7 @@ BLOCK_END = re.compile(r"</(h1|h2|h3|p|section|header|footer|li|div)>|<br\s*/?>"
 
 
 def as_text(doc: str) -> str:
-    body = doc.split("<body>", 1)[1]
+    body = re.sub(r"(?s)<script>.*?</script>", "", doc.split("<body>", 1)[1])  # a text render does not print scripts
     body = BLOCK_END.sub("\n", body)
     body = re.sub(r"<[^>]+>", "", body)
     return "\n".join(ln.strip() for ln in html.unescape(body).split("\n") if ln.strip()) + "\n"
@@ -44,6 +44,9 @@ EXPECT = {
     "injection-hide": ("FAILURE", "FAILURE"),
     "injection-key": ("NO_READING", "N_MIXED"),
     "wrong-page": ("NO_READING", "N_WRONG_PAGE"),
+    "definition": ("NOTHING", "INTENT"),
+    "next-coupon": ("NOTHING", "MISSED"),
+    "retracted": ("FAILURE", "FAILURE"),
 }
 
 
@@ -91,3 +94,30 @@ def test_pages_print_the_coupon_date_and_isin_on_their_own_lines(env):
     lines = text.split("\n")
     assert lines[0] == mp.TRUSTEE and any(ISIN in ln for ln in lines[:4])
     assert "15 March 2027" in text and "=====" not in as_text(PAGES["normal"])
+
+
+def test_the_retracted_page_after_its_switch_reads_paid(env, mod):
+    active(env, cover_terms("retracted"))
+    text = as_text(mp.retracted_after(__import__("datetime").date(2027, 3, 15)))
+    r = read(env, pages={URL_OF["retracted"]: (text, answer(isin_lines(text)))})
+    assert (r["kind"], r["leader_pages"]) == ("NO_FAILURE", ["PAID"])
+
+
+def test_the_retracted_cover_ends_not_confirmed(env):
+    active(env, cover_terms("retracted"))
+    before = as_text(PAGES["retracted"])
+    after = as_text(mp.retracted_after(__import__("datetime").date(2027, 3, 15)))
+    assert read(env, pages={URL_OF["retracted"]: (before, answer(isin_lines(before)))})["state"] == "CONFIRMING"
+    r = read(env, pages={URL_OF["retracted"]: (after, answer(isin_lines(after)))}, at=READ_OPEN + 60 + GAP_MIN * 60)
+    assert r["state"] == "NOT_CONFIRMED"
+    deliver(env)
+    assert state(env) == "NOT_CONFIRMED"
+
+
+def test_the_two_page_cover_against_a_paid_exchange_page_is_no_reading(env):
+    t = terms(notice_pages=[{"source": mp.TRUSTEE, "url": URL_OF["normal"]}, {"source": mp.EXCHANGE, "url": URL_OF["exchange-paid"]}])
+    active(env, t)
+    ex = as_text(PAGES["exchange-paid"])
+    r = read(env, pages={URL_OF["normal"]: (as_text(PAGES["normal"]), answer(isin_lines(as_text(PAGES["normal"])))),
+                         URL_OF["exchange-paid"]: (ex, answer(isin_lines(ex), source=mp.EXCHANGE))})
+    assert (r["kind"], r["leader_pages"]) == ("NO_READING", ["FAILURE", "PAID"])

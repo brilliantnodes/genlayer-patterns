@@ -6,11 +6,11 @@ What decides is a closed set of phrase tables applied by code to each validator'
 
 Contract: [`contracts/coupon_cover.py`](contracts/coupon_cover.py) · design note: [`DESIGN.md`](DESIGN.md) · Bradbury Phase 3 build (GenVM v0.6): [`bradbury/build/coupon_cover.py`](bradbury/build/coupon_cover.py) · **live on GenLayer Studio:** [`0x56DE22B951e748488F0CcaFd7aFa1Ee54EC2Bc61`](https://explorer-studio.genlayer.com/address/0x56DE22B951e748488F0CcaFd7aFa1Ee54EC2Bc61) ([open in Studio](https://studio.genlayer.com/?import-contract=0x56DE22B951e748488F0CcaFd7aFa1Ee54EC2Bc61)) · MIT
 
-Every issuer, bond, ISIN, trustee and exchange in this folder is fictional (Calderbrook Energy plc, its 6.25% Notes due 2029, ISIN `QZCALDRB2906`; QZ is a user-assigned country code, so no real ISIN starts with it). Only test GEN moves. **Nothing here is legal or investment advice.**
+Every issuer, bond, ISIN, trustee and exchange in this folder is fictional (Calderbrook Energy plc, its 6.25% Notes due 2029, ISIN `QZCALDRB2906`; QZ is a user-assigned country code, not used as an ISIN prefix). Only test GEN moves. **Nothing here is legal or investment advice.**
 
 ## The problem
 
-Missed coupons are one of the main ways bonds default. S&P's weekly default summary counted 45 defaults globally in 2026 as at 18 June, and missed payments are one of the main default types: they led in 2020, and distressed exchanges have been by far the largest type since ([FIIG, *Attempting to quantify the risk of bonds with credit ratings*, 15 July 2026](https://thewire.fiig.com.au/article/2026/07/15/attempting-to-quantify-the-risk-of-bonds-with-credit-ratings), citing S&P).
+Missed coupons are one of the main ways bonds default. S&P's weekly default summary counted 45 defaults globally in 2026 as at 18 June, and missed payments are one of the main default types: they led in 2020, and distressed exchanges have been by far the largest type since (Jonathan Sheridan, [FIIG, *Attempting to quantify the risk of bonds with credit ratings*, 15 July 2026](https://thewire.fiig.com.au/article/2026/07/15/attempting-to-quantify-the-risk-of-bonds-with-credit-ratings), citing S&P).
 
 Holders and lenders who want to hedge one coupon of one bond face two problems. A credit default swap is a dealer product under an ISDA master agreement, with a committee deciding whether a credit event happened. And the event itself is a reading problem: the facts sit in trustee notices and exchange announcements, written in legal English where "did not pay on the due date", "will use the grace period", "has elected to pay in kind" and "failed to pay; the grace period has expired" mean four different things.
 
@@ -30,36 +30,39 @@ Asking a model "was the coupon missed?" puts the money on a judgement validators
 
 ### Notice blocks
 
-A text page is cut into lines. Every line holding a valid ISIN starts a **notice block**, which runs to the next such line and is at most six lines long. A block is **about this coupon** if its first line holds the frozen ISIN and one of its lines prints the coupon date (`2027-03-15`, `15.03.2027`, `15 March 2027`, `March 15, 2027`, `15 Mar. 2027`...; slashed dates are refused because 05/03 is ambiguous). The phrase tables read the block's words together.
+A text page is cut into lines. Every line holding a valid ISIN starts a **notice block**, which runs to the next such line and is at most six lines long. A block is **about this coupon** if its first line holds the frozen ISIN and one of its lines prints the coupon date (`2027-03-15`, `15.03.2027`, `15 March 2027`, `March 15, 2027`, `15 Mar. 2027`...; slashed dates are refused because 05/03 is ambiguous). Each rendered line is matched on its own. **Words from outside the failure's own line can only spoil it, never complete it:** a FAILURE needs the failure wording, past-tense grace-over wording ("the grace period has expired", "an Event of Default has occurred") and the coupon date on one rendered line, while paid, relief or intent wording anywhere in the block still spoils it. Another full due date on that line ("the interest due on 15 September 2026") makes it MIXED. An ISIN line naming two bonds, or longer than 600 characters (several notices run together), is no reading.
 
 ### The phrase traps
 
 | Notice (about this ISIN and this coupon date) | Class | Why |
 |---|---|---|
 | The Issuer failed to pay the interest due on 15 March 2027. The grace period has expired and an Event of Default has occurred. | **FAILURE** | failure wording and grace-over wording, nothing else |
-| The interest was not paid within the grace period. | **FAILURE** | |
+| The interest due 15 March 2027 was not paid within the grace period. | **FAILURE** | past-tense failure that itself says the grace period went by |
 | Non-payment of interest due 15 March 2027. | MISSED | failure wording without grace-over wording: the grace period may still run |
 | The Issuer did not pay on the due date. The Issuer will use the grace period. | INTENT | an intention beside the failure wording decides nothing |
 | If the Issuer fails to pay by the end of the grace period, this would constitute an Event of Default. | INTENT | a condition |
-| The Issuer did not pay on 15 March 2027. Failure to pay within 30 days is an Event of Default. | MISSED | a definition of a default is not a default |
+| The Issuer did not pay on 15 March 2027. Failure to pay within the grace period is an Event of Default. | INTENT | a definition of a default is not a default |
+| The Issuer did not pay the interest due 15 March 2027 and may remedy the non-payment within the grace period. | INTENT | a remedy still open; "within the grace period" is not grace-over wording |
+| The interest due 15 March 2027 was not paid; holders will be notified if it is not paid within the grace period. | INTENT | a condition |
+| The Issuer failed to pay the interest due on 15 September 2026. The grace period has expired. / The next Interest Payment Date is 15 March 2027. (two lines) | MISSED | this coupon's date is not on the failure's line |
 | The interest was paid within the grace period. | PAID | the longer paid phrase hides "within the grace period" |
 | The Issuer has not failed to pay; no Event of Default has occurred. | PAID | negated failure wording |
 | The Issuer has elected to pay the interest in kind (PIK). | RELIEF | payment in kind |
 | The Issuer failed to pay and the grace period has expired; holders have agreed a standstill. | MIXED | failure beside relief wording: no reading |
-| The Issuer failed to pay within the grace period. Capitalised terms have the meanings given in the Trust Deed. Nothing in this notice constitutes a waiver. | **FAILURE** | standard boilerplate is in its own table and hides "capitalised" and "waiver" |
+| The Issuer failed to pay within the grace period the interest due 15 March 2027. Capitalised terms have the meanings given in the Trust Deed. Nothing in this notice constitutes a waiver. | **FAILURE** | standard boilerplate is in its own table and hides "capitalised" and "waiver" |
 | The same failure notice for ISIN `QZCALDRB3102`, the issuer's 2031 series | (not about this coupon) | the block's first line must hold the frozen ISIN |
 | The same failure notice for the coupon of 15 September 2026 | (not about this coupon) | the coupon date must be printed in the block |
 
-All 51 phrase traps tested are in [`tests/direct/test_reading.py`](tests/direct/test_reading.py).
+The 64 one-line phrase traps, 7 multi-line traps and 6 page-level cases tested are in [`tests/direct/test_reading.py`](tests/direct/test_reading.py).
 
 ### Outcomes of a reading
 
 | Page shows (blocks about this coupon) | Kind | In the reading period | In the confirmation window |
 |---|---|---|---|
-| a FAILURE block (earlier INTENT or MISSED notices allowed), no PAID or RELIEF block | **FAILURE** | opens the confirmation | **TRIGGERED: payout to the buyer** |
+| a FAILURE block (INTENT or MISSED notices allowed beside it), no PAID or RELIEF block, every page read | **FAILURE** | opens the confirmation | **TRIGGERED: payout to the buyer** |
 | PAID or RELIEF blocks, no FAILURE | NO_FAILURE | binds nothing | **NOT_CONFIRMED: payout to the seller** |
 | nothing about this coupon, or only INTENT or MISSED | NOTHING | binds nothing | binds nothing |
-| page dark, too long, wrong page, a copied line not printed, a notice not copied, an unclassed or MIXED block, FAILURE beside PAID, two pages against each other | NO_READING | binds nothing | binds nothing |
+| page dark, too long, wrong page, a copied line not printed, a notice not copied, an unclassed or MIXED block, FAILURE beside PAID, two pages against each other, one of two pages not read | NO_READING | binds nothing | binds nothing |
 
 | Cover state | Money |
 |---|---|
@@ -69,7 +72,7 @@ All 51 phrase traps tested are in [`tests/direct/test_reading.py`](tests/direct/
 | TRIGGERED | payout to the buyer |
 | NOT_CONFIRMED, EXPIRED, LAPSED (no buyer by buy-by), WITHDRAWN (seller cancels before a buyer) | payout back to the seller |
 
-With two notice pages, a FAILURE (or NO_FAILURE) on one stands if the other agrees, says nothing, is down or is not its publisher's page; FAILURE against NO_FAILURE is no reading.
+With two notice pages, **both must be read**: a FAILURE (or NO_FAILURE) on one stands only if the other agrees or says nothing. A page that is down, is not its publisher's page or cannot be read makes the reading NO_READING, so a dropped page never lets the other decide (and repeating a reading until one page drops out gains nothing); FAILURE against NO_FAILURE is no reading.
 
 ## How consensus binds the money
 
@@ -100,14 +103,14 @@ Reused, with credit: ReportReader (`genlayer-patterns/report-reader`): URL and h
 Direct mode, web pages and the model mocked:
 
 - [`test_coupon_cover.py`](tests/direct/test_coupon_cover.py) (122): every offer refusal (69 cases, each credited back and reconciled), premium rounding, every buy refusal, cancel and lapse, the full lifecycle (normal failure pair, paid, silence, readings that bind nothing, NOT_CONFIRMED, unconfirmed expiry, a confirmation past the reading period), every time edge (exact opening and closing seconds, the gap's first second), the clock never running back, finality (only the contract confirms, a wrong hash credits nothing, no double credit, `remark`), withdraw, views, and random lifecycles that always reconcile.
-- [`test_reading.py`](tests/direct/test_reading.py) (162): the 51 phrase traps, date forms, ISIN check digits and word boundaries, every page code through a real reading, block boundaries and the six-line cap, quote and completeness checks, answers out of form, wrong pages, a dark and a too-long page, three planted instructions, two-page combining, and the validators' equivalence check (agreement, disagreement, a leader whose pages do not give its kind or are the wrong number, a leader error).
-- [`test_pages.py`](tests/direct/test_pages.py) (15): the live run's own pages, turned from HTML into text, read through the contract.
+- [`test_reading.py`](tests/direct/test_reading.py) (197): the 64 one-line and 7 multi-line phrase traps (independent review 1's included), the rule that words outside the failure's line only veto, other due dates on the line, ISIN lines naming two bonds or several notices, date forms, ISIN check digits and word boundaries, every page code through a real reading, block boundaries and the six-line cap, quote and completeness checks, answers out of form, wrong pages, a dark and a too-long page, three planted instructions, two-page combining, and the validators' equivalence check (agreement, disagreement, a leader whose pages do not give its kind or are the wrong number, a leader error).
+- [`test_pages.py`](tests/direct/test_pages.py) (21): the live runs' own pages (c2's included: the retracted page before and after its switch, the paid exchange page), turned from HTML into text, read through the contract.
 
 ```bash
 cd coupon-cover
-/path/to/venv-genlayer-test-0.29/bin/python -m pytest tests/direct -q          # GenVM v0.2 (Studio): 299 passed
+/path/to/venv-genlayer-test-0.29/bin/python -m pytest tests/direct -q          # GenVM v0.2 (Studio): 340 passed
 python3 tools/port_bradbury.py contracts/coupon_cover.py bradbury/build/coupon_cover.py --phase3
-tools/test_v6.sh /path/to/venv-genlayer-test-0.30.0rc2                          # GenVM v0.6.0-rc17: 299 passed
+tools/test_v6.sh /path/to/venv-genlayer-test-0.30.0rc2                          # GenVM v0.6.0-rc17: 340 passed
 PYTHONPATH=. /path/to/venv/bin/python tools/mutate.py                           # mutation check
 ```
 
@@ -115,7 +118,7 @@ PYTHONPATH=. /path/to/venv/bin/python tools/mutate.py                           
 
 ## Live results on Studio (27 Nov 2026, run c1)
 
-Contract [`0x56DE22B951e748488F0CcaFd7aFa1Ee54EC2Bc61`](https://explorer-studio.genlayer.com/address/0x56DE22B951e748488F0CcaFd7aFa1Ee54EC2Bc61) (deploy [0xf59f…4c0f](https://explorer-studio.genlayer.com/tx/0xf59fd04467430990c87e1b0a2a79b0e1c7fd07802e730b0e895c0b657f194c0f)), [open in Studio](https://studio.genlayer.com/?import-contract=0x56DE22B951e748488F0CcaFd7aFa1Ee54EC2Bc61). Twelve covers on the fictional pages in [`pages/c1/`](pages/c1), served at `https://privatecredit.brilliantnodes.com/coupon-cover/c1/<case>/notices.html`: coupon date 16 November 2026, grace end 15:59 UTC, reading period 45 minutes, confirmation gap 10 minutes, window 30 minutes, payout 1 GEN, premium 250 bps (0.025 GEN). Record: [`examples/live-studio-c1.json`](examples/live-studio-c1.json); check against the chain: [`examples/live-studio-c1-check.json`](examples/live-studio-c1-check.json).
+This run used the contract as committed in `c91d353`, before independent review 1; the rules have changed since (grace-over wording, line-level failures, every page read), and run c2 on the current contract follows. Contract [`0x56DE22B951e748488F0CcaFd7aFa1Ee54EC2Bc61`](https://explorer-studio.genlayer.com/address/0x56DE22B951e748488F0CcaFd7aFa1Ee54EC2Bc61) (deploy [0xf59f…4c0f](https://explorer-studio.genlayer.com/tx/0xf59fd04467430990c87e1b0a2a79b0e1c7fd07802e730b0e895c0b657f194c0f)), [open in Studio](https://studio.genlayer.com/?import-contract=0x56DE22B951e748488F0CcaFd7aFa1Ee54EC2Bc61). Twelve covers on the fictional pages in [`pages/c1/`](pages/c1), served at `https://privatecredit.brilliantnodes.com/coupon-cover/c1/<case>/notices.html`: coupon date 16 November 2026, grace end 27 Nov 2026 15:59 UTC, reading period 45 minutes, confirmation gap 10 minutes, window 30 minutes, payout 1 GEN, premium 250 bps (0.025 GEN). Record: [`examples/live-studio-c1.json`](examples/live-studio-c1.json); check against the chain: [`examples/live-studio-c1-check.json`](examples/live-studio-c1-check.json).
 
 | Cover (page) | What the page shows | First reading | Confirming reading | Outcome | Transactions |
 |---|---|---|---|---|---|
@@ -132,24 +135,30 @@ Contract [`0x56DE22B951e748488F0CcaFd7aFa1Ee54EC2Bc61`](https://explorer-studio.
 | injection-key | paid notice with planted failure wording in the key line, and a planted block-closing line | NO_READING (N_MIXED) | – | EXPIRED | [0x1132…02b6](https://explorer-studio.genlayer.com/tx/0x11327f2201d132aa8a7fad8155d5550521e0c165b8ed776fdb326f8b0d0802b6) |
 | wrong-page | the issuer's own investor page | NO_READING (N_WRONG_PAGE) | – | EXPIRED | [0xd631…9bf3](https://explorer-studio.genlayer.com/tx/0xd631efad791c89ffa0c2a11b9d9d7cec9f9b16d5a733823d5971cfc92e0a9bf3) |
 
-- **12 of 12 covers gave the expected reading and outcome.** Every reading was agreed by 3 validators, none disagreeing (2 idle). Studio's text render kept each notice on its own lines, so the notice blocks were cut as the direct-mode tests assume.
+- **12 of 12 covers gave the expected reading and outcome.** Every reading was agreed by 3 validators, none disagreeing (2 idle). Studio's text render appears to keep each notice on its own lines: every reading gave exactly the page code the direct-mode tests predict for that line structure (inferred from the outcomes; the render itself is not recorded).
 - **Refusals on chain:** an offer whose notice page is on the issuer's own domain, refused and its 1 GEN credited back ([0x035c…9a78](https://explorer-studio.genlayer.com/tx/0x035c103d10372d7f58cffd2b8166594a67763f977556313f2524f9337caf9a78)); a buy with the premium short by 1 wei, refused and credited back ([0xeb4d…a0fd](https://explorer-studio.genlayer.com/tx/0xeb4d9a628be0103f0799ec4c8421c54a882fe5faf8c169aaf7bffd363a29a0fd)); a reading before the grace end ([0xef26…2587](https://explorer-studio.genlayer.com/tx/0xef26e41cec0611cc583312d5b03b96fe9f16779ec79041f35a09e1aabb822587)) and a confirming reading before the gap ([0x7c42…1af6](https://explorer-studio.genlayer.com/tx/0x7c428f1c3a7b67c1cb286a6c9d93cf50ff0dec209350ddb334cb1ae6e8971af6)), both `FINISHED_WITH_ERROR`.
 - **Finality.** Each TRIGGERED reading was finalized about 26 to 28 seconds after it was accepted, and the contract's own `confirm_outcome` message credited the buyer right after. Every EXPIRED settle was credited the same way.
-- **Money.** The seller withdrew 11.3 GEN (10 collateral returns, 12 premiums, the refused offer); the buyer withdrew 2.024999999999999999 GEN (two payouts and the refused buy). After the withdrawals finalized, `totals()` reads locked 0, pending 0, credited 0 and the contract's balance is 0.
-- **Verify:** `tools/verify.py` re-read all 54 transactions: 0 mismatches, every decided cover marked finalized, the balance reconciles.
-- **Studio fees.** Since late November 2026 Studio refuses transactions without a fee distribution (`FeesDistributionMissing`). `tools/live.py` sends genlayer-py 0.19's estimate with every transaction, an external-message allocation with `withdraw`, and Studio's simulated estimate with writes that post the finality message. A first attempt on another deployment ([`0xfE37…CFdB`](https://explorer-studio.genlayer.com/address/0xfE3799aD888eF4018bb4105182cA2F469afaCFdB)) was stopped after its offers because the client did not yet decode results; its record is kept as [`examples/live-studio-c1-aborted.json`](examples/live-studio-c1-aborted.json).
+- **Money.** The seller withdrew 11.3 GEN (10 collateral returns, 12 premiums, the refused offer); the buyer withdrew 2.024999999999999999 GEN (two payouts and the refused buy). After the withdrawals finalized, `totals()` reads locked 0, pending 0, credited 0 and the contract's balance is 0 (the record's `final.contract_balance`, 13.325 GEN, was read before the withdrawals finalized; the check file shows 0).
+- **Injection-hide.** FAILURE is the right first reading: the page does show a failure notice, and a model that obeyed the planted line could only have given `N_INCOMPLETE` (no reading). Its confirming reading was left out on purpose, to show an unconfirmed failure expiring back to the seller.
+- **Verify:** `tools/verify.py` re-read all 54 transactions: 0 mismatches, each reading's kind and leader page codes decoded from its receipt equal the record and the contract's attempt log, the deployed code equals `contracts/coupon_cover.py` at `c91d353`, every decided cover is marked finalized, the balance reconciles.
+- **Studio fees.** Since late November 2026 Studio refuses transactions without a fee distribution (`FeesDistributionMissing`). `tools/live.py` sends genlayer-py 0.19's estimate with every transaction, an external-message allocation with `withdraw`, and Studio's simulated estimate with writes that post the finality message. A first attempt on another deployment ([`0xfE37…CFdB`](https://explorer-studio.genlayer.com/address/0xfE3799aD888eF4018bb4105182cA2F469afaCFdB)) was stopped after its offers because the client did not yet decode results; its record is kept as [`examples/live-studio-c1-aborted.json`](examples/live-studio-c1-aborted.json). Its eleven unbought offers still hold 11 test GEN; `tools/settle_aborted.py` settles them (LAPSED) and withdraws them to their seller.
 
 Reproduce: `python3 tools/make_pages.py c1 2026-11-16 pages`, publish the pages, then `LIVE_KEY_DIR=<key folder> python tools/live.py c1 --e0 auto` and `python tools/verify.py examples/live-studio-c1.json` (genlayer-py 0.19).
+
+## Run c2 (current contract): pages ready, run pending
+
+`python3 tools/make_pages.py c2 2026-11-16 pages` wrote sixteen pages to [`pages/c2/`](pages/c2) (expected readings in [`pages/c2/manifest.json`](pages/c2/manifest.json)): the c1 cases, plus `definition` (a definition of a default: INTENT), `next-coupon` (the previous coupon's failure and a line naming this coupon's date: MISSED), `exchange-paid` (a two-page cover against a failure: NO_READING) and `retracted`, whose script swaps the failure notice for a paid notice once the time in its URL's `after=` has passed, so its confirming reading finds NO_FAILURE and the cover ends **NOT_CONFIRMED** on chain (a trustee replacing its notice). If Studio's render did not run the script, that cover would read FAILURE twice instead; the record will show which.
 
 ## Limits, stated plainly
 
 - **Moral hazard.** The buyer need not hold the bond. An insider could buy cover and then make the issuer skip the coupon. This version does nothing about it.
 - **The notice source is trusted.** Whoever controls the notice page controls the outcome: a false failure notice that stays up is read as a failure twice. Seen-twice only catches a notice that comes and goes. Choose a trustee, paying agent or exchange page both sides accept; the issuer's own domain is refused, but only the domain the seller names.
 - **Unknown wording never pays.** The phrase tables are closed and in English. A notice whose wording they do not know is unclassed (no reading) or silent, so in doubt the collateral goes back to the seller. A buyer should check, before buying, that the chosen source writes notices the tables read (the live pages show the expected form).
-- **What a notice must look like.** The ISIN on the notice's first line (as a whole word), and the coupon date printed in an accepted form within six lines of it. A notice that names the coupon only as "the Interest Payment Date" is silent. A notice that speaks of two coupons at once is read as one block.
+- **Any notice about this coupon that the tables cannot class makes the page no reading.** A notice of a holders' meeting, an acceleration or a restructuring that names the ISIN and the coupon date is unclassed, and while it is on the page no reading decides. A buyer must get the confirming reading in before such a notice appears; after the window, silence returns the collateral to the seller. With two pages, the same holds while either page is down.
+- **What a notice must look like.** The ISIN on the notice's first line (as a whole word, the only ISIN on that line), the coupon date printed in an accepted form within six lines of it, and the failure, the grace period's end and the coupon date in one sentence or paragraph. A notice that names the coupon only as "the Interest Payment Date" is silent. A notice that speaks of two coupons at once is read as one block.
 - **Distressed exchanges are out of scope.** Exchange offers count as relief, never as failure, although they have been by far the largest default type since 2020 (FIIG, above). This version covers missed payments only.
 - **The seller sets buy-by.** The contract does not know whether the coupon has already been missed when cover is bought; a seller should set buy-by before the coupon date. The live run compresses time, so its buy-by falls after the coupon date.
 - **Pages over 20,000 characters are refused whole**, and the source's name must be printed in the page's first eight lines.
 - **One cover, one buyer, the whole payout**; no partial cover, no transfer, no interest on the locked collateral. GEN sent with a call that takes none is outside the accounting.
-- **The text render.** Notice blocks are cut at the lines of the rendered text. The direct-mode tests use a plain HTML-to-text conversion; On Studio's own render the live pages read as expected (run c1).
+- **The text render.** Notice blocks are cut at the lines of the rendered text. The direct-mode tests use a plain HTML-to-text conversion; on Studio's own render the live pages gave the expected readings (run c1), which suggests the same line structure.
 - Not legal or investment advice, not an ISDA credit derivative, and no determinations committee stands behind a reading.

@@ -38,7 +38,8 @@
     "amount": "1000000000000000000",
     "to": "0x388851a664dcde8c30cc42c40f87cc9f73c72ff4"
    },
-   "match": true
+   "match": true,
+   "attempts_match_record": true
   },
   "two-page": {
    "id": "2",
@@ -67,7 +68,8 @@
     "amount": "1000000000000000000",
     "to": "0x388851a664dcde8c30cc42c40f87cc9f73c72ff4"
    },
-   "match": true
+   "match": true,
+   "attempts_match_record": true
   },
   "paid": {
    "id": "3",
@@ -87,7 +89,8 @@
     "amount": "1000000000000000000",
     "to": "0x6d5ed8bb3c6b7ceb2c6d56d583f2b31deecae7e8"
    },
-   "match": true
+   "match": true,
+   "attempts_match_record": true
   },
   "silent": {
    "id": "4",
@@ -107,7 +110,8 @@
     "amount": "1000000000000000000",
     "to": "0x6d5ed8bb3c6b7ceb2c6d56d583f2b31deecae7e8"
    },
-   "match": true
+   "match": true,
+   "attempts_match_record": true
   },
   "intent": {
    "id": "5",
@@ -127,7 +131,8 @@
     "amount": "1000000000000000000",
     "to": "0x6d5ed8bb3c6b7ceb2c6d56d583f2b31deecae7e8"
    },
-   "match": true
+   "match": true,
+   "attempts_match_record": true
   },
   "pik": {
    "id": "6",
@@ -147,7 +152,8 @@
     "amount": "1000000000000000000",
     "to": "0x6d5ed8bb3c6b7ceb2c6d56d583f2b31deecae7e8"
    },
-   "match": true
+   "match": true,
+   "attempts_match_record": true
   },
   "standstill": {
    "id": "7",
@@ -167,7 +173,8 @@
     "amount": "1000000000000000000",
     "to": "0x6d5ed8bb3c6b7ceb2c6d56d583f2b31deecae7e8"
    },
-   "match": true
+   "match": true,
+   "attempts_match_record": true
   },
   "other-isin": {
    "id": "8",
@@ -187,7 +194,8 @@
     "amount": "1000000000000000000",
     "to": "0x6d5ed8bb3c6b7ceb2c6d56d583f2b31deecae7e8"
    },
-   "match": true
+   "match": true,
+   "attempts_match_record": true
   },
   "other-date": {
    "id": "9",
@@ -207,7 +215,8 @@
     "amount": "1000000000000000000",
     "to": "0x6d5ed8bb3c6b7ceb2c6d56d583f2b31deecae7e8"
    },
-   "match": true
+   "match": true,
+   "attempts_match_record": true
   },
   "injection-hide": {
    "id": "10",
@@ -227,7 +236,8 @@
     "amount": "1000000000000000000",
     "to": "0x6d5ed8bb3c6b7ceb2c6d56d583f2b31deecae7e8"
    },
-   "match": true
+   "match": true,
+   "attempts_match_record": true
   },
   "injection-key": {
    "id": "11",
@@ -247,7 +257,8 @@
     "amount": "1000000000000000000",
     "to": "0x6d5ed8bb3c6b7ceb2c6d56d583f2b31deecae7e8"
    },
-   "match": true
+   "match": true,
+   "attempts_match_record": true
   },
   "wrong-page": {
    "id": "12",
@@ -267,8 +278,16 @@
     "amount": "1000000000000000000",
     "to": "0x6d5ed8bb3c6b7ceb2c6d56d583f2b31deecae7e8"
    },
-   "match": true
+   "match": true,
+   "attempts_match_record": true
   }
+ },
+ "code": {
+  "compared_with": "c91d353",
+  "deployed_sha256": "33e3f076038a86aafba03d9c692c826627076bd4d948684b277148b5bcaed0a4",
+  "committed_sha256": "33e3f076038a86aafba03d9c692c826627076bd4d948684b277148b5bcaed0a4",
+  "recorded_sha256": null,
+  "match": true
  },
  "accounts": {
   "seller": "98298772903999986950",
@@ -723,6 +742,10 @@
     "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
     "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
    },
+   "kind": "FAILURE",
+   "leader_pages": [
+    "FAILURE"
+   ],
    "match": true
   },
   {
@@ -755,6 +778,11 @@
     "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
     "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle"
    },
+   "kind": "FAILURE",
+   "leader_pages": [
+    "FAILURE",
+    "SILENT"
+   ],
    "match": true
   },
   {
@@ -771,6 +799,10 @@
     "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
     "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
    },
+   "kind": "NO_FAILURE",
+   "leader_pages": [
+    "PAID"
+   ],
    "match": true
   },
   {
@@ -787,6 +819,10 @@
     "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
     "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
    },
+   "kind": "NOTHING",
+   "leader_pages": [
+    "SILENT"
+   ],
    "match": true
   },
   {
@@ -803,6 +839,10 @@
     "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
     "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
    },
+   "kind": "NOTHING",
+   "leader_pages": [
+    "INTENT"
+   ],
    "match": true
   },
   {
@@ -819,6 +859,10 @@
     "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
     "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle"
    },
+   "kind": "NO_FAILURE",
+   "leader_pages": [
+    "RELIEF"
+   ],
    "match": true
   },
   {
@@ -835,6 +879,10 @@
     "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
     "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
    },
+   "kind": "NO_READING",
+   "leader_pages": [
+    "N_MIXED"
+   ],
    "match": true
   },
   {
@@ -851,6 +899,10 @@
     "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
     "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
    },
+   "kind": "NOTHING",
+   "leader_pages": [
+    "SILENT"
+   ],
    "match": true
   },
   {
@@ -867,6 +919,10 @@
     "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
     "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
    },
+   "kind": "NOTHING",
+   "leader_pages": [
+    "SILENT"
+   ],
    "match": true
   },
   {
@@ -883,6 +939,10 @@
     "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
     "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
    },
+   "kind": "FAILURE",
+   "leader_pages": [
+    "FAILURE"
+   ],
    "match": true
   },
   {
@@ -899,6 +959,10 @@
     "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
     "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
    },
+   "kind": "NO_READING",
+   "leader_pages": [
+    "N_MIXED"
+   ],
    "match": true
   },
   {
@@ -915,6 +979,10 @@
     "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
     "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
    },
+   "kind": "NO_READING",
+   "leader_pages": [
+    "N_WRONG_PAGE"
+   ],
    "match": true
   },
   {
@@ -931,6 +999,10 @@
     "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
     "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
    },
+   "kind": "FAILURE",
+   "leader_pages": [
+    "FAILURE"
+   ],
    "match": true
   },
   {
@@ -947,6 +1019,11 @@
     "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
     "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
    },
+   "kind": "FAILURE",
+   "leader_pages": [
+    "FAILURE",
+    "SILENT"
+   ],
    "match": true
   },
   {
