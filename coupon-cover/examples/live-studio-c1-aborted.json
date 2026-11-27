@@ -257,5 +257,209 @@
    },
    "expect": "ok, payout locked"
   }
- ]
+ ],
+ "cleanup": [
+  {
+   "fn": "settle",
+   "args": [
+    "1"
+   ],
+   "tx": "0xe81eccbab456c3e28334af5beeaa61a5b0df956eab0ff5eda7d094b703dd3c6e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_when_finalized": "1000000000000000000",
+    "id": "1",
+    "ok": true,
+    "state": "LAPSED"
+   }
+  },
+  {
+   "fn": "settle",
+   "args": [
+    "2"
+   ],
+   "tx": "0x87d12105dbeb85c87710d401d3c39cbfd83c2c9e7cc82988ab48f7b7058e7671",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_when_finalized": "1000000000000000000",
+    "id": "2",
+    "ok": true,
+    "state": "LAPSED"
+   }
+  },
+  {
+   "fn": "settle",
+   "args": [
+    "3"
+   ],
+   "tx": "0x2986ca74e0d4db627facdf6380e4a243aed3579f9bb58c6f2b8c790ed9e7a52c",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_when_finalized": "1000000000000000000",
+    "id": "3",
+    "ok": true,
+    "state": "LAPSED"
+   }
+  },
+  {
+   "fn": "settle",
+   "args": [
+    "4"
+   ],
+   "tx": "0x98471349cc1a91e7685b999465056c30af4b4257908e55be62ef56d82f2e8459",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_when_finalized": "1000000000000000000",
+    "id": "4",
+    "ok": true,
+    "state": "LAPSED"
+   }
+  },
+  {
+   "fn": "settle",
+   "args": [
+    "5"
+   ],
+   "tx": "0x86c272d9e4ba3de1f7b0d8192f892fb392490ae00dd7391150dd604880fe1310",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_when_finalized": "1000000000000000000",
+    "id": "5",
+    "ok": true,
+    "state": "LAPSED"
+   }
+  },
+  {
+   "fn": "settle",
+   "args": [
+    "6"
+   ],
+   "tx": "0x75b1f16b33361a61ef00353aad5b071defd67b2f4b4c5644fefb62193e4f043b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_when_finalized": "1000000000000000000",
+    "id": "6",
+    "ok": true,
+    "state": "LAPSED"
+   }
+  },
+  {
+   "fn": "settle",
+   "args": [
+    "7"
+   ],
+   "tx": "0x7fff1be8b3f8ca2bac6ea2da5aa97350f93f2b6fc83123a5151c6773b1a7d577",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_when_finalized": "1000000000000000000",
+    "id": "7",
+    "ok": true,
+    "state": "LAPSED"
+   }
+  },
+  {
+   "fn": "settle",
+   "args": [
+    "8"
+   ],
+   "tx": "0x81f9483c9fc9e0dde4c4951b3a9f8c900d1686171910f6469394e0a4ea4873c0",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_when_finalized": "1000000000000000000",
+    "id": "8",
+    "ok": true,
+    "state": "LAPSED"
+   }
+  },
+  {
+   "fn": "settle",
+   "args": [
+    "9"
+   ],
+   "tx": "0x7bf0275ede38af42d90e96e8b022f9a48a111a4acad44ff1a0962eb107337c28",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_when_finalized": "1000000000000000000",
+    "id": "9",
+    "ok": true,
+    "state": "LAPSED"
+   }
+  },
+  {
+   "fn": "settle",
+   "args": [
+    "10"
+   ],
+   "tx": "0xf231d98347aae0008548156f4c864539479f3ba6f2f4473d3b01883ef92812c7",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_when_finalized": "1000000000000000000",
+    "id": "10",
+    "ok": true,
+    "state": "LAPSED"
+   }
+  },
+  {
+   "fn": "settle",
+   "args": [
+    "11"
+   ],
+   "tx": "0x139e189718c60d6e12ee842523ae64234d29cabc4ad19de8d18571ddd702e0e2",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_when_finalized": "1000000000000000000",
+    "id": "11",
+    "ok": true,
+    "state": "LAPSED"
+   }
+  },
+  {
+   "fn": "settle",
+   "args": [
+    "12"
+   ],
+   "tx": "0x4e7239fba8910d633435b410462530feb3c9223998076899a4d9a24fb3756ab2",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_when_finalized": "1000000000000000000",
+    "id": "12",
+    "ok": true,
+    "state": "LAPSED"
+   }
+  },
+  {
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "tx": "0xa0c6619411e9965a373c79836cee42867ad0134b4bca5452fa8b3df91305bdd6",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "12000000000000000000",
+    "left": "0",
+    "ok": true
+   }
+  }
+ ],
+ "cleanup_totals": {
+  "accounted_for": "0",
+  "covers": 12,
+  "credited": "0",
+  "locked": "0",
+  "pending": "0",
+  "readings": 0
+ }
 }
