@@ -1,0 +1,141 @@
+# DividendDeclared
+
+A GenLayer Intelligent Contract that **runs a cash dividend on a tokenized share**: its own share register with a balance history, a record date frozen in UTC, and a payout that happens only after validators have read the company's own dividend announcement, twice, with fixed rules for an amended or cancelled dividend.
+
+Contract: [`contracts/dividend_declared.py`](contracts/dividend_declared.py) · design note: [`DESIGN.md`](DESIGN.md) · tests: [`tests/direct/`](tests/direct/) · MIT. Every company, ISIN and figure here is fictional (ISINs use the user-assigned prefix `ZZ`, which names no country, and pass the check digit); only test GEN moves. Nothing here is legal or investment advice.
+
+**Live on GenLayer Studio:** *(phase 2: address and run record to be added)*
+
+## The problem
+
+A listed company announces a dividend: an amount per share, a record date, a payment date. Holders on the register at the record date are paid on the payment date. Between the two, the dividend can be amended (a corrected amount) or cancelled (the board withdraws it). For a tokenized share, three things go wrong if the token contract simply trusts the issuer:
+
+- **The issuer picks the holders.** If the issuer uploads "the holders at the record date", it decides who is paid.
+- **Someone keys in the amount.** The figure, the currency and whether the dividend is *declared* or only *proposed* come from a page a person reads.
+- **Changes after the first announcement.** An amendment or cancellation must change the payout by fixed rules, and taking the page down must not claw the money back.
+
+## How it works
+
+1. **The register.** The contract is the share register: balances and transfers are inside it, with a balance history (checkpoints) per address. The initial allocation is fixed at creation; after that only holders move shares. `balance_at(address, t)` gives the balance after every transfer stamped at or before `t`.
+2. **Declare.** The issuer calls `declare_dividend(terms_json)` and sends the dividend's cash as the deposit (test GEN). The terms are frozen: company name and ISIN (check digit verified at creation), the announcement page, the expected currency, the record date and a record time in UTC (at least 5 minutes ahead), the payment date and time in UTC, the confirm and claim windows, and **how the page prints numbers** (decimal separator, thousands separator, number of printed decimals). A refused declaration credits the deposit back.
+3. **First reading** (`read`, anyone, before the payment time). Each validator renders the page; its model only **copies** the dividend's line, its amount and its record date as printed. Code decides everything else on that validator's own copy (below). DECLARED (or AMENDED) opens the payment with amount A1; CANCELLED ends it; PROPOSED or RECOMMENDED decides nothing.
+4. **Second reading** (`read`, anyone, from the payment time until the confirm window closes). Same amount: PAY_CONFIRMED. Another amount A2: PAY_AMENDED. CANCELLED: the deposit goes back. A reading that decides nothing (page gone, unreadable, proposed again) changes nothing; if no second reading decides before the window closes, `settle` makes **the first reading stand**. Taking the page down cannot claw a dividend back.
+5. **Pay.** Once the deciding transaction is finalized on the network, each holder calls `claim` and is credited `floor(pool x shares at the record time / all shares)`; `withdraw` sends it. `release` credits the issuer the deposit above the pool at once, and the rounding dust (and anything unclaimed) when every share has claimed or the claim window closes.
+
+### What code checks on each validator's own page
+
+| Check | Rule |
+|---|---|
+| Right page | the company name (whole words) and the ISIN (a 12-character token with a valid check digit) are printed on the page and in the model's copy; no other ISIN on the dividend's line |
+| Right line | the copied line is part of exactly one line of the page; every later check uses that **full** line, so a copy that leaves out "proposes" changes nothing |
+| Right row | the registered record date is on the line, labelled (`record date`, `on the register`: the nearest label before it, with no other year between); no other line shows that date with an amount (a history table with two rows for the date refuses) |
+| Status | a closed phrase table on the line (next table) |
+| Amount | exactly one amount of money on the line (on an amended line, exactly "from X to Y"), not a total (no million, m, bn after it), stated per share, printed exactly in the registered format; `24.5p` and `GBP 0.245` are both 24,500,000 x 10^-8 GBP |
+| Currency | a code or symbol names one currency; `p`, `pence` name GBP; `cents` or `c` count only if the line shows exactly one currency that uses them; `$` alone names none |
+| Dates | `2026-11-27`, `27 November 2026`, `27th Nov 2026`, `November 27, 2026`, `27/11/2026` (one number above 12), `2026/11/27`; `05/12/2026` is refused (5 December or May 12); a weekday must be the right one; two-digit years refused |
+
+### The phrase table (closed; applied by code to the full line)
+
+| Class | Phrases | Effect |
+|---|---|---|
+| CANCELLED | cancelled, canceled, cancels, cancellation, withdrawn, withdraws, withdrew, rescinded, revoked | only if no other class is on the line; otherwise no reading |
+| PROPOSED | proposed, proposes, recommended, recommends, if approved, to be approved, subject to (shareholder) approval, intends, expects, expected ... | **not declared**: decides nothing, whatever else the line says |
+| AMENDED | amended, amends, amendment, revised, revises | wins over DECLARED |
+| DECLARED | declared, declares, declare, approved, will be paid, was paid, has been paid | |
+| words that refer back | previously declared, already declared, as proposed, as recommended ... | count for nothing ("approved as proposed" is declared) |
+| negation | not, no (except "Dividend No. 47"), never, nor, without, unless, cannot, n't | no reading, unless the line is a cancellation |
+
+"payable" is deliberately not on the table: "payable on 15 December if approved" is a proposal.
+
+## Outcomes
+
+| Reading | Kind · reason | Effect |
+|---|---|---|
+| any | `READ` DECLARED / AMENDED | first: opens the payment (amount > 0); second: confirms or amends |
+| any | `READ` CANCELLED | the deposit back to the issuer |
+| any | `NOT_DECLARED` | proposed or recommended: nothing |
+| any | `NO_READING` · `N1_PAGE_DARK` | empty page or fetch error |
+| any | `N1_WRONG_PAGE` | another company, the ISIN not printed or not copied, another share class's line, a 404 page |
+| any | `N2_NO_LINE` | the copied line is not on the page; not a dividend page |
+| any | `N2_TWO_ROWS` | the copy matches several lines; another line shows the record date with an amount (history tables, planted copies) |
+| any | `N2_RECORD_DATE` | missing, not the registered date, ambiguous, unlabelled, wrong weekday |
+| any | `N2_STATUS` / `N2_NEGATION` | no class, conflicting classes, or a negation |
+| any | `N2_AMOUNT` / `N2_CURRENCY` | not exactly one per-share amount in the registered format; another or unresolved currency |
+| any | `N2_FORMAT` | the model's answer is not JSON; a footnote mark glued to the line (`24.5<sup>1</sup>p` renders `24.51p`) |
+
+| Dividend outcome | When | Holders get | Issuer gets back |
+|---|---|---|---|
+| `PAY_CONFIRMED` | second reading, same amount | the deposit, pro rata | rounding dust |
+| `PAY_AMENDED` | second reading, amount A2 | deposit x min(A2, A1) / A1, pro rata | the rest, and dust |
+| `PAY_FIRST_STANDS` | no decided second reading by the confirm close | the deposit, pro rata | rounding dust |
+| `CANCELLED` | a cancellation read at either reading | nothing | the deposit |
+| `LAPSED` | no decided first reading by the payment time | nothing | the deposit |
+
+Unclaimed shares of the pool go back to the issuer when the claim window (a registered term) closes.
+
+## How consensus binds the money
+
+- **The model only copies; code decides.** The stored reading is four fields: status, an integer amount in 10^-8 of the currency unit, the currency and the record date. All four are computed by plain Python from the model's copy and the validator's own rendering of the page, with closed tables and integer arithmetic.
+- **Exact agreement.** A validator accepts the leader's result only if the kind and, for a reading, all four fields are identical to its own (for a no reading, the same reason). A malformed leader result is refused before comparison. There is no tolerance, so two acceptable readings cannot pay differently (the reason a steward rejected our MeterReader v1).
+- **Seen twice.** Money moves only on two readings of the same page (opening, then confirming, amending or cancelling), or on one reading and a deadline that no decided reading met.
+- **First decided reading binds.** Readings that decide nothing change nothing. The caller can only choose when to read within a window; what is stored is what the page shows.
+- **Finality.** The deciding write posts `confirm_final(id, hash)` to the contract itself with `on="finalized"`; the network runs it only once that transaction is finalized, appeals included, and only the contract can send it (ReportReader's `finalized` marker). Claims and releases wait for it. Withdrawals are transfers sent at finality (as in Launch Claim Checker v2).
+- **Pull payments, nothing twice.** One claim per holder per dividend; the issuer's excess and dust released once; `totals()` shows `locked + credited` = what the contract holds once withdrawals are finalized, and `paid_in = locked + credited + withdrawn`.
+- **Time.** One clock per contract that never runs backwards; every write moves it to its transaction's time if later. Record time, payment time, confirm close and claim close are frozen UTC timestamps. No write takes a time argument (tested).
+
+## What is new compared with ReportReader, RuleCheck and MeterReader
+
+| | ReportReader | RuleCheck | MeterReader | **DividendDeclared** |
+|---|---|---|---|---|
+| What is read | figures in a periodic report (a "distribution per unit" can be one figure) | facts on explorer pages | a hashrate meter | a dividend announcement: status, amount, currency, record date |
+| Who is paid | a separate consumer contract | a gate | a consumer | **its own share register** with balance history; payout by balance at the frozen record time |
+| Status wording | draft / final | rules | none | closed phrase table: declared, proposed (not declared), amended, cancelled, with negation and refer-back words |
+| Changes over time | one official reading per period | one check | one reading per window | **two readings with fixed rules**: confirm, amend (A2/A1 capped at 1), cancel; page gone keeps the first |
+| Number formats | dot decimals only; refuses `12.450` and decimal commas | n/a | n/a | **registered per dividend**: decimal and thousands separators, exact printed decimals; pence and cents by a fixed rule |
+| Money | escrow in the consumer | none | none | deposit, pro-rata claims, dust and unclaimed back to the issuer, refunds, withdraw |
+
+The logged-in portal scan of 4,327 accepted entries (2,000 newest Projects, 2,000 newest ICs, 327 Milestones) found **0** entries on dividends or record dates. Our accepted ReportReader can read "a distribution per unit" as a figure; DividendDeclared is different in kind: it **runs the corporate action** (the register, the record date, the declared/proposed distinction, amendment and cancellation, and the payout).
+
+## Limits, stated plainly
+
+- **The issuer controls its announcement page.** It could publish a false amendment or cancellation and get the deposit back; the contract reads the page, it cannot know the truth behind it. The register stops the issuer choosing holders; it does not stop the issuer misreporting.
+- **The deposit is the dividend's cash.** The contract does not convert currencies or check that the deposit equals the announced amount times the shares; holders get the deposit pro rata. The amount read matters when it changes.
+- A changed record date or currency at the second reading is a no reading, so the first reading stands. The printed payment date is not read; the registered payment time schedules the second reading.
+- Status words must be on the dividend's own line. A paragraph that renders as one line with several amounts (a comparative "(2025: 22.0p)", a yearly total) is refused, not guessed. A table whose rows carry no currency marker is not read.
+- A line that says an option of the dividend was withdrawn ("the scrip alternative has been withdrawn") with no other status word reads as cancelled. Pages are the issuer's; write the status plainly.
+- English month names and phrases only. 14 currencies (`get_rules()`).
+- A holder who does not claim before the claim window closes loses its share to the issuer. The window is a frozen term, visible before the record date; real dividends would use months or years (the demo uses 30 minutes).
+- The issuer's own shares are paid like anyone's (no treasury-share rule).
+- Nothing here is legal or investment advice.
+
+## Run the tests
+
+```bash
+# GenVM v0.2 (Studio): direct mode, pages and model mocked
+PYTHONPATH=. /path/to/venv02/bin/python -m pytest tests/direct -q          # 251 passed
+# GenVM v0.6 (Bradbury): the same tests against the ported build
+tools/test_v6.sh /path/to/venv06                                            # 251 passed
+# mutation check: each deliberate break must fail the tests
+PYTHONPATH=. /path/to/venv02/bin/python tools/mutate.py                     # 100 of 100 caught
+```
+
+`tests/direct/test_dividend.py` covers the register, every declaration refusal (each credits the deposit back), every reading outcome and reason, the phrase traps, planted instructions (a planted line elsewhere, a planted cancellation and a planted amount inside the key line, a planted end-of-data marker), wrong pages, both readings, every money path with exact rounding, finality marks, withdrawals, the validator function and time edges (a transfer at the record time counts, one second later does not; a reading stamped before a close but processed after a later write is late). `tests/direct/test_dividend_rules.py` tables the date rules, the number grammar, ISIN check digits, the phrase table, currency markers and footnote marks. `tests/direct/test_pages.py` reads every live-run page by the contract's own rules, before and after its switch time, with an honest model copy and, where a page plants an instruction, one that obeys it.
+
+**Mutation check** ([`tools/mutate.py`](tools/mutate.py)): **100 of 100** deliberate breaks caught ([`examples/mutation-phase1.txt`](examples/mutation-phase1.txt)): agreement fields, anchors, the phrase table, the number and date grammars, every deadline, every money path, finality marks, the register and the terms. One equivalent mutant is listed in the tool with the reason, not counted.
+
+## Live run (Studio)
+
+```bash
+python3 tools/make_pages.py <tag> <E0_unix>        # pages/<tag>/*.html, served at
+                                                   # https://privatecredit.brilliantnodes.com/dividend-declared/<tag>/<slug>.html
+python3 tools/live.py <tag> <E0_unix>              # examples/live-studio-<tag>.json
+python3 tools/verify.py examples/live-studio-<tag>.json
+```
+
+13 dividends on one share (Bob 700 shares, Carol 300): confirmed, amended (24.5p to 20.0p), cancelled, page taken down, a history table, proposed then approved, and seven refusals (wrong company, two rows, a planted line, a planted cancellation in the key line, planted end-of-data markers, a comparative amount, cents of no stated currency). Pages that change at a set time carry both versions and a short script that shows the right one for the reader's clock, as ClaimEscrow's register pages do; the later version is base64 in the script, so no reader sees both at once.
+
+## Credits (reused code)
+
+- [ReportReader](../report-reader/) (accepted IC): page cleaning and data-block markers, the HTML text render and glued footnote marks, URL and host checks, quote-anchoring approach, the `finalized` self-message, `_check_outcome` / `_same_outcome` structure, tests and tool layout (`make_pages.py`, `live.py`, `verify.py`, `mutate.py`).
+- Launch Claim Checker v2: `_credit` / `withdraw`, `totals()`, exact transaction time, the port to GenVM v0.6 (`tools/port_bradbury.py`) and the v0.6 test run.
+- ClaimEscrow: pages that switch at a set time with a short script, measured on Studio and Bradbury.
