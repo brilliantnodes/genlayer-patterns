@@ -78,44 +78,62 @@ caught   77 'is an event of default' not intent
 caught   78 'constitutes an event of default' not intent
 caught   79 'may remedy' not intent
 caught   80 'to cure' not intent
+MISSED   81 'if it' not intent
+MISSED   82 'only if' not intent
+caught   83 'at the end of the grace period' not intent
+caught   84 conditional clauses ignored
+caught   85 conditional wording dropped instead of intent
+caught   86 'whether' not a condition
+caught   87 'once' not a condition
+caught   88 'unless' not a condition
+caught   89 'where' not a condition
+caught   90 'in case' not a condition
+caught   91 'when due' read as a condition
+caught   92 the line not cut into clauses
+caught   93 earlier dates on the line ignored
+caught   94 earlier full dates ignored
+caught   95 earlier month and year ignored
+caught   96 'failed to remedy' not failure
+caught   97 intent beside failure ignored
+caught   98 relief beside failure ignored
+caught   99 paid beside failure ignored
+caught  100 negation ignored
+MISSED  101 negation look-back crosses digits
+caught  102 negated failure counts as failure
+caught  103 negated 'event of default' kept
+caught  104 longest match off
+caught  105 boilerplate table off
+caught  106 contractions not read
+caught  107 a long page cut instead of refused
+caught  108 delimiters left in the page
+caught  109 source's name anywhere on the page
+caught  110 model's source name not checked
+caught  111 page kind not checked
+caught  112 quote check off
+caught  113 completeness check off
+caught  114 short parts accepted as quotes
+caught  115 relevance ignores the date
+caught  116 relevance ignores the ISIN
+caught  117 blocks not capped
+caught  118 blocks run past the next ISIN line
+caught  119 unclassed notice allowed
+caught  120 mixed block allowed
+caught  121 failure beside a paid block
+caught  122 too many notices allowed
+caught  123 isin case kept
+caught  124 zero-width characters kept
+caught  125 ordinals not read
+caught  126 date boundaries off
+caught  127 pages against each other allowed
+caught  128 a broken page beside a failure
+caught  129 a dropped page lets the other decide
+caught  130 validator ignores the kind
+caught  131 leader's kind not recomputed
+caught  132 leader's page count not checked
+129 of 132 mutants caught: missed 'if it' not intent; 'only if' not intent; negation look-back crosses digits
+
+re-run after three traps were added (tests only added, none changed):
 caught   81 'if it' not intent
 caught   82 'only if' not intent
-caught   83 'at the end of the grace period' not intent
-caught   84 'failed to remedy' not failure
-caught   85 intent beside failure ignored
-caught   86 relief beside failure ignored
-caught   87 paid beside failure ignored
-caught   88 negation ignored
-caught   89 negation look-back crosses digits
-caught   90 negated failure counts as failure
-caught   91 negated 'event of default' kept
-caught   92 longest match off
-caught   93 boilerplate table off
-caught   94 contractions not read
-caught   95 a long page cut instead of refused
-caught   96 delimiters left in the page
-caught   97 source's name anywhere on the page
-caught   98 model's source name not checked
-caught   99 page kind not checked
-caught  100 quote check off
-caught  101 completeness check off
-caught  102 short parts accepted as quotes
-caught  103 relevance ignores the date
-caught  104 relevance ignores the ISIN
-caught  105 blocks not capped
-caught  106 blocks run past the next ISIN line
-caught  107 unclassed notice allowed
-caught  108 mixed block allowed
-caught  109 failure beside a paid block
-caught  110 too many notices allowed
-caught  111 isin case kept
-caught  112 zero-width characters kept
-caught  113 ordinals not read
-caught  114 date boundaries off
-caught  115 pages against each other allowed
-caught  116 a broken page beside a failure
-caught  117 a dropped page lets the other decide
-caught  118 validator ignores the kind
-caught  119 leader's kind not recomputed
-caught  120 leader's page count not checked
-120 of 120 mutants caught
+caught  101 negation look-back crosses digits
+132 of 132 mutants caught

@@ -44,6 +44,7 @@ TRAPS = [
      "A further announcement will be made in due course. Nothing in this notice constitutes a waiver of any rights; the Trustee acts without prejudice.", "FAILURE"),
     # 'ISIN No.' is not a negation: the look-back stops at a word with digits
     ("Notes (ISIN No. QZCALDRB2906) failed to pay the interest due 15 March 2027; grace period expired", "FAILURE"),
+    ("Notes ISIN No QZCALDRB2906 failed to pay the interest due 15 March 2027; grace period expired", "FAILURE"),  # no clause cut after 'No'
     # failure and grace-over wording without the coupon date on that line: the line does not say which coupon
     ("The Issuer failed to pay the interest and the grace period has expired.", "MISSED"),
     # missed on the due date only: the grace period runs, nothing is decided
@@ -84,6 +85,9 @@ TRAPS = [
     ("In case the interest due 15 March 2027 was not paid within the grace period, holders should contact the Trustee.", "INTENT"),
     ("The interest due 15 March 2027 was not paid; until the grace period has expired no Event of Default occurs.", "INTENT"),
     ("The interest due 15 March 2027 was not paid. Whenever a grace period has expired, the Trustee publishes a notice.", "INTENT"),
+    # intent phrases still count in a clause with no failure or grace-over wording
+    ("The Issuer did not pay the interest due 15 March 2027. Holders will be told if it pays later.", "INTENT"),
+    ("The interest due 15 March 2027 was not paid. Holders may claim only if they hold the Notes.", "INTENT"),
     # a clause without a condition still counts, and 'when due' is a fact, not a condition
     ("The Issuer failed to pay the interest due 15 March 2027 and the grace period has expired. Holders asking whether to claim may write to the Trustee.", "FAILURE"),
     ("The Issuer failed to pay the interest due on 15 March 2027 when due. The grace period has expired.", "FAILURE"),
