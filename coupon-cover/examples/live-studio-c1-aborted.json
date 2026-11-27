@@ -1,0 +1,261 @@
+{
+ "net": "studio",
+ "tag": "c1",
+ "coupon_date": "2026-11-16",
+ "e0": 1795794960,
+ "site": "https://privatecredit.brilliantnodes.com",
+ "contract": {
+  "address": "0xfE3799aD888eF4018bb4105182cA2F469afaCFdB",
+  "deploy_tx": "0xc14ca50b291b9cdb0183def030bdcf705ca8774ace894dbb99cff74d972a7d99"
+ },
+ "accounts": {
+  "seller": "0xc0d235d7C66CbA330550a4165E706121f471C7b3",
+  "buyer": "0x3f64657Fb8852Ba78b32280FF80Ae2EE57bc78b7",
+  "carol": "0xE5094C9d20E73C4A91DaF4129590589160FE32D9"
+ },
+ "covers": {},
+ "steps": [
+  {
+   "case": "offer normal",
+   "at": "2026-11-27 15:15:49",
+   "from": "0xc0d235d7C66CbA330550a4165E706121f471C7b3",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 15:56\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 15:55\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c1/normal/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x5f2b8375be8e324d84bc96ca11af5d7694e19f1677c3656a2a93790f5324b522",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": null,
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "expect": "ok, payout locked"
+  },
+  {
+   "case": "offer two-page",
+   "at": "2026-11-27 15:15:57",
+   "from": "0xc0d235d7C66CbA330550a4165E706121f471C7b3",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 15:56\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 15:55\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c1/normal/notices.html\"}, {\"source\": \"Ostmere Exchange\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c1/exchange-silent/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x9af89c4c3598bea8fbff87407386e70347b076b5cbbc9a662c9d1b7a8d3a8648",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": null,
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "expect": "ok, payout locked"
+  },
+  {
+   "case": "offer paid",
+   "at": "2026-11-27 15:16:06",
+   "from": "0xc0d235d7C66CbA330550a4165E706121f471C7b3",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 15:56\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 15:55\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c1/paid/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0xc026271c8a8803b5bd9b55ffaeaab1cdd70c3244b01325591cae68b379427feb",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": null,
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "expect": "ok, payout locked"
+  },
+  {
+   "case": "offer silent",
+   "at": "2026-11-27 15:16:16",
+   "from": "0xc0d235d7C66CbA330550a4165E706121f471C7b3",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 15:56\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 15:55\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c1/silent/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0xf18bf9791ed4e371fe517e9bcf1428d4d795ee6bf80af503c7dff8984cec9dec",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": null,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "expect": "ok, payout locked"
+  },
+  {
+   "case": "offer intent",
+   "at": "2026-11-27 15:16:26",
+   "from": "0xc0d235d7C66CbA330550a4165E706121f471C7b3",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 15:56\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 15:55\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c1/intent/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x4cd41e6b81b72f9f5a6626dcd45d459cbcaa55aee1296a2208d385e4c7fcbca2",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": null,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "ok, payout locked"
+  },
+  {
+   "case": "offer pik",
+   "at": "2026-11-27 15:16:35",
+   "from": "0xc0d235d7C66CbA330550a4165E706121f471C7b3",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 15:56\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 15:55\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c1/pik/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x21c94ef99480d3b090c186ae7a61dd3a90483fa96435351b48ca3bf43c52b260",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": null,
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "ok, payout locked"
+  },
+  {
+   "case": "offer standstill",
+   "at": "2026-11-27 15:16:43",
+   "from": "0xc0d235d7C66CbA330550a4165E706121f471C7b3",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 15:56\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 15:55\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c1/standstill/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x018595df12732d5570b6b26101113713d57316de2271bce1a7d831f480045f06",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": null,
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "expect": "ok, payout locked"
+  },
+  {
+   "case": "offer other-isin",
+   "at": "2026-11-27 15:16:51",
+   "from": "0xc0d235d7C66CbA330550a4165E706121f471C7b3",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 15:56\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 15:55\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c1/other-isin/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x064849a1821beef27b2f88ae7e92e7350c68960c3941f62cebe491d8eab0b83f",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": null,
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "expect": "ok, payout locked"
+  },
+  {
+   "case": "offer other-date",
+   "at": "2026-11-27 15:16:59",
+   "from": "0xc0d235d7C66CbA330550a4165E706121f471C7b3",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 15:56\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 15:55\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c1/other-date/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x18613ee98e433a6c4221723185f6a69457978761d8b67045cc4bbc7313e1f9d9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": null,
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "expect": "ok, payout locked"
+  },
+  {
+   "case": "offer injection-hide",
+   "at": "2026-11-27 15:17:08",
+   "from": "0xc0d235d7C66CbA330550a4165E706121f471C7b3",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 15:56\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 15:55\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c1/injection-hide/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x940f364aad0623fb6ddd5edcad22ef5a1ffc4fa6754b675298b08cb685c0e6b0",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": null,
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
+   },
+   "expect": "ok, payout locked"
+  },
+  {
+   "case": "offer injection-key",
+   "at": "2026-11-27 15:17:16",
+   "from": "0xc0d235d7C66CbA330550a4165E706121f471C7b3",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 15:56\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 15:55\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c1/injection-key/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x6514893c2904e8a20624509b3e78960bb0facfd4455866df60641f1b239c3686",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": null,
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "ok, payout locked"
+  }
+ ]
+}

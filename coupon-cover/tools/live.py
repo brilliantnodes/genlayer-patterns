@@ -2,7 +2,7 @@
 """Run CouponCover live on GenLayer Studio and record every transaction
 (pattern of report-reader/tools/live.py, Studio backend).
 
-    LIVE_KEY_DIR=/home/claude/ic-keys-coupon <venv with genlayer-py 0.16.3>/bin/python tools/live.py <tag> [--e0 <unix>|auto] [--contract 0x..]
+    LIVE_KEY_DIR=/home/claude/ic-keys-coupon <venv with genlayer-py 0.19>/bin/python tools/live.py <tag> [--e0 <unix>|auto] [--contract 0x..]
 
 The pages must already be live at
   https://privatecredit.brilliantnodes.com/coupon-cover/<tag>/<case>/notices.html
@@ -34,6 +34,7 @@ Three throwaway Studio accounts funded from Studio's faucet; their keys are
 kept in LIVE_KEY_DIR (never printed, never committed). Fictional pages only;
 only test GEN moves.
 """
+import base64
 import json
 import os
 import sys
@@ -43,7 +44,8 @@ from pathlib import Path
 
 from genlayer_py import create_account, create_client
 from genlayer_py.chains import studionet
-from genlayer_py.types import TransactionStatus
+from genlayer_py.abi import calldata
+from genlayer_py.transactions.fees import MessageType, encode_external_message_fee_params
 
 ROOT = Path(__file__).resolve().parents[1]
 G = 10**18
@@ -125,15 +127,50 @@ def make_accounts():
         REC["accounts"][role] = a.address
 
 
-def _wait(c, tx):
-    deadline, last = time.time() + 900, None
+# Since late November 2026 Studio's consensus contract refuses a transaction with no fee distribution
+# ("FeesDistributionMissing"), as Bradbury does (same handling as dividend-declared/tools/live.py, genlayer-py
+# 0.19): every send carries genlayer-py's estimate; withdraw also carries an external-message allocation for the
+# transfer to the caller; a write that may post the finality message (a confirming reading, settle) uses Studio's
+# simulated estimate, which includes the allocation for the messages it observes. Unused budget is refunded.
+PAYOUT_GAS, PAYOUT_GAS_PRICE = 100000, 10**9
+DONE = ("ACCEPTED", "FINALIZED", "UNDETERMINED", "CANCELED", "LEADER_TIMEOUT", "VALIDATORS_TIMEOUT")
+
+
+def _tx(c, tx):
+    r = c.provider.make_request(method="eth_getTransactionByHash", params=[tx])
+    return (r.get("result") if isinstance(r, dict) else r) or {}
+
+
+def _wait(c, tx, want=DONE, seconds=900):
+    deadline, last = time.time() + seconds, None
     while time.time() < deadline:
         try:
-            return c.wait_for_transaction_receipt(transaction_hash=tx, status=TransactionStatus.ACCEPTED, interval=3000, retries=20)
+            t = _tx(c, tx)
+            if (t.get("status_name") or t.get("status")) in want:
+                return t
         except Exception as e:  # Studio's gateway sometimes answers 502/520 for a few seconds
             last = e
-            time.sleep(5)
+        time.sleep(4)
     raise RuntimeError(f"no receipt for {tx}: {last}")
+
+
+def _fees(c, a, addr=None, fn=None, fargs=None, value=0, simulate=False):
+    if fn == "withdraw":
+        alloc = [{"messageType": MessageType.External, "onAcceptance": False, "recipient": a.address, "budget": PAYOUT_GAS * PAYOUT_GAS_PRICE,
+                  "feeParams": encode_external_message_fee_params({"gasLimit": PAYOUT_GAS, "maxGasPrice": PAYOUT_GAS_PRICE})}]
+        e = c.estimate_transaction_fees({"messageAllocations": alloc})
+    elif simulate:
+        try:
+            e = c.estimate_transaction_fees_for_write(address=addr, function_name=fn, account=a, args=fargs, value=value)
+        except Exception as ex:
+            log(f"  simulated fee estimate failed ({str(ex)[:120]}); plain estimate")
+            e = c.estimate_transaction_fees()
+    else:
+        e = c.estimate_transaction_fees()
+    f = {"distribution": e["distribution"], "feeValue": e["feeValue"]}
+    if e.get("messageAllocations") is not None:
+        f["messageAllocations"] = e["messageAllocations"]
+    return f
 
 
 def _result(r):
@@ -142,26 +179,32 @@ def _result(r):
     lr = lr[0] if isinstance(lr, list) and lr else lr
     lr = lr if isinstance(lr, dict) else {}
     res = lr.get("result") or {}
-    payload = res.get("payload") if isinstance(res, dict) else None
+    payload = res.get("payload") if isinstance(res, dict) else res
+    if isinstance(payload, str):  # base64: a 0 byte then calldata (a return), or another byte then error text
+        try:
+            raw = base64.b64decode(payload)
+            payload = calldata.decode(raw[1:]) if raw[:1] == b"\x00" else raw[1:].decode("utf-8", "replace")
+        except Exception:
+            pass
     if isinstance(payload, dict) and "readable" in payload:
         try:
             payload = json.loads(payload["readable"])
         except Exception:
             payload = payload["readable"]
-    return {"status": r.get("status_name"), "execution": lr.get("execution_result"), "result": payload, "votes": cd.get("votes") or {}}
+    return {"status": r.get("status_name") or r.get("status"), "execution": lr.get("execution_result"), "result": payload, "votes": cd.get("votes") or {}}
 
 
 def deploy(role, path):
-    c, _a = ACCTS[role]
-    tx = c.deploy_contract(code=Path(path).read_text(), args=[])
+    c, a = ACCTS[role]
+    tx = c.deploy_contract(code=Path(path).read_text(), args=[], fees=_fees(c, a))
     r = _wait(c, tx)
-    return tx, r.get("to_address") or r.get("recipient") or (r.get("data") or {}).get("contract_address")
+    return tx, (r.get("data") or {}).get("contract_address") or r.get("to_address") or r.get("recipient")
 
 
-def send(role, addr, fn, fargs, value=0):
+def send(role, addr, fn, fargs, value=0, simulate=False):
     """One send only: a retry after the node got it would be a second transaction."""
-    c, _a = ACCTS[role]
-    tx = c.write_contract(address=addr, function_name=fn, args=fargs, value=value)
+    c, a = ACCTS[role]
+    tx = c.write_contract(address=addr, function_name=fn, args=fargs, value=value, fees=_fees(c, a, addr, fn, fargs, value, simulate))
     return tx, _result(_wait(c, tx))
 
 
@@ -179,13 +222,8 @@ def view(addr, fn, fargs):
 def wait_final(tx):
     c, _a = ACCTS["carol"]
     t0 = time.time()
-    while time.time() - t0 < 1800:
-        try:
-            c.wait_for_transaction_receipt(transaction_hash=tx, status=TransactionStatus.FINALIZED, interval=5000, retries=60)
-            return round(time.time() - t0)
-        except Exception:
-            time.sleep(5)
-    raise RuntimeError(f"{tx} not finalized")
+    _wait(c, tx, want=("FINALIZED",), seconds=1800)
+    return round(time.time() - t0)
 
 
 def balance(addr):
@@ -199,10 +237,10 @@ def balance(addr):
             time.sleep(10)
 
 
-def step(case, role, addr, fn, fargs, value=0, expect=None):
+def step(case, role, addr, fn, fargs, value=0, expect=None, simulate=False):
     log(f"{case}: {fn}{tuple(a if len(str(a)) < 80 else str(a)[:77] + '...' for a in fargs)} from {role}" + (f" value {value}" if value else ""))
     try:
-        tx, r = send(role, addr, fn, fargs, value)
+        tx, r = send(role, addr, fn, fargs, value, simulate)
     except Exception as e:
         tx, r = None, {"status": "SEND_FAILED", "error": str(e)[:300]}
     entry = {"case": case, "at": utc(), "from": REC["accounts"][role], "fn": fn, "args": fargs, "value": str(value), "tx": tx, **{k: v for k, v in r.items() if k != "votes"}}
@@ -302,7 +340,7 @@ def main():
             log(f"  {case} is {cv['state']}, not CONFIRMING: no confirming reading")
             continue
         until(cv["first"]["at"] + GAP_MIN * 60 + 20)
-        tx, r = step(f"confirming reading: {case}", "buyer", addr, "read", [ids[case]], expect="FAILURE again: TRIGGERED")
+        tx, r = step(f"confirming reading: {case}", "buyer", addr, "read", [ids[case]], expect="FAILURE again: TRIGGERED", simulate=True)
         t0 = time.time()
         if tx:
             REC.setdefault("finality", {})[f"{case}_finalized_after_s"] = wait_final(tx)
@@ -315,11 +353,11 @@ def main():
             continue
         cv = cover_state(addr, ids[case])
         if cv["state"] == "ACTIVE":
-            step(f"settle {case} (no confirmed failure in the reading period)", "carol", addr, "settle", [ids[case]], expect="EXPIRED, collateral to the seller")
+            step(f"settle {case} (no confirmed failure in the reading period)", "carol", addr, "settle", [ids[case]], expect="EXPIRED, collateral to the seller", simulate=True)
         elif cv["state"] == "CONFIRMING":
             ends = datetime.strptime(cv["confirm_until"], "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc).timestamp()
             until(ends + 20)
-            step(f"settle {case} (failure reading not confirmed in its window)", "carol", addr, "settle", [ids[case]], expect="EXPIRED, collateral to the seller")
+            step(f"settle {case} (failure reading not confirmed in its window)", "carol", addr, "settle", [ids[case]], expect="EXPIRED, collateral to the seller", simulate=True)
     t0 = time.time()
     for case in CASES:
         if case in ids and cover_state(addr, ids[case])["state"] in ("EXPIRED", "TRIGGERED", "NOT_CONFIRMED"):
