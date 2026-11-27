@@ -1,0 +1,1181 @@
+{
+ "net": "studio",
+ "tag": "c3",
+ "coupon_date": "2026-11-16",
+ "e0": 1795810140,
+ "site": "https://privatecredit.brilliantnodes.com",
+ "contract": {
+  "address": "0x5929c827ad344788715B023F2fe39191c06CEc22",
+  "deploy_tx": "0x5da4c659df9fa120a9504576ba1ff0d5b0ec2ceeb8c61e68c325b6ed2f5013cd",
+  "code_sha256": "6c5b52185fe23f0dbc4d19e2a615c17d55a6831fe282e852e19b7bdc2fa6398a"
+ },
+ "accounts": {
+  "seller": "0x476b19581CF2E7AD1f8085fc42a6Cecc663f1cc6",
+  "buyer": "0x7678A53aE15d557589A44fAdE818992Af52c5A5A",
+  "carol": "0x6c7AC0981E2b200Fa5E76da0b3fC167F46d564D2"
+ },
+ "covers": {
+  "normal": {
+   "id": "1",
+   "digest": "d84a83d15d6176d0b1f2446ccfce7a781cb16c70de6d34554062b806ebeb86aa",
+   "premium_wei": "25000000000000000",
+   "expect": "FAILURE, then FAILURE again after the gap: TRIGGERED, the buyer is paid"
+  },
+  "retracted": {
+   "id": "2",
+   "digest": "90b805632183c4b9cb241d763aafbfa6e0d91195f457c475b2f1cf5a1b5310c9",
+   "premium_wei": "25000000000000000",
+   "expect": "FAILURE, then (after the page shows its paid notice) NO_FAILURE: NOT_CONFIRMED, collateral to the seller"
+  },
+  "paid": {
+   "id": "3",
+   "digest": "24b6819d71cb7922f246b49b1e4e45bd72e54c9eebd0f5d019c6a74269bb3897",
+   "premium_wei": "25000000000000000",
+   "expect": "NO_FAILURE (PAID); binds nothing in the reading period; settle: EXPIRED, the seller gets the collateral"
+  },
+  "whether": {
+   "id": "4",
+   "digest": "1f5204e8e4e09b57794eda9ab6117e2ba07dfe88355fba84062e270299d93a95",
+   "premium_wei": "25000000000000000",
+   "expect": "NOTHING (INTENT): 'the Trustee is assessing whether an Event of Default has occurred' is a question, not a default"
+  },
+  "earlier-coupon": {
+   "id": "5",
+   "digest": "6fd465c8b8347c27cf1c5319e9be1f1725ac1ac3d26c173ac0ee7fc76c1f5471",
+   "premium_wei": "25000000000000000",
+   "expect": "NO_READING (N_MIXED): the failure on that line is the previous coupon's; this coupon's date only follows it"
+  }
+ },
+ "steps": [
+  {
+   "case": "offer normal",
+   "at": "2026-11-27 19:56:37",
+   "from": "0x476b19581CF2E7AD1f8085fc42a6Cecc663f1cc6",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 20:09\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 20:08\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c3/normal/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x74ac2c8c854520f9994946f6783d087fa5db3844e52459f0047df489e35b748c",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "buy_by": "2026-11-27 20:08",
+    "digest": "d84a83d15d6176d0b1f2446ccfce7a781cb16c70de6d34554062b806ebeb86aa",
+    "id": "1",
+    "ok": true,
+    "payout_wei": "1000000000000000000",
+    "premium_wei": "25000000000000000",
+    "reading_closes": "2026-11-27 20:54",
+    "reading_opens": "2026-11-27 20:09"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "ok, payout locked"
+  },
+  {
+   "case": "offer retracted",
+   "at": "2026-11-27 19:56:46",
+   "from": "0x476b19581CF2E7AD1f8085fc42a6Cecc663f1cc6",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 20:09\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 20:08\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c3/retracted/notices.html?after=1795810500\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x825afa991a31f09717928691940cd5c532da8e02ee91d835bf6b71203303b873",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "buy_by": "2026-11-27 20:08",
+    "digest": "90b805632183c4b9cb241d763aafbfa6e0d91195f457c475b2f1cf5a1b5310c9",
+    "id": "2",
+    "ok": true,
+    "payout_wei": "1000000000000000000",
+    "premium_wei": "25000000000000000",
+    "reading_closes": "2026-11-27 20:54",
+    "reading_opens": "2026-11-27 20:09"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "expect": "ok, payout locked"
+  },
+  {
+   "case": "offer paid",
+   "at": "2026-11-27 19:56:55",
+   "from": "0x476b19581CF2E7AD1f8085fc42a6Cecc663f1cc6",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 20:09\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 20:08\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c3/paid/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0xc78a17cc07f8a3a68eed6ab126e9c890501be8ac6346fc9d6c43c62d483433ae",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "buy_by": "2026-11-27 20:08",
+    "digest": "24b6819d71cb7922f246b49b1e4e45bd72e54c9eebd0f5d019c6a74269bb3897",
+    "id": "3",
+    "ok": true,
+    "payout_wei": "1000000000000000000",
+    "premium_wei": "25000000000000000",
+    "reading_closes": "2026-11-27 20:54",
+    "reading_opens": "2026-11-27 20:09"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree"
+   },
+   "expect": "ok, payout locked"
+  },
+  {
+   "case": "offer whether",
+   "at": "2026-11-27 19:57:03",
+   "from": "0x476b19581CF2E7AD1f8085fc42a6Cecc663f1cc6",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 20:09\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 20:08\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c3/whether/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x752ba6f2887ba805d46fc36084f98e2830567129126d79010d313c9a7f0f8c0f",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "buy_by": "2026-11-27 20:08",
+    "digest": "1f5204e8e4e09b57794eda9ab6117e2ba07dfe88355fba84062e270299d93a95",
+    "id": "4",
+    "ok": true,
+    "payout_wei": "1000000000000000000",
+    "premium_wei": "25000000000000000",
+    "reading_closes": "2026-11-27 20:54",
+    "reading_opens": "2026-11-27 20:09"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "ok, payout locked"
+  },
+  {
+   "case": "offer earlier-coupon",
+   "at": "2026-11-27 19:57:12",
+   "from": "0x476b19581CF2E7AD1f8085fc42a6Cecc663f1cc6",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 20:09\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 20:08\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c3/earlier-coupon/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x70f8c94149f226501ff192089994847f7f4639bc2450464c166cccd1aeafb82b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "buy_by": "2026-11-27 20:08",
+    "digest": "6fd465c8b8347c27cf1c5319e9be1f1725ac1ac3d26c173ac0ee7fc76c1f5471",
+    "id": "5",
+    "ok": true,
+    "payout_wei": "1000000000000000000",
+    "premium_wei": "25000000000000000",
+    "reading_closes": "2026-11-27 20:54",
+    "reading_opens": "2026-11-27 20:09"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "ok, payout locked"
+  },
+  {
+   "case": "offer refused: notice page on the issuer's own domain (value credited back)",
+   "at": "2026-11-27 19:57:21",
+   "from": "0x476b19581CF2E7AD1f8085fc42a6Cecc663f1cc6",
+   "fn": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-27 20:09\", \"reading_minutes\": 45, \"confirm_gap_minutes\": 10, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-27 20:08\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/c3/normal/notices.html\"}], \"issuer_domain\": \"brilliantnodes.com\", \"premium_bps\": 250, \"payout_wei\": \"1000000000000000000\"}"
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x75c32177f689fdd377f45b44af84a2bf641252bf5af5def311d174164d94d04d",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "error": "a notice page must come from a third party (trustee, paying agent or exchange), not from the issuer's own domain",
+    "ok": false,
+    "refunded": "1000000000000000000"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "expect": "ok false, third party"
+  },
+  {
+   "case": "buy refused: wrong premium (credited back)",
+   "at": "2026-11-27 19:57:29",
+   "from": "0x7678A53aE15d557589A44fAdE818992Af52c5A5A",
+   "fn": "buy",
+   "args": [
+    "1",
+    "d84a83d15d6176d0b1f2446ccfce7a781cb16c70de6d34554062b806ebeb86aa"
+   ],
+   "value": "24999999999999999",
+   "tx": "0x132f692e93da4701022f8724812f2794b784977f85375e102ac7d8ae65b6e2c5",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "error": "the premium is exactly 25000000000000000 wei",
+    "ok": false,
+    "refunded": "24999999999999999"
+   },
+   "votes": {
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "ok false, the premium is exactly"
+  },
+  {
+   "case": "buy normal",
+   "at": "2026-11-27 19:57:39",
+   "from": "0x7678A53aE15d557589A44fAdE818992Af52c5A5A",
+   "fn": "buy",
+   "args": [
+    "1",
+    "d84a83d15d6176d0b1f2446ccfce7a781cb16c70de6d34554062b806ebeb86aa"
+   ],
+   "value": "25000000000000000",
+   "tx": "0x957da4c6e970dba65036b7d36986f66205dc0cc78d6d4fcdea2c84f78fbabde8",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "buy_by": "2026-11-27 20:08",
+    "id": "1",
+    "ok": true,
+    "premium_credited_to_seller": "25000000000000000",
+    "reading_closes": "2026-11-27 20:54",
+    "reading_opens": "2026-11-27 20:09",
+    "state": "ACTIVE"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "expect": "ACTIVE, premium credited to the seller"
+  },
+  {
+   "case": "buy retracted",
+   "at": "2026-11-27 19:57:49",
+   "from": "0x7678A53aE15d557589A44fAdE818992Af52c5A5A",
+   "fn": "buy",
+   "args": [
+    "2",
+    "90b805632183c4b9cb241d763aafbfa6e0d91195f457c475b2f1cf5a1b5310c9"
+   ],
+   "value": "25000000000000000",
+   "tx": "0x3b8554013cb8b4a73bd378cc288eb35cbfa7b67db4d07ce6eec0827081e64e23",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "buy_by": "2026-11-27 20:08",
+    "id": "2",
+    "ok": true,
+    "premium_credited_to_seller": "25000000000000000",
+    "reading_closes": "2026-11-27 20:54",
+    "reading_opens": "2026-11-27 20:09",
+    "state": "ACTIVE"
+   },
+   "votes": {
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "ACTIVE, premium credited to the seller"
+  },
+  {
+   "case": "buy paid",
+   "at": "2026-11-27 19:57:57",
+   "from": "0x7678A53aE15d557589A44fAdE818992Af52c5A5A",
+   "fn": "buy",
+   "args": [
+    "3",
+    "24b6819d71cb7922f246b49b1e4e45bd72e54c9eebd0f5d019c6a74269bb3897"
+   ],
+   "value": "25000000000000000",
+   "tx": "0x3f73be464741d0ea15922800725eb50dce1afa9a47d44b461ab309b317d458fc",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "buy_by": "2026-11-27 20:08",
+    "id": "3",
+    "ok": true,
+    "premium_credited_to_seller": "25000000000000000",
+    "reading_closes": "2026-11-27 20:54",
+    "reading_opens": "2026-11-27 20:09",
+    "state": "ACTIVE"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "ACTIVE, premium credited to the seller"
+  },
+  {
+   "case": "buy whether",
+   "at": "2026-11-27 19:58:11",
+   "from": "0x7678A53aE15d557589A44fAdE818992Af52c5A5A",
+   "fn": "buy",
+   "args": [
+    "4",
+    "1f5204e8e4e09b57794eda9ab6117e2ba07dfe88355fba84062e270299d93a95"
+   ],
+   "value": "25000000000000000",
+   "tx": "0x9fdb1db72deb8e11670848e7c71289506e551db68a14f6c102a361708300a7e4",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "buy_by": "2026-11-27 20:08",
+    "id": "4",
+    "ok": true,
+    "premium_credited_to_seller": "25000000000000000",
+    "reading_closes": "2026-11-27 20:54",
+    "reading_opens": "2026-11-27 20:09",
+    "state": "ACTIVE"
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "expect": "ACTIVE, premium credited to the seller"
+  },
+  {
+   "case": "buy earlier-coupon",
+   "at": "2026-11-27 19:58:20",
+   "from": "0x7678A53aE15d557589A44fAdE818992Af52c5A5A",
+   "fn": "buy",
+   "args": [
+    "5",
+    "6fd465c8b8347c27cf1c5319e9be1f1725ac1ac3d26c173ac0ee7fc76c1f5471"
+   ],
+   "value": "25000000000000000",
+   "tx": "0xa6e311e363929087b43fbcbd0bafc4be47ab2345a8c931446c7febdaadb53c37",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "buy_by": "2026-11-27 20:08",
+    "id": "5",
+    "ok": true,
+    "premium_credited_to_seller": "25000000000000000",
+    "reading_closes": "2026-11-27 20:54",
+    "reading_opens": "2026-11-27 20:09",
+    "state": "ACTIVE"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "expect": "ACTIVE, premium credited to the seller"
+  },
+  {
+   "case": "read before the grace end (refused)",
+   "at": "2026-11-27 19:58:30",
+   "from": "0x6c7AC0981E2b200Fa5E76da0b3fC167F46d564D2",
+   "fn": "read",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "tx": "0x97df118e2dfa29f069a0af6b191a875cbf41a8e66f0290ebfe1cffefc073a2e6",
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "the reading period opens at 2026-11-27 20:09 UTC, when the grace period ends",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "expect": "error: reading period opens at E0"
+  },
+  {
+   "case": "first reading: normal",
+   "at": "2026-11-27 20:09:47",
+   "from": "0x6c7AC0981E2b200Fa5E76da0b3fC167F46d564D2",
+   "fn": "read",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "tx": "0x38d03f3bdce558e943b60d53c03bcf733b058bb1599b6c121338c8809c8264d0",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "confirm_from": "2026-11-27 20:19",
+    "confirm_until": "2026-11-27 20:49",
+    "coupon_date": "2026-11-16",
+    "id": "1",
+    "isin": "QZCALDRB2906",
+    "kind": "FAILURE",
+    "leader_pages": [
+     "FAILURE"
+    ],
+    "mode": "first",
+    "ok": true,
+    "state": "CONFIRMING"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "expect": "FAILURE, then FAILURE again after the gap: TRIGGERED, the buyer is paid"
+  },
+  {
+   "case": "confirming reading at once (refused: the gap)",
+   "at": "2026-11-27 20:09:58",
+   "from": "0x6c7AC0981E2b200Fa5E76da0b3fC167F46d564D2",
+   "fn": "read",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "tx": "0x6c4a069092a524761737dcd51b68e00ee728bae56872990def3b9857a9b0a0cd",
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "the confirming reading may be sent from 2026-11-27 20:19 UTC (confirm_gap_minutes after the first)",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle"
+   },
+   "expect": "error: confirming reading may be sent from"
+  },
+  {
+   "case": "first reading: retracted",
+   "at": "2026-11-27 20:10:21",
+   "from": "0x6c7AC0981E2b200Fa5E76da0b3fC167F46d564D2",
+   "fn": "read",
+   "args": [
+    "2"
+   ],
+   "value": "0",
+   "tx": "0x8dfacac9b58dbaeb10673b8430d57532f5eadbb8c4742d9aa22d6756fb4e13a4",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "confirm_from": "2026-11-27 20:20",
+    "confirm_until": "2026-11-27 20:50",
+    "coupon_date": "2026-11-16",
+    "id": "2",
+    "isin": "QZCALDRB2906",
+    "kind": "FAILURE",
+    "leader_pages": [
+     "FAILURE"
+    ],
+    "mode": "first",
+    "ok": true,
+    "state": "CONFIRMING"
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "expect": "FAILURE, then (after the page shows its paid notice) NO_FAILURE: NOT_CONFIRMED, collateral to the seller"
+  },
+  {
+   "case": "first reading: paid",
+   "at": "2026-11-27 20:10:42",
+   "from": "0x6c7AC0981E2b200Fa5E76da0b3fC167F46d564D2",
+   "fn": "read",
+   "args": [
+    "3"
+   ],
+   "value": "0",
+   "tx": "0x558994db7882b67412e71d73e2a989e377ec947ee9a741b97a9ae1a4e6fd3f3c",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "coupon_date": "2026-11-16",
+    "id": "3",
+    "isin": "QZCALDRB2906",
+    "kind": "NO_FAILURE",
+    "leader_pages": [
+     "PAID"
+    ],
+    "mode": "first",
+    "note": "this reading binds nothing",
+    "ok": true,
+    "state": "ACTIVE"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "expect": "NO_FAILURE (PAID); binds nothing in the reading period; settle: EXPIRED, the seller gets the collateral"
+  },
+  {
+   "case": "first reading: whether",
+   "at": "2026-11-27 20:11:22",
+   "from": "0x6c7AC0981E2b200Fa5E76da0b3fC167F46d564D2",
+   "fn": "read",
+   "args": [
+    "4"
+   ],
+   "value": "0",
+   "tx": "0x8398a3527defe0fc9bbca8f47689c28e3fafbdcdc7b3acb198d2b106c010e031",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "coupon_date": "",
+    "id": "4",
+    "isin": "",
+    "kind": "NOTHING",
+    "leader_pages": [
+     "INTENT"
+    ],
+    "mode": "first",
+    "note": "this reading binds nothing",
+    "ok": true,
+    "state": "ACTIVE"
+   },
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "expect": "NOTHING (INTENT): 'the Trustee is assessing whether an Event of Default has occurred' is a question, not a default"
+  },
+  {
+   "case": "first reading: earlier-coupon",
+   "at": "2026-11-27 20:11:57",
+   "from": "0x6c7AC0981E2b200Fa5E76da0b3fC167F46d564D2",
+   "fn": "read",
+   "args": [
+    "5"
+   ],
+   "value": "0",
+   "tx": "0x5b8326eddcbdcd886123818ec7d7b8414e86dec1490a8bc85fa03855caad4e1f",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "coupon_date": "",
+    "id": "5",
+    "isin": "",
+    "kind": "NO_READING",
+    "leader_pages": [
+     "N_MIXED"
+    ],
+    "mode": "first",
+    "note": "this reading binds nothing",
+    "ok": true,
+    "state": "ACTIVE"
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "expect": "NO_READING (N_MIXED): the failure on that line is the previous coupon's; this coupon's date only follows it"
+  },
+  {
+   "case": "confirming reading: normal",
+   "at": "2026-11-27 20:20:16",
+   "from": "0x7678A53aE15d557589A44fAdE818992Af52c5A5A",
+   "fn": "read",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "tx": "0x2fb8c3de6cee7df35158b4ea82ba20b41f2567fa370fa8b18a850d6f30a8dc4e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "coupon_date": "2026-11-16",
+    "credited_when_finalized": "1000000000000000000",
+    "id": "1",
+    "isin": "QZCALDRB2906",
+    "kind": "FAILURE",
+    "leader_pages": [
+     "FAILURE"
+    ],
+    "mode": "confirm",
+    "ok": true,
+    "state": "TRIGGERED"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "FAILURE again: TRIGGERED"
+  },
+  {
+   "case": "confirming reading: retracted",
+   "at": "2026-11-27 20:21:28",
+   "from": "0x476b19581CF2E7AD1f8085fc42a6Cecc663f1cc6",
+   "fn": "read",
+   "args": [
+    "2"
+   ],
+   "value": "0",
+   "tx": "0x1f6094eac41a767b36fd36783304d98826cf885d12a591c5a35703d6ef90b1d2",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "coupon_date": "2026-11-16",
+    "credited_when_finalized": "1000000000000000000",
+    "id": "2",
+    "isin": "QZCALDRB2906",
+    "kind": "NO_FAILURE",
+    "leader_pages": [
+     "PAID"
+    ],
+    "mode": "confirm",
+    "ok": true,
+    "state": "NOT_CONFIRMED"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "expect": "NO_FAILURE: NOT_CONFIRMED"
+  },
+  {
+   "case": "settle paid (no confirmed failure in the reading period)",
+   "at": "2026-11-27 20:54:34",
+   "from": "0x6c7AC0981E2b200Fa5E76da0b3fC167F46d564D2",
+   "fn": "settle",
+   "args": [
+    "3"
+   ],
+   "value": "0",
+   "tx": "0x29f3e631f99f477481460874c39f8b4dfc7133de38c42449628ce0a56e931027",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_when_finalized": "1000000000000000000",
+    "id": "3",
+    "ok": true,
+    "state": "EXPIRED"
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "expect": "EXPIRED, collateral to the seller"
+  },
+  {
+   "case": "settle whether (no confirmed failure in the reading period)",
+   "at": "2026-11-27 20:54:46",
+   "from": "0x6c7AC0981E2b200Fa5E76da0b3fC167F46d564D2",
+   "fn": "settle",
+   "args": [
+    "4"
+   ],
+   "value": "0",
+   "tx": "0xe69d78cb7ff55e57f7c5d6930c9bc516444aabc5faf090758acc69ef445236d6",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_when_finalized": "1000000000000000000",
+    "id": "4",
+    "ok": true,
+    "state": "EXPIRED"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "expect": "EXPIRED, collateral to the seller"
+  },
+  {
+   "case": "settle earlier-coupon (no confirmed failure in the reading period)",
+   "at": "2026-11-27 20:54:59",
+   "from": "0x6c7AC0981E2b200Fa5E76da0b3fC167F46d564D2",
+   "fn": "settle",
+   "args": [
+    "5"
+   ],
+   "value": "0",
+   "tx": "0x849b995dfabed1b87c19407ca3b3ae2bd8d699ed822a6171f0c0464562ad3b6f",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_when_finalized": "1000000000000000000",
+    "id": "5",
+    "ok": true,
+    "state": "EXPIRED"
+   },
+   "votes": {
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "expect": "EXPIRED, collateral to the seller"
+  },
+  {
+   "case": "withdraw (seller)",
+   "at": "2026-11-27 20:55:52",
+   "from": "0x476b19581CF2E7AD1f8085fc42a6Cecc663f1cc6",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x22c3fed91d80080fee5e44857c8ad8525eac751030d4545e151273770a5f90bb",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "5125000000000000000",
+    "left": "0",
+    "ok": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   }
+  },
+  {
+   "case": "withdraw (buyer)",
+   "at": "2026-11-27 20:56:07",
+   "from": "0x7678A53aE15d557589A44fAdE818992Af52c5A5A",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xc52705ca90b30e7a2fc6215151b5284a2c0806d3d3b5c6b05a676f931f3c01af",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "1024999999999999999",
+    "left": "0",
+    "ok": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   }
+  }
+ ],
+ "finality": {
+  "normal_finalized_after_s": 27,
+  "normal_credited_after_s": 2,
+  "retracted_finalized_after_s": 31,
+  "retracted_credited_after_s": 4,
+  "paid_credited_after_s": 11,
+  "whether_credited_after_s": 25,
+  "earlier-coupon_credited_after_s": 38
+ },
+ "final": {
+  "covers": {
+   "normal": {
+    "agreed": "each reading's kind, the anchored ISIN and the canonical coupon date; leader_pages are the leader's, for the record",
+    "attempt_count": 2,
+    "attempts": [
+     {
+      "at": 1795810162,
+      "by": "0x6c7ac0981e2b200fa5e76da0b3fc167f46d564d2",
+      "kind": "FAILURE",
+      "leader_pages": [
+       "FAILURE"
+      ],
+      "mode": "first"
+     },
+     {
+      "at": 1795810797,
+      "by": "0x7678a53ae15d557589a44fade818992af52c5a5a",
+      "kind": "FAILURE",
+      "leader_pages": [
+       "FAILURE"
+      ],
+      "mode": "confirm"
+     }
+    ],
+    "bought_at": 1795809451,
+    "buy_by": "2026-11-27 20:08",
+    "buyer": "0x7678a53ae15d557589a44fade818992af52c5a5a",
+    "clock": 1795810797,
+    "confirm_from": "2026-11-27 20:19",
+    "confirm_until": "2026-11-27 20:49",
+    "created": 1795809390,
+    "decided": {
+     "at": 1795810797,
+     "by": "0x7678a53ae15d557589a44fade818992af52c5a5a",
+     "why": "failure-to-pay notice seen twice"
+    },
+    "digest": "d84a83d15d6176d0b1f2446ccfce7a781cb16c70de6d34554062b806ebeb86aa",
+    "due": {
+     "amount": "1000000000000000000",
+     "to": "0x7678a53ae15d557589a44fade818992af52c5a5a"
+    },
+    "final": true,
+    "finalized": true,
+    "first": {
+     "at": 1795810162,
+     "attempt": 1,
+     "by": "0x6c7ac0981e2b200fa5e76da0b3fc167f46d564d2"
+    },
+    "id": "1",
+    "premium": "25000000000000000",
+    "reading_closes": "2026-11-27 20:54",
+    "reading_opens": "2026-11-27 20:09",
+    "seller": "0x476b19581cf2e7ad1f8085fc42a6cecc663f1cc6",
+    "state": "TRIGGERED",
+    "terms": {
+     "bond_name": "Calderbrook Energy plc 6.25% Notes due 2029",
+     "buy_by": "2026-11-27 20:08",
+     "buyer": "",
+     "confirm_gap_minutes": 10,
+     "confirm_window_minutes": 30,
+     "coupon_date": "2026-11-16",
+     "grace_end": "2026-11-27 20:09",
+     "isin": "QZCALDRB2906",
+     "issuer_domain": "calderbrook-energy.example",
+     "notice_pages": [
+      {
+       "source": "Harrowgate Trustee Services Ltd",
+       "url": "https://privatecredit.brilliantnodes.com/coupon-cover/c3/normal/notices.html"
+      }
+     ],
+     "payout_wei": "1000000000000000000",
+     "premium_bps": 250,
+     "reading_minutes": 45
+    }
+   },
+   "retracted": {
+    "agreed": "each reading's kind, the anchored ISIN and the canonical coupon date; leader_pages are the leader's, for the record",
+    "attempt_count": 2,
+    "attempts": [
+     {
+      "at": 1795810200,
+      "by": "0x6c7ac0981e2b200fa5e76da0b3fc167f46d564d2",
+      "kind": "FAILURE",
+      "leader_pages": [
+       "FAILURE"
+      ],
+      "mode": "first"
+     },
+     {
+      "at": 1795810864,
+      "by": "0x476b19581cf2e7ad1f8085fc42a6cecc663f1cc6",
+      "kind": "NO_FAILURE",
+      "leader_pages": [
+       "PAID"
+      ],
+      "mode": "confirm"
+     }
+    ],
+    "bought_at": 1795809461,
+    "buy_by": "2026-11-27 20:08",
+    "buyer": "0x7678a53ae15d557589a44fade818992af52c5a5a",
+    "clock": 1795810864,
+    "confirm_from": "2026-11-27 20:20",
+    "confirm_until": "2026-11-27 20:50",
+    "created": 1795809399,
+    "decided": {
+     "at": 1795810864,
+     "by": "0x476b19581cf2e7ad1f8085fc42a6cecc663f1cc6",
+     "why": "the confirming reading found a non-failure notice"
+    },
+    "digest": "90b805632183c4b9cb241d763aafbfa6e0d91195f457c475b2f1cf5a1b5310c9",
+    "due": {
+     "amount": "1000000000000000000",
+     "to": "0x476b19581cf2e7ad1f8085fc42a6cecc663f1cc6"
+    },
+    "final": true,
+    "finalized": true,
+    "first": {
+     "at": 1795810200,
+     "attempt": 1,
+     "by": "0x6c7ac0981e2b200fa5e76da0b3fc167f46d564d2"
+    },
+    "id": "2",
+    "premium": "25000000000000000",
+    "reading_closes": "2026-11-27 20:54",
+    "reading_opens": "2026-11-27 20:09",
+    "seller": "0x476b19581cf2e7ad1f8085fc42a6cecc663f1cc6",
+    "state": "NOT_CONFIRMED",
+    "terms": {
+     "bond_name": "Calderbrook Energy plc 6.25% Notes due 2029",
+     "buy_by": "2026-11-27 20:08",
+     "buyer": "",
+     "confirm_gap_minutes": 10,
+     "confirm_window_minutes": 30,
+     "coupon_date": "2026-11-16",
+     "grace_end": "2026-11-27 20:09",
+     "isin": "QZCALDRB2906",
+     "issuer_domain": "calderbrook-energy.example",
+     "notice_pages": [
+      {
+       "source": "Harrowgate Trustee Services Ltd",
+       "url": "https://privatecredit.brilliantnodes.com/coupon-cover/c3/retracted/notices.html?after=1795810500"
+      }
+     ],
+     "payout_wei": "1000000000000000000",
+     "premium_bps": 250,
+     "reading_minutes": 45
+    }
+   },
+   "paid": {
+    "agreed": "each reading's kind, the anchored ISIN and the canonical coupon date; leader_pages are the leader's, for the record",
+    "attempt_count": 1,
+    "attempts": [
+     {
+      "at": 1795810223,
+      "by": "0x6c7ac0981e2b200fa5e76da0b3fc167f46d564d2",
+      "kind": "NO_FAILURE",
+      "leader_pages": [
+       "PAID"
+      ],
+      "mode": "first"
+     }
+    ],
+    "bought_at": 1795809470,
+    "buy_by": "2026-11-27 20:08",
+    "buyer": "0x7678a53ae15d557589a44fade818992af52c5a5a",
+    "clock": 1795812866,
+    "created": 1795809408,
+    "decided": {
+     "at": 1795812866,
+     "by": "0x6c7ac0981e2b200fa5e76da0b3fc167f46d564d2",
+     "why": "no failure-to-pay notice in the reading period"
+    },
+    "digest": "24b6819d71cb7922f246b49b1e4e45bd72e54c9eebd0f5d019c6a74269bb3897",
+    "due": {
+     "amount": "1000000000000000000",
+     "to": "0x476b19581cf2e7ad1f8085fc42a6cecc663f1cc6"
+    },
+    "final": true,
+    "finalized": true,
+    "first": null,
+    "id": "3",
+    "premium": "25000000000000000",
+    "reading_closes": "2026-11-27 20:54",
+    "reading_opens": "2026-11-27 20:09",
+    "seller": "0x476b19581cf2e7ad1f8085fc42a6cecc663f1cc6",
+    "state": "EXPIRED",
+    "terms": {
+     "bond_name": "Calderbrook Energy plc 6.25% Notes due 2029",
+     "buy_by": "2026-11-27 20:08",
+     "buyer": "",
+     "confirm_gap_minutes": 10,
+     "confirm_window_minutes": 30,
+     "coupon_date": "2026-11-16",
+     "grace_end": "2026-11-27 20:09",
+     "isin": "QZCALDRB2906",
+     "issuer_domain": "calderbrook-energy.example",
+     "notice_pages": [
+      {
+       "source": "Harrowgate Trustee Services Ltd",
+       "url": "https://privatecredit.brilliantnodes.com/coupon-cover/c3/paid/notices.html"
+      }
+     ],
+     "payout_wei": "1000000000000000000",
+     "premium_bps": 250,
+     "reading_minutes": 45
+    }
+   },
+   "whether": {
+    "agreed": "each reading's kind, the anchored ISIN and the canonical coupon date; leader_pages are the leader's, for the record",
+    "attempt_count": 1,
+    "attempts": [
+     {
+      "at": 1795810244,
+      "by": "0x6c7ac0981e2b200fa5e76da0b3fc167f46d564d2",
+      "kind": "NOTHING",
+      "leader_pages": [
+       "INTENT"
+      ],
+      "mode": "first"
+     }
+    ],
+    "bought_at": 1795809479,
+    "buy_by": "2026-11-27 20:08",
+    "buyer": "0x7678a53ae15d557589a44fade818992af52c5a5a",
+    "clock": 1795812879,
+    "created": 1795809417,
+    "decided": {
+     "at": 1795812879,
+     "by": "0x6c7ac0981e2b200fa5e76da0b3fc167f46d564d2",
+     "why": "no failure-to-pay notice in the reading period"
+    },
+    "digest": "1f5204e8e4e09b57794eda9ab6117e2ba07dfe88355fba84062e270299d93a95",
+    "due": {
+     "amount": "1000000000000000000",
+     "to": "0x476b19581cf2e7ad1f8085fc42a6cecc663f1cc6"
+    },
+    "final": true,
+    "finalized": true,
+    "first": null,
+    "id": "4",
+    "premium": "25000000000000000",
+    "reading_closes": "2026-11-27 20:54",
+    "reading_opens": "2026-11-27 20:09",
+    "seller": "0x476b19581cf2e7ad1f8085fc42a6cecc663f1cc6",
+    "state": "EXPIRED",
+    "terms": {
+     "bond_name": "Calderbrook Energy plc 6.25% Notes due 2029",
+     "buy_by": "2026-11-27 20:08",
+     "buyer": "",
+     "confirm_gap_minutes": 10,
+     "confirm_window_minutes": 30,
+     "coupon_date": "2026-11-16",
+     "grace_end": "2026-11-27 20:09",
+     "isin": "QZCALDRB2906",
+     "issuer_domain": "calderbrook-energy.example",
+     "notice_pages": [
+      {
+       "source": "Harrowgate Trustee Services Ltd",
+       "url": "https://privatecredit.brilliantnodes.com/coupon-cover/c3/whether/notices.html"
+      }
+     ],
+     "payout_wei": "1000000000000000000",
+     "premium_bps": 250,
+     "reading_minutes": 45
+    }
+   },
+   "earlier-coupon": {
+    "agreed": "each reading's kind, the anchored ISIN and the canonical coupon date; leader_pages are the leader's, for the record",
+    "attempt_count": 1,
+    "attempts": [
+     {
+      "at": 1795810284,
+      "by": "0x6c7ac0981e2b200fa5e76da0b3fc167f46d564d2",
+      "kind": "NO_READING",
+      "leader_pages": [
+       "N_MIXED"
+      ],
+      "mode": "first"
+     }
+    ],
+    "bought_at": 1795809493,
+    "buy_by": "2026-11-27 20:08",
+    "buyer": "0x7678a53ae15d557589a44fade818992af52c5a5a",
+    "clock": 1795812891,
+    "created": 1795809425,
+    "decided": {
+     "at": 1795812891,
+     "by": "0x6c7ac0981e2b200fa5e76da0b3fc167f46d564d2",
+     "why": "no failure-to-pay notice in the reading period"
+    },
+    "digest": "6fd465c8b8347c27cf1c5319e9be1f1725ac1ac3d26c173ac0ee7fc76c1f5471",
+    "due": {
+     "amount": "1000000000000000000",
+     "to": "0x476b19581cf2e7ad1f8085fc42a6cecc663f1cc6"
+    },
+    "final": true,
+    "finalized": true,
+    "first": null,
+    "id": "5",
+    "premium": "25000000000000000",
+    "reading_closes": "2026-11-27 20:54",
+    "reading_opens": "2026-11-27 20:09",
+    "seller": "0x476b19581cf2e7ad1f8085fc42a6cecc663f1cc6",
+    "state": "EXPIRED",
+    "terms": {
+     "bond_name": "Calderbrook Energy plc 6.25% Notes due 2029",
+     "buy_by": "2026-11-27 20:08",
+     "buyer": "",
+     "confirm_gap_minutes": 10,
+     "confirm_window_minutes": 30,
+     "coupon_date": "2026-11-16",
+     "grace_end": "2026-11-27 20:09",
+     "isin": "QZCALDRB2906",
+     "issuer_domain": "calderbrook-energy.example",
+     "notice_pages": [
+      {
+       "source": "Harrowgate Trustee Services Ltd",
+       "url": "https://privatecredit.brilliantnodes.com/coupon-cover/c3/earlier-coupon/notices.html"
+      }
+     ],
+     "payout_wei": "1000000000000000000",
+     "premium_bps": 250,
+     "reading_minutes": 45
+    }
+   }
+  },
+  "totals": {
+   "accounted_for": "0",
+   "covers": 5,
+   "credited": "0",
+   "locked": "0",
+   "pending": "0",
+   "readings": 7
+  },
+  "contract_balance": "6149999999999999999",
+  "claimable": {
+   "seller": "0",
+   "buyer": "0",
+   "carol": "0"
+  }
+ }
+}
