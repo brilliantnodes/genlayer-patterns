@@ -114,7 +114,7 @@ tools/test_v6.sh /path/to/venv-genlayer-test-0.30.0rc2                          
 PYTHONPATH=. /path/to/venv/bin/python tools/mutate.py                           # mutation check
 ```
 
-**Mutation check** ([`tools/mutate.py`](tools/mutate.py)): **98 of 98 deliberate breaks caught** ([`examples/mutation-result.txt`](examples/mutation-result.txt)): the money paths, finality, seen-twice and every time rule, the terms checks, every phrase-table rule (negation, longest match, boilerplate, grace-over wording), the quote, completeness and anchoring checks, page combining and the validators' equivalence check. Each mutant is one change to a temporary copy of the contract; the contract itself is never modified.
+**Mutation check** ([`tools/mutate.py`](tools/mutate.py)): **120 of 120 deliberate breaks caught** ([`examples/mutation-result.txt`](examples/mutation-result.txt)): the money paths, finality, seen-twice and every time rule, the terms checks, every phrase-table rule (negation, longest match, boilerplate, grace-over wording, the line-level failure rule, other due dates, the ISIN-line rule, every new intent phrase), the quote, completeness and anchoring checks, page combining (a dropped page never decides) and the validators' equivalence check. Each mutant is one change to a temporary copy of the contract; the contract itself is never modified.
 
 ## Live results on Studio (27 Nov 2026, run c1)
 

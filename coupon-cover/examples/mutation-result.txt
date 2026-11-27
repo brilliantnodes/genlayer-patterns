@@ -59,41 +59,63 @@ caught   58 private hosts allowed
 caught   59 fragment allowed
 caught   60 seller as named buyer
 caught   61 digest over the raw input
-caught   62 grace-over wording not required
-caught   63 intent beside failure ignored
-caught   64 relief beside failure ignored
-caught   65 paid beside failure ignored
-caught   66 negation ignored
-caught   67 negation look-back crosses digits
-caught   68 negated failure counts as failure
-caught   69 negated 'event of default' kept
-caught   70 longest match off
-caught   71 boilerplate table off
-caught   72 contractions not read
-caught   73 a long page cut instead of refused
-caught   74 delimiters left in the page
-caught   75 source's name anywhere on the page
-caught   76 model's source name not checked
-caught   77 page kind not checked
-caught   78 quote check off
-caught   79 completeness check off
-caught   80 short parts accepted as quotes
-caught   81 relevance ignores the date
-caught   82 relevance ignores the ISIN
-caught   83 blocks not capped
-caught   84 blocks run past the next ISIN line
-caught   85 unclassed notice allowed
-caught   86 mixed block allowed
-caught   87 failure beside a paid block
-caught   88 too many notices allowed
-caught   89 isin case kept
-caught   90 zero-width characters kept
-caught   91 ordinals not read
-caught   92 date boundaries off
-caught   93 pages against each other allowed
-caught   94 a broken page beside a failure
-caught   95 absent pages count as silence
-caught   96 validator ignores the kind
-caught   97 leader's kind not recomputed
-caught   98 leader's page count not checked
-98 of 98 mutants caught
+caught   62 grace-over wording not required on the line
+caught   63 coupon date not required on the line
+caught   64 grace-over wording from another line completes
+caught   65 failure wording from another line completes
+caught   66 another due date on the line ignored
+caught   67 due words narrowed
+caught   68 ISO dates not seen as other dates
+caught   69 dotted dates not seen as other dates
+caught   70 month-first dates not seen as other dates
+caught   71 impossible dates counted
+caught   72 an ISIN line naming two bonds allowed
+caught   73 an over-long ISIN line allowed
+caught   74 failure-after-grace table off
+caught   75 negated failure-after-grace kept
+caught   76 grace-over in the future tense again
+caught   77 'is an event of default' not intent
+caught   78 'constitutes an event of default' not intent
+caught   79 'may remedy' not intent
+caught   80 'to cure' not intent
+caught   81 'if it' not intent
+caught   82 'only if' not intent
+caught   83 'at the end of the grace period' not intent
+caught   84 'failed to remedy' not failure
+caught   85 intent beside failure ignored
+caught   86 relief beside failure ignored
+caught   87 paid beside failure ignored
+caught   88 negation ignored
+caught   89 negation look-back crosses digits
+caught   90 negated failure counts as failure
+caught   91 negated 'event of default' kept
+caught   92 longest match off
+caught   93 boilerplate table off
+caught   94 contractions not read
+caught   95 a long page cut instead of refused
+caught   96 delimiters left in the page
+caught   97 source's name anywhere on the page
+caught   98 model's source name not checked
+caught   99 page kind not checked
+caught  100 quote check off
+caught  101 completeness check off
+caught  102 short parts accepted as quotes
+caught  103 relevance ignores the date
+caught  104 relevance ignores the ISIN
+caught  105 blocks not capped
+caught  106 blocks run past the next ISIN line
+caught  107 unclassed notice allowed
+caught  108 mixed block allowed
+caught  109 failure beside a paid block
+caught  110 too many notices allowed
+caught  111 isin case kept
+caught  112 zero-width characters kept
+caught  113 ordinals not read
+caught  114 date boundaries off
+caught  115 pages against each other allowed
+caught  116 a broken page beside a failure
+caught  117 a dropped page lets the other decide
+caught  118 validator ignores the kind
+caught  119 leader's kind not recomputed
+caught  120 leader's page count not checked
+120 of 120 mutants caught
