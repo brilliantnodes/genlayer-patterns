@@ -1,19 +1,19 @@
 {
  "tag": "s1",
- "e0": 1795946400,
+ "e0": 1795794600,
  "times_utc": {
-  "approve": "2026-11-29 10:30",
-  "record": "2026-11-29 10:32",
-  "payment": "2026-11-29 10:45",
-  "confirm_close": "2026-11-29 11:15",
-  "claim_close": "2026-11-29 11:45"
+  "approve": "2026-11-27 16:20",
+  "record": "2026-11-27 16:22",
+  "payment": "2026-11-27 16:35",
+  "confirm_close": "2026-11-27 17:05",
+  "claim_close": "2026-11-27 17:35"
  },
  "times": {
-  "approve": 1795948200,
-  "record": 1795948320,
-  "payment": 1795949100,
-  "confirm_close": 1795950900,
-  "claim_close": 1795952700
+  "approve": 1795796400,
+  "record": 1795796520,
+  "payment": 1795797300,
+  "confirm_close": 1795799100,
+  "claim_close": 1795800900
  },
  "pages": [
   {
