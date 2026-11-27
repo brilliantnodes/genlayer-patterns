@@ -1,0 +1,63 @@
+{
+ "accounts": {
+  "alice": "0xd794A8B036DacAB86Ce416B2044A6d262Ef93f9C",
+  "bob": "0xF379eE330d8d8A478A1B86548BeDe639AAA2c383",
+  "carol": "0x158a1BEE4AD873B085b26AA6B0E9C66B05B50620"
+ },
+ "contract": {
+  "address": "0xFf5B0a7CA0d9d44dB16208Be5de962D25801CC69",
+  "deploy_tx": "0xd1b9615a43b67b5995785cfa9c34c733cabe25e90756835ce705e9d581b7b83a",
+  "holders": [
+   {
+    "address": "0xF379eE330d8d8A478A1B86548BeDe639AAA2c383",
+    "shares": 700
+   },
+   {
+    "address": "0x158a1BEE4AD873B085b26AA6B0E9C66B05B50620",
+    "shares": 300
+   }
+  ]
+ },
+ "steps": [
+  {
+   "case": "history: second reading again (sent by hand from alice)",
+   "sent_at": "2026-11-27 19:49:31",
+   "at": "2026-11-27 19:50:13",
+   "from": "0xd794A8B036DacAB86Ce416B2044A6d262Ef93f9C",
+   "fn": "read",
+   "args": [
+    "5"
+   ],
+   "value": "0",
+   "tx": "0x1458252e210b1b4e984bd34c305617cf194ea9d97ae3d6ab69a92df0c0804450",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "24500000",
+    "attempt": 2,
+    "decided": "PAY_CONFIRMED",
+    "id": "5",
+    "kind": "READ",
+    "ok": true,
+    "phase": "FINAL",
+    "reading": "second",
+    "reason": "",
+    "status": "DECLARED"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "expect": "PAY_CONFIRMED"
+  }
+ ],
+ "finality": {},
+ "note": "history: the script's second reading was CANCELED by Studio (as in s1); one more second reading sent by hand from the issuer's account, before the confirm window closed",
+ "history_state_after": {
+  "phase": "FINAL",
+  "outcome": "PAY_CONFIRMED"
+ }
+}

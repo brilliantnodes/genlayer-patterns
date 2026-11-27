@@ -166,10 +166,19 @@ def _fees(c, a, addr=None, fn=None, fargs=None, value=0, simulate=False):
                   "feeParams": encode_external_message_fee_params({"gasLimit": PAYOUT_GAS, "maxGasPrice": PAYOUT_GAS_PRICE})}]
         e = c.estimate_transaction_fees({"messageAllocations": alloc})
     elif simulate:
-        try:
-            e = c.estimate_transaction_fees_for_write(address=addr, function_name=fn, account=a, args=fargs, value=value)
-        except Exception as ex:
-            log(f"  simulated fee estimate failed ({str(ex)[:120]}); plain estimate")
+        # Studio's simulation sometimes fails ('GenVM internal error'); without it a reading that posts the
+        # finality message carries no allocation for it, and Studio cancels the transaction (runs s1 and s2,
+        # history page). So it is tried again before the plain estimate.
+        e = None
+        for i in range(4):
+            try:
+                e = c.estimate_transaction_fees_for_write(address=addr, function_name=fn, account=a, args=fargs, value=value)
+                break
+            except Exception as ex:
+                log(f"  simulated fee estimate failed ({str(ex)[:120]}), try {i + 1} of 4")
+                time.sleep(10)
+        if e is None:
+            log("  plain estimate: a message this write posts may be refused")
             e = c.estimate_transaction_fees()
     else:
         e = c.estimate_transaction_fees()
@@ -208,10 +217,28 @@ def deploy(role, path, cargs):
     return tx, (r.get("data") or {}).get("contract_address") or r.get("to_address") or r.get("recipient")
 
 
+def _limited(e) -> bool:
+    m = str(e).lower()
+    return "429" in m or "rate limit" in m or "too many requests" in m
+
+
+def _backoff(call, what):
+    """Retry only when Studio refused the request for its rate limit: a refused request was not taken."""
+    for i in range(8):
+        try:
+            return call()
+        except Exception as e:
+            if not _limited(e) or i == 7:
+                raise
+            log(f"  rate limited on {what}; waiting {15 * (i + 1)} s")
+            time.sleep(15 * (i + 1))
+
+
 def send(role, addr, fn, fargs, value=0, simulate=False):
-    """One send only: a retry after the node got it would be a second transaction."""
+    """One send only: a retry after the node got it would be a second transaction (rate-limit refusals excepted)."""
     c, a = ACCTS[role]
-    tx = c.write_contract(address=addr, function_name=fn, args=fargs, value=value, fees=_fees(c, a, addr, fn, fargs, value, simulate))
+    fees = _backoff(lambda: _fees(c, a, addr, fn, fargs, value, simulate), "fee estimate")
+    tx = _backoff(lambda: c.write_contract(address=addr, function_name=fn, args=fargs, value=value, fees=fees), fn)
     return tx, _result(_wait(c, tx))
 
 

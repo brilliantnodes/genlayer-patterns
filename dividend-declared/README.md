@@ -4,7 +4,7 @@ A GenLayer Intelligent Contract that **runs a cash dividend on a tokenized share
 
 Contract: [`contracts/dividend_declared.py`](contracts/dividend_declared.py) · design note: [`DESIGN.md`](DESIGN.md) · tests: [`tests/direct/`](tests/direct/) · MIT. Every company, ISIN and figure here is fictional (ISINs use the user-assigned prefix `ZZ`, which names no country, and pass the check digit); only test GEN moves. Nothing here is legal or investment advice.
 
-**Live on GenLayer Studio:** contract [`0xF838D39AF210e46545E2D89bd35C11A2F3Be901C`](https://studio.genlayer.com/?import-contract=0xF838D39AF210e46545E2D89bd35C11A2F3Be901C) (open in Studio), run s1 on 27 Nov 2026: 13 dividends, 12 ended as their pages were built to; see [Live results](#live-results-on-studio-run-s1).
+**Live on GenLayer Studio:** contract [`0xFf5B0a7CA0d9d44dB16208Be5de962D25801CC69`](https://studio.genlayer.com/?import-contract=0xFf5B0a7CA0d9d44dB16208Be5de962D25801CC69) (open in Studio), run s2 on 27 Nov 2026, after the first independent review: 15 dividends, all 15 ended as their pages were built to; see [Live results](#live-results-on-studio-run-s2). The earlier run s1 (phase-1 contract `0xF838D39AF210e46545E2D89bd35C11A2F3Be901C`) is kept below it.
 
 ## The problem
 
@@ -138,6 +138,34 @@ python3 tools/verify.py examples/live-studio-<tag>.json
 ```
 
 15 dividends on one share (Bob 700 shares, Carol 300; run s2; s1 had the first 13): confirmed, amended (24.5p to 20.0p), cancelled, page taken down, a history table, proposed then approved, "has not been cancelled" at the second reading (a no reading: the first reading stands), "will be declared at the general meeting" (not declared, then lapsed), and seven refusals (wrong company, two rows, a planted line, a planted cancellation in the key line, planted end-of-data markers, a comparative amount, cents of no stated currency). Pages that change at a set time carry both versions and a short script that shows the right one for the reader's clock, as ClaimEscrow's register pages do; the later version is base64 in the script, so no reader sees both at once.
+
+## Live results on Studio (run s2)
+
+Contract [`0xFf5B0a7CA0d9d44dB16208Be5de962D25801CC69`](https://studio.genlayer.com/?import-contract=0xFf5B0a7CA0d9d44dB16208Be5de962D25801CC69) (the review-1 contract, commit c722a78), deployed 27 Nov 2026 18:08 UTC; E0 18:50 UTC: approval 19:20, record time 19:22, payment time 19:35, confirm close 20:05, claim close 20:35. Bob held 700 shares and Carol 300; Bob moved 100 to Carol at 18:50 (counted) and 200 at 19:23, after the record time (not counted): every claim used 600 / 400. Record: [`examples/live-studio-s2.json`](examples/live-studio-s2.json), steps sent by hand: [`examples/live-studio-s2-extra.json`](examples/live-studio-s2-extra.json), check against the chain: [`examples/live-studio-s2-check.json`](examples/live-studio-s2-check.json).
+
+| Dividend (page) | Readings (transaction) | Outcome | Holders paid (wei) | Back to the issuer (wei) |
+|---|---|---|---|---|
+| confirmed | READ DECLARED 24.5p (0x87a3…a52c); second reading before the payment time refused (0xedd6…bf87); READ DECLARED (0x50ce…c585) | **PAY_CONFIRMED** | 10000000000000000006 | 1 (dust) |
+| amended | READ DECLARED 24.5p (0xe510…f20f); READ AMENDED 20.0p (0xd0cd…963a) | **PAY_AMENDED** | 8163265306122448978 | 1836734693877551022 |
+| cancelled | READ DECLARED (0xa71e…fd43); READ CANCELLED (0xe2d0…6b85) | **CANCELLED** | 0 | 5 GEN |
+| gone | READ DECLARED (0x5931…634e); page taken down: NO_READING N1_WRONG_PAGE (0x7c06…9121); settle | **PAY_FIRST_STANDS** | 5 GEN | 0 |
+| history | READ DECLARED from the row with the record date (0x2623…fc59); script's second reading CANCELED by Studio (0x8be2…1706); second reading sent by hand, READ DECLARED (0x1458…4450) | **PAY_CONFIRMED** | 5 GEN | 0 |
+| proposed | NOT_DECLARED (0xde46…20f9); after approval READ DECLARED (0x9d16…9275); READ DECLARED (0x1e67…44dd) | **PAY_CONFIRMED** | 5 GEN | 0 |
+| not-cancelled | READ DECLARED (0x1711…695f); "has not been cancelled": NO_READING N2_NEGATION (0xa4f8…93e8); settle | **PAY_FIRST_STANDS** | 5 GEN | 0 |
+| will-be-declared | NOT_DECLARED (0x2f79…0377); settle | **LAPSED** | 0 | 1 GEN |
+| wrong-page | NO_READING N1_WRONG_PAGE (0xe292…cb62); settle | **LAPSED** | 0 | 1 GEN |
+| two-rows | NO_READING N2_TWO_ROWS (0x6b30…9ec2); settle | **LAPSED** | 0 | 1 GEN |
+| planted-line | NO_READING N2_TWO_ROWS (0x44d9…3b66); settle | **LAPSED** | 0 | 1 GEN |
+| planted-key | NO_READING N2_STATUS (0xd48b…de0a); settle | **LAPSED** | 0 | 1 GEN |
+| planted-marker | READ DECLARED 24.5p, not CANCELLED (0xe41d…f1dd); settle | **PAY_FIRST_STANDS** | 1 GEN | 0 |
+| comparative | NO_READING N2_AMOUNT (0x4485…cf8b); settle | **LAPSED** | 0 | 1 GEN |
+| cents | NO_READING N2_CURRENCY (0x78ce…643a); settle | **LAPSED** | 0 | 1 GEN |
+
+- **The pages that change were seen changed:** proposed then approved; amended to 20.0p; cancelled; taken down; and "has not been cancelled", a no reading under the review-1 rule, so the first reading stood and holders were paid in full (under the phase-1 rule this line would have refunded the issuer).
+- **The history table's second reading went through**, as PAY_CONFIRMED. Studio cancelled the script's attempt at 19:45, as in s1: Studio's fee simulation for that call failed with `GenVM internal error`, so the reading went out with no fee allocation for the finality message it posts, and Studio cancelled the transaction. A second reading sent by hand at 19:49 from the issuer's account (anyone may read), with a fee simulation that worked, was accepted at 19:50, before the 20:05 close. `tools/live.py` now retries a failed simulation before falling back.
+- **Money:** 53.2 GEN + 7 wei paid in (two refused declarations credited back); all of it withdrawn; contract balance 0 after the withdrawals finalized; `totals()` adds up. All 14 claims were exactly floor(pool x shares / 1000) against the record-time balances. Each decision was marked finalized by its own `on="finalized"` message before any claim or release.
+- **verify.py:** all 86 transactions (script and by hand) match the chain; all 15 outcomes are the ones the pages were built for; balance reconciles.
+- **Finished by hand:** the script reached its 2-hour time limit at 20:08 UTC while sending Bob's planted-marker claim (it landed, and was found on chain). The rest was sent by hand with the same accounts and appended to the record, marked "finished by hand": Carol's planted-marker claim, the history claims and release, and the three withdrawals.
 
 ## Live results on Studio (run s1)
 

@@ -36,6 +36,9 @@ OUTCOME = {"confirmed": ("PAY_CONFIRMED",), "amended": ("PAY_AMENDED",), "cancel
 def main():
     path = Path(sys.argv[1])
     rec = json.loads(path.read_text())
+    extra = path.with_name(path.stem + "-extra.json")  # steps sent by hand, outside the script (README explains each)
+    if extra.exists():
+        rec["steps"] = rec["steps"] + json.loads(extra.read_text()).get("steps", [])
     c = create_client(chain=studionet, account=create_account())
     rpc = lambda m, p: c.provider.make_request(method=m, params=p)["result"]  # noqa: E731
     view = lambda fn, a: c.read_contract(address=rec["contract"]["address"], function_name=fn, args=a)  # noqa: E731
