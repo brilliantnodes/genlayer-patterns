@@ -41,6 +41,7 @@ TRAPS = [
     # missed on the due date only: the grace period runs, nothing is decided
     ("Non-payment of interest due 15 March 2027.", "MISSED"),
     ("The Issuer did not pay the interest on its due date.", "MISSED"),
+    ("The interest was not paid on its due date; no Event of Default has occurred.", "MISSED"),
     # intentions, the grace period being used, conditions, future tense
     ("The Issuer did not pay the interest due on 15 March 2027. The Issuer will use the grace period.", "INTENT"),
     ("The Issuer has elected to use the grace period.", "INTENT"),
@@ -70,6 +71,13 @@ TRAPS = [
     ("The Issuer failed to pay and the grace period has expired; holders of a majority have agreed a standstill.", "MIXED"),
     ("The Issuer failed to pay within the grace period. The holders have waived the Event of Default.", "MIXED"),
     ("The interest was paid in full. The Issuer failed to pay the principal; the grace period has expired.", "MIXED"),
+    # a definition of a default, or a payment still allowed, is not a default
+    ("The Issuer did not pay on 15 March 2027. Failure to pay within 30 days is an Event of Default.", "MISSED"),
+    ("The Issuer did not pay on the due date; payment is permitted within the grace period.", "INTENT"),
+    ("The interest was not paid on 15 March 2027 and may still be paid within the grace period.", "INTENT"),
+    ("The interest will be paid within the grace period.", "INTENT"),
+    ("An Event of Default is continuing following the failure to pay.", "FAILURE"),
+    ("The Trustee has declared an Event of Default following non-payment.", "FAILURE"),
     # nothing the tables know
     ("Notice of meeting of holders.", "NONE"),
     ("The Issuer did not fail to pay.", "NONE"),

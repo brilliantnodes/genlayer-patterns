@@ -138,7 +138,9 @@ GRACE_OVER_WORDS = (  # needed with failure wording: the grace period is over, o
     "grace period has expired", "grace period expired", "grace period has ended", "grace period ended",
     "grace period has elapsed", "grace period elapsed", "grace period has lapsed", "grace period lapsed",
     "grace period has passed", "grace period passed", "expiry of the grace period", "expiration of the grace period",
-    "end of the grace period", "within the grace period", "within the applicable grace period", "event of default",
+    "end of the grace period", "within the grace period", "within the applicable grace period", "event of default has occurred",
+    "event of default occurred", "event of default is continuing", "constitutes an event of default", "constituted an event of default",
+    "declared an event of default",
 )
 PAID_WORDS = (  # an affirmative payment
     "has been paid", "have been paid", "had been paid", "was paid", "were paid", "has paid", "have paid", "had paid",
@@ -159,7 +161,9 @@ INTENT_WORDS = (  # intentions, the grace period still running, conditions: deci
     "not yet", "has until", "have until", "if the issuer", "if the company", "if payment", "if the payment", "if the interest",
     "if the coupon", "if no payment", "should the issuer", "unless the issuer", "unless payment", "unless the payment",
     "would constitute", "will constitute", "may constitute", "could constitute", "would result", "may result", "could result",
-    "would become", "may become", "in the event that", "potential event of default",
+    "would become", "may become", "in the event that", "potential event of default", "payment is permitted", "permitted to pay",
+    "permitted to make", "may still", "may be paid", "may be made", "may pay", "be paid within the grace period",
+    "be made within the grace period",
 )
 RELIEF_WORDS = (  # payment in kind, standstill, forbearance, waiver, deferral, exchange: never a failure in this version
     "payment in kind", "paid in kind", "pay in kind", "pik", "pik interest", "pik election", "capitalised interest",
@@ -453,7 +457,7 @@ def _terms_problem(raw, now: int, seller: str, value: int) -> tuple:
         if p:
             return p, None
         h = _host_of(u)
-        if _domain(h) == _domain(out["issuer_domain"]) or h == out["issuer_domain"] or h.endswith("." + out["issuer_domain"]):
+        if _domain(h) == _domain(out["issuer_domain"]):  # the same registrable domain: the issuer's site or any of its subdomains
             return "a notice page must come from a third party (trustee, paying agent or exchange), not from the issuer's own domain", None
         out["notice_pages"].append({"source": " ".join(np["source"].split()), "url": u})
     urls = [np["url"] for np in out["notice_pages"]]

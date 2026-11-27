@@ -66,7 +66,8 @@ REFUSALS = [
     (bad(grace_end="2027-04-14 24:00"), "UTC time written"),
     (bad(grace_end="2027-04-14 12:00 +04:00"), "UTC time written"),
     (bad(coupon_date="2027-04-15"), "not be before the coupon date"),
-    (bad(grace_end="2027-02-28 12:00", buy_by="2027-02-28 11:00", coupon_date="2027-02-15"), "in the future"),
+    (bad(grace_end="2027-02-28 12:00", buy_by="2027-02-28 11:00", coupon_date="2027-02-15"), "grace_end must be in the future"),
+    (bad(grace_end="2027-03-01 09:00", buy_by="2027-03-01 08:00", coupon_date="2027-02-15"), "grace_end must be in the future"),
     (bad(grace_end="2032-04-14 12:00"), "within five years"),
     (bad(buy_by="2027-04-14 12:00"), "before grace_end"),
     (bad(buy_by="2027-03-01 09:00"), "in the future"),
@@ -223,6 +224,13 @@ def test_refused_buys_credit_the_value_back(env, case, needle):
 def test_the_named_buyer_can_buy_and_a_minute_before_buy_by_is_in_time(env):
     offer(env, terms(buyer=to_hex(env.dave)))
     assert buy(env, who=env.dave, at=BUY_BY - 1)["ok"] is True
+
+
+def test_a_buy_stamped_before_the_offer_is_handled_at_the_offers_time(env):
+    offer(env, at=T0 + 600)
+    assert buy(env, at=T0 + 5)["ok"] is True
+    c = env.c.get_cover("1")
+    assert c["bought_at"] == T0 + 600 and c["clock"] == T0 + 600  # the clock never runs back
 
 
 def test_buy_with_arguments_of_the_wrong_kind_never_loses_money(env):
