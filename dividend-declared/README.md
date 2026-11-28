@@ -4,7 +4,7 @@ A GenLayer Intelligent Contract that **runs a cash dividend on a tokenized share
 
 Contract: [`contracts/dividend_declared.py`](contracts/dividend_declared.py) · design note: [`DESIGN.md`](DESIGN.md) · tests: [`tests/direct/`](tests/direct/) · MIT. Every company, ISIN and figure here is fictional (ISINs use the user-assigned prefix `ZZ`, which names no country, and pass the check digit); only test GEN moves. Nothing here is legal or investment advice.
 
-**Live on GenLayer Studio:** contract [`0xFf5B0a7CA0d9d44dB16208Be5de962D25801CC69`](https://studio.genlayer.com/?import-contract=0xFf5B0a7CA0d9d44dB16208Be5de962D25801CC69) (open in Studio), run s2 on 27 Nov 2026, after the first independent review: 15 dividends, all 15 ended as their pages were built to; see [Live results](#live-results-on-studio-run-s2). The earlier run s1 (phase-1 contract `0xF838D39AF210e46545E2D89bd35C11A2F3Be901C`) is kept below it.
+**Live on GenLayer Studio:** contract [`0x3109aA970B00536FFF9bC73589F3Af8d267b9833`](https://studio.genlayer.com/?import-contract=0x3109aA970B00536FFF9bC73589F3Af8d267b9833) (open in Studio), run s3 on 27 Nov 2026, the current contract after two independent reviews (deployed code byte-identical to [`contracts/dividend_declared.py`](contracts/dividend_declared.py), sha256 `c24e15ba…6ed1`): 5 dividends, all 5 ended as their pages were built to, every step by the script; see [Live results](#live-results-on-studio-run-s3). The earlier runs s2 (review-1 contract `0xFf5B0a7CA0d9d44dB16208Be5de962D25801CC69`, 15 cases) and s1 (phase-1 contract `0xF838D39AF210e46545E2D89bd35C11A2F3Be901C`, 13 cases) are kept below it.
 
 ## The problem
 
@@ -141,6 +141,24 @@ python3 tools/verify.py examples/live-studio-<tag>.json
 ```
 
 15 dividends on one share (Bob 700 shares, Carol 300; run s2; s1 had the first 13): confirmed, amended (24.5p to 20.0p), cancelled, page taken down, a history table, proposed then approved, "has not been cancelled" at the second reading (a no reading: the first reading stands), "will be declared at the general meeting" (not declared, then lapsed), and seven refusals (wrong company, two rows, a planted line, a planted cancellation in the key line, planted end-of-data markers, a comparative amount, cents of no stated currency). Pages that change at a set time carry both versions and a short script that shows the right one for the reader's clock, as ClaimEscrow's register pages do; the later version is base64 in the script, so no reader sees both at once.
+
+## Live results on Studio (run s3)
+
+Contract [`0x3109aA970B00536FFF9bC73589F3Af8d267b9833`](https://studio.genlayer.com/?import-contract=0x3109aA970B00536FFF9bC73589F3Af8d267b9833) (the review-2 contract, commit 1b6b3e8), deployed 27 Nov 2026 20:58 UTC (0x889d…131f); E0 21:30 UTC: record time 22:02, payment time 22:15, confirm close 22:45. Bob held 700 shares and Carol 300; Bob moved 100 to Carol at E0 (counted) and 200 at 22:03, after the record time (not counted): every claim used 600 / 400. Record: [`examples/live-studio-s3.json`](examples/live-studio-s3.json); check against the chain: [`examples/live-studio-s3-check.json`](examples/live-studio-s3-check.json).
+
+| Dividend (page) | Readings (transaction) | Outcome | Holders paid (GEN) | Back to the issuer (GEN) |
+|---|---|---|---|---|
+| confirmed | READ DECLARED 24.5p (0xbbee…b515); second reading before the payment time refused (0xb1fa…387f); READ DECLARED (0xe4fa…f229) | **PAY_CONFIRMED** | 10.000000000000000006 | 0.000000000000000001 (1 wei dust) |
+| cancelled (the s1 wording: "The previously declared final dividend of 24.5p per share (record date …) has been cancelled by the Board and will not be paid.") | READ DECLARED (0xaaa8…7832); READ CANCELLED (0xeb2c…b3b4) | **CANCELLED** | 0 | 5 |
+| history (table rows of other periods; anchored on the record date) | READ DECLARED (0x10fe…e526); READ DECLARED (0x6f08…cb7b) | **PAY_CONFIRMED** | 5 | 0 |
+| not-cancelled ("has not been cancelled" from the payment time) | READ DECLARED (0x6357…3b03); NO_READING N2_NEGATION (0x20d8…a462); settle after the confirm close | **PAY_FIRST_STANDS** | 5 | 0 |
+| other-cancelled ("…will be paid as declared; the special dividend announced in June has been cancelled" from the payment time) | READ DECLARED (0x4a6f…6f64); READ DECLARED (0xe36e…a177) | **PAY_CONFIRMED** | 5 | 0 |
+
+- **All five as designed, every step sent by the script; nothing by hand.** The switching pages were seen switched at the second reading.
+- **The history table's second reading went through on its own**, PAY_CONFIRMED (in s1 and s2 Studio had cancelled it: see below). One fee simulation (other-cancelled) failed once with `GenVM internal error` and its retry worked.
+- **Review-2 rules on the live chain:** the usual cancellation wording was read as CANCELLED; "has not been cancelled" was a no reading and the first reading stood; another dividend's cancellation on the same line did not refund the issuer.
+- **Money:** 30.2 GEN + 7 wei paid in (two refused declarations credited back); all of it withdrawn; contract balance 0 after the withdrawals finalized; `totals()` adds up. All 8 claims exactly floor(pool x shares / 1000) against the record-time balances. Each decision was marked finalized by its own `on="finalized"` message 34 to 198 seconds after it; no claim or release ran before the mark.
+- **verify.py:** all 37 transactions match the chain; all 5 outcomes as built; balance reconciles; the deployed code (read with `gen_getContractCode`) is byte-identical to the repository's contract (sha256 `c24e15badd50925d60f94b06ee9acf8667ff1c2bd86feec77c01a12269cd6ed1`).
 
 ## Live results on Studio (run s2)
 

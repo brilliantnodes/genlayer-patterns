@@ -80,6 +80,13 @@ def main():
             good = int(r["credited"]) == want and int(r["shares"]) == shares
             claims.append({"id": r["id"], "holder": s["from"], "shares": r["shares"], "credited": r["credited"], "expected": str(want), "ok": good})
             ok &= good
+    # the deployed code is the contract in this repository, byte for byte
+    import base64
+    import hashlib
+    code = base64.b64decode(rpc("gen_getContractCode", [rec["contract"]["address"]]))
+    src = (Path(__file__).resolve().parents[1] / "contracts" / "dividend_declared.py").read_bytes()
+    out["code"] = {"deployed_sha256": hashlib.sha256(code).hexdigest(), "repo_sha256": hashlib.sha256(src).hexdigest(), "identical": code == src}
+    ok &= out["code"]["identical"]
     totals = view("totals", [])
     bal = int(rpc("eth_getBalance", [rec["contract"]["address"], "latest"]), 16)
     out.update(dividends=divs, claims=claims, totals=totals, balance=str(bal),
