@@ -1,0 +1,24 @@
+{
+ "tag": "b1",
+ "coupon_date": "2026-11-16",
+ "pages": [
+  {
+   "case": "normal",
+   "file": "pages/b1/normal/notices.html",
+   "serve_at": "https://privatecredit.brilliantnodes.com/coupon-cover/b1/normal/notices.html",
+   "expect": "FAILURE, then FAILURE again after the gap: TRIGGERED, the buyer is paid"
+  },
+  {
+   "case": "whether-condition",
+   "file": "pages/b1/whether-condition/notices.html",
+   "serve_at": "https://privatecredit.brilliantnodes.com/coupon-cover/b1/whether-condition/notices.html",
+   "expect": "NOTHING (INTENT): 'considering whether, under Condition No. 10, an Event of Default has occurred' is one conditional clause; 'No.' does not end it"
+  },
+  {
+   "case": "retracted",
+   "file": "pages/b1/retracted/notices.html",
+   "serve_at": "https://privatecredit.brilliantnodes.com/coupon-cover/b1/retracted/notices.html",
+   "expect": "served with ?after=<unix>: FAILURE before that time; after it a script shows a paid notice instead: NO_FAILURE at confirmation, NOT_CONFIRMED"
+  }
+ ]
+}
