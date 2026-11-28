@@ -11,7 +11,8 @@
 //   BRADBURY_KEY_FILE=... node gl.mjs schema <contract.py>                                 (the node loads the code, nothing sent)
 //   BRADBURY_KEY_FILE=... node gl.mjs fees [internal <address>]                            (the fee deposit a write would carry)
 //   BRADBURY_KEY_FILE=... node gl.mjs tx <hash> | balance <address> | whoami | chain
-//   BRADBURY_KEY_FILE=... node gl.mjs transfer <to> <value wei>                            (plain GEN transfer)
+//   BRADBURY_KEY_FILE=... node gl.mjs transfer <to> <value wei> <gas price wei>            (plain GEN transfer, 21000 gas)
+//   BRADBURY_KEY_FILE=... node gl.mjs gasprice [to]                                         (gas price and a transfer's gas)
 // Prints JSON lines. The key is read from a file and never printed.
 // withdraw(): pass your own address as the only payee: the transaction then carries an external-message fee
 // allocation for the transfer to you. internal: the transaction carries an internal-message allocation for one
@@ -134,8 +135,12 @@ try {
     if (a1 === "internal") res.with_internal_feeValue = (await feesFor([], a2)).feeValue;
     res.with_one_payee_feeValue = (await feesFor([account.address], null)).feeValue;
     out(res);
+  } else if (cmd === "gasprice") {
+    out({ ok: true, result: BigInt(await client.request({ method: "eth_gasPrice" })).toString(),
+      transfer_gas: (await client.estimateGas({ account, to: a1 || account.address, value: 1n })).toString() });
   } else if (cmd === "transfer") {
-    const hash = await client.sendTransaction({ to: a1, value: BigInt(a2) });
+    // a plain transfer with its gas fixed (21000 at the given legacy gas price), so its cost is exact
+    const hash = await client.sendTransaction({ to: a1, value: BigInt(a2), gas: 21000n, gasPrice: BigInt(a3), type: "legacy" });
     console.log(JSON.stringify({ sent: hash }));
     const r = await client.waitForTransactionReceipt({ hash, retries: 60, interval: 5000 }).catch(async () => null);
     out({ ok: true, hash, receipt: r ? { status: r.status ?? r.statusName, blockNumber: r.blockNumber } : null });

@@ -1,0 +1,505 @@
+{
+ "record": "live-bradbury-b1.json",
+ "net": "testnet-bradbury-phase-3",
+ "contract": "0x768e27440B41f3CEd61A257F7d5d2cDa01a271F5",
+ "code": {
+  "build_sha256": "60196aae826ec119534a6335c69e7c75a0da615a91b8a1dac1a24363c1fe70cd",
+  "build_bytes": 18522,
+  "source_sha256": "a288beaca4fb025651c1ea57eef07f021467d3d143b3cc7d7c6c591cea7e1ff0",
+  "source_commit": "61b2b95",
+  "unpacked_equals_plain_build": true,
+  "plain_build_sha256": "faaf928224e490184e23982d814a090e7728e91dee4202b3146a1497b3b653c0",
+  "deployed_code_sha256": "60196aae826ec119534a6335c69e7c75a0da615a91b8a1dac1a24363c1fe70cd",
+  "deployed_code_equals_build": true
+ },
+ "transactions": 19,
+ "all_finalized_and_match": true,
+ "mismatches": [],
+ "covers": {
+  "cancelled": {
+   "state": "WITHDRAWN",
+   "finalized": true,
+   "due_to": "0x0be3c6e20de799f841873bae35031fbe3ac17a6d",
+   "due_wei": "10000000000000000",
+   "readings_on_chain": [],
+   "want": {
+    "state": "WITHDRAWN",
+    "due_to": "seller",
+    "due_wei": "10000000000000000"
+   },
+   "readings_in_record": [],
+   "match": true
+  },
+  "normal": {
+   "state": "TRIGGERED",
+   "finalized": true,
+   "due_to": "0x939120c216346a97b51a0745a057976c0b9409f3",
+   "due_wei": "100000000000000000",
+   "readings_on_chain": [
+    {
+     "kind": "FAILURE",
+     "leader_pages": [
+      "FAILURE"
+     ],
+     "mode": "first",
+     "at": 1795893111
+    },
+    {
+     "kind": "FAILURE",
+     "leader_pages": [
+      "FAILURE"
+     ],
+     "mode": "confirm",
+     "at": 1795894066
+    }
+   ],
+   "want": {
+    "state": "TRIGGERED",
+    "due_to": "buyer",
+    "due_wei": "100000000000000000"
+   },
+   "readings_in_record": [
+    {
+     "kind": "FAILURE",
+     "leader_pages": [
+      "FAILURE"
+     ],
+     "mode": "first",
+     "at": 1795893111
+    },
+    {
+     "kind": "FAILURE",
+     "leader_pages": [
+      "FAILURE"
+     ],
+     "mode": "confirm",
+     "at": 1795894066
+    }
+   ],
+   "match": true
+  },
+  "retracted": {
+   "state": "NOT_CONFIRMED",
+   "finalized": true,
+   "due_to": "0x0be3c6e20de799f841873bae35031fbe3ac17a6d",
+   "due_wei": "100000000000000000",
+   "readings_on_chain": [
+    {
+     "kind": "FAILURE",
+     "leader_pages": [
+      "FAILURE"
+     ],
+     "mode": "first",
+     "at": 1795893044
+    },
+    {
+     "kind": "NO_FAILURE",
+     "leader_pages": [
+      "PAID"
+     ],
+     "mode": "confirm",
+     "at": 1795893995
+    }
+   ],
+   "want": {
+    "state": "NOT_CONFIRMED",
+    "due_to": "seller",
+    "due_wei": "100000000000000000"
+   },
+   "readings_in_record": [
+    {
+     "kind": "FAILURE",
+     "leader_pages": [
+      "FAILURE"
+     ],
+     "mode": "first",
+     "at": 1795893044
+    },
+    {
+     "kind": "NO_FAILURE",
+     "leader_pages": [
+      "PAID"
+     ],
+     "mode": "confirm",
+     "at": 1795893995
+    }
+   ],
+   "match": true
+  },
+  "whether-condition": {
+   "state": "EXPIRED",
+   "finalized": true,
+   "due_to": "0x0be3c6e20de799f841873bae35031fbe3ac17a6d",
+   "due_wei": "100000000000000000",
+   "readings_on_chain": [
+    {
+     "kind": "NOTHING",
+     "leader_pages": [
+      "INTENT"
+     ],
+     "mode": "first",
+     "at": 1795893173
+    }
+   ],
+   "want": {
+    "state": "EXPIRED",
+    "due_to": "seller",
+    "due_wei": "100000000000000000"
+   },
+   "readings_in_record": [
+    {
+     "kind": "NOTHING",
+     "leader_pages": [
+      "INTENT"
+     ],
+     "mode": "first",
+     "at": 1795893173
+    }
+   ],
+   "match": true
+  }
+ },
+ "money": {
+  "totals": {
+   "accounted_for": "0",
+   "covers": 4,
+   "credited": "0",
+   "locked": "0",
+   "pending": "0",
+   "readings": 5
+  },
+  "balance": "0",
+  "zero": true,
+  "reconciles": true
+ },
+ "rows": [
+  {
+   "label": "deploy",
+   "tx": "0x3632260200ce2e51dd4e3e3f04493d62606497de9155c69bc2a825f07b5baf3c",
+   "status": "FINALIZED",
+   "execution": "FINISHED_WITH_RETURN",
+   "deployed_code_sha256": "60196aae826ec119534a6335c69e7c75a0da615a91b8a1dac1a24363c1fe70cd",
+   "deployed_code_equals_build": true,
+   "contract": "0x768e27440B41f3CEd61A257F7d5d2cDa01a271F5",
+   "match": true
+  },
+  {
+   "n": 2,
+   "label": "offer cancelled",
+   "tx": "0x95fa6fc6b6285751a78ca277fcc258de1ff2a62d2c48992c6c4734ddef08fae8",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 3,
+   "label": "cancel cancelled",
+   "tx": "0x3b425ac5da30316adbe6a8e5b4bd4d03634b3d5592bbef927a80da5af70a7961",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 4,
+   "label": "offer normal",
+   "tx": "0x473f82b73f14ad3472b210389c1ac5dba1746c5dc9e4c7ff8bd8447a79f2d5c5",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 5,
+   "label": "offer retracted",
+   "tx": "0x0f33c311a42ce8c4dc5ed418af78e6f0bee6acfeb8a99ce46a862e21ba0606a6",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 6,
+   "label": "offer whether-condition",
+   "tx": "0xc90bd2eb3fcfabb82665533a59abc1c2294e40d377da011c6e7d11c0ad207569",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 7,
+   "label": "buy refused: 1 wei short (credited back)",
+   "tx": "0x43fd8ab3f63d6013146cd1040b4edccfcba162419608f5a42d01b07253694d7d",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 8,
+   "label": "buy normal",
+   "tx": "0xcca49b4ea3a0e6836adbdfe9b44c39754827c2776885d4be3b2f4e87534ab247",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 9,
+   "label": "buy retracted",
+   "tx": "0xe48686efb69e6bff7dcf01bd1ec762893d90a8146df3a870dc582991534f750b",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 10,
+   "label": "buy whether-condition",
+   "tx": "0xe4c77d0e21938c0ce80086da18b560b512c050786a8c24677bdf75078fb12293",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 11,
+   "label": "first reading: retracted",
+   "tx": "0xffb3a42d94dfb12d01f288d8e1a3cb027e58df1ea5e7dc5a05aef94f5df778e3",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "NONDET_DISAGREE",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 12,
+   "label": "first reading: normal",
+   "tx": "0x3a2318ea8735ba52c10794d66ab3017878c318aee3d05aed82db3884d06cc271",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "NONDET_DISAGREE",
+    "NONDET_DISAGREE",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 13,
+   "label": "confirming reading at once (refused: the gap)",
+   "tx": "0x9239a5958f40ccff2cc84ea6ff382c9bcfa103411ded11ac3e891f8173257ba4",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_ERROR",
+   "votes": [
+    "FINISHED_WITH_ERROR",
+    "FINISHED_WITH_ERROR",
+    "FINISHED_WITH_ERROR",
+    "FINISHED_WITH_ERROR",
+    "FINISHED_WITH_ERROR"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 14,
+   "label": "first reading: whether-condition",
+   "tx": "0x7e4c8e7acc4c170399080e3d85ea837e95bff36e4284151677d08789c9f6c1ff",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "TIMEOUT",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 15,
+   "label": "confirming reading: retracted",
+   "tx": "0xbc268fc23a54ca757d9e42694f4233c096d34832cc8ee37a9d6b43bd6bdc9c62",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "NONDET_DISAGREE",
+    "NONDET_DISAGREE"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 16,
+   "label": "confirming reading: normal",
+   "tx": "0xb56960095670a6e08016faed135a8c76693d5d40f776648e644c592a521a4434",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 17,
+   "label": "settle whether-condition",
+   "tx": "0x1f1dc6e4193389aaac5760d76eaa1fbfa40528916d54b6d4480d64afaa229dbb",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "match": true
+  },
+  {
+   "n": 18,
+   "label": "withdraw seller",
+   "tx": "0xca6e3e600e73bf767ee1abe818c1105942d086e4013c67362b623f684fe923e1",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "transfers": [
+    {
+     "to": "0x0be3c6e20de799f841873bae35031fbe3ac17a6d",
+     "wei": "217500000000000000"
+    }
+   ],
+   "match": true
+  },
+  {
+   "n": 19,
+   "label": "withdraw buyer",
+   "tx": "0x2004ea95fe4040bf3128ef61d041bafe013c527670fd5e7ecc2b94a161ac5a34",
+   "status": "FINALIZED",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "votes": [
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN",
+    "FINISHED_WITH_RETURN"
+   ],
+   "call_matches": true,
+   "transfers": [
+    {
+     "to": "0x939120c216346a97b51a0745a057976c0b9409f3",
+     "wei": "102499999999999999"
+    }
+   ],
+   "match": true
+  }
+ ]
+}

@@ -6,7 +6,7 @@ tools/live_v2_bradbury.py (Phase 3 helper, one send per write, views read again 
     cd tools/bradbury3 && npm ci && cd ../..
     LIVE_KEY_DIR=<key folder> python tools/live_bradbury.py b1 --plan        # timeline and funding; sends nothing
     LIVE_KEY_DIR=<key folder> python tools/live_bradbury.py b1               # the run
-    LIVE_KEY_DIR=<key folder> python tools/live_bradbury.py b1 --return-to 0x...   # after the run: GEN back, 0.005 left
+    LIVE_KEY_DIR=<key folder> python tools/live_bradbury.py b1 --return-to 0x...   # after the run: GEN back, only the transfer's gas kept
 
 Three wallets whose keys are files in LIVE_KEY_DIR (seller.key, buyer.key, carol.key), never printed and
 never committed; they are funded by hand before the run. Pages (tools/make_pages.py b1 ...) must be live at
@@ -163,8 +163,12 @@ class Bradbury:
         d = self.node("carol", "fees", "internal", "0x" + "11" * 20, timeout=180)
         return {"plain": int(d["plain_feeValue"]), "internal": int(d["with_internal_feeValue"]), "payee": int(d["with_one_payee_feeValue"])}
 
-    def transfer(self, role, to, amount):
-        return self.node(role, "transfer", to, str(amount), timeout=600)
+    def gas_price(self, role, to):
+        d = self.node(role, "gasprice", to, timeout=120)
+        return int(d["result"]), int(d["transfer_gas"])
+
+    def transfer(self, role, to, amount, gas_price):
+        return self.node(role, "transfer", to, str(amount), str(gas_price), timeout=600)
 
 
 # ------------------------------------------------------------------ the run
@@ -578,20 +582,24 @@ def show_plan(chain, accounts, e0, out=print):
 
 
 def return_gen(chain, rec_path, to, out=print):
+    """Send each wallet's GEN back, keeping only the gas of this transfer (21000 gas at the current price,
+    fixed in the transaction, so the wallet ends at 0)."""
     rec = json.loads(Path(rec_path).read_text())
     ret = rec.setdefault("returned", [])
     for role in ROLES:
         a = rec["accounts"][role]
         bal = chain.balance(a)
-        gas_cost = 21000 * 2 * 10**7  # the plain transfer's envelope at up to 0.02 gwei; any rest stays in the wallet
-        amount = bal - KEEP - gas_cost
+        price, gas = chain.gas_price(role, to)
+        if gas != 21000:
+            raise SystemExit(f"a plain transfer is estimated at {gas} gas, not 21000: stopped, nothing sent")
+        amount = bal - gas * price
         if amount <= 0:
             out(f"{role}: {bal} wei, nothing to return")
             continue
-        d = chain.transfer(role, to, amount)
-        after = chain.balance(a)
-        row = {"role": role, "from": a, "to": to, "wei": str(amount), "tx": d.get("hash"), "ok": bool(d.get("ok")), "receipt": d.get("receipt"),
-               "balance_before": str(bal), "balance_after": str(after), "at": utc()}
+        d = chain.transfer(role, to, amount, price)
+        chain_after = chain.balance(a)
+        row = {"role": role, "from": a, "to": to, "wei": str(amount), "gas": gas, "gas_price_wei": str(price), "tx": d.get("hash"), "ok": bool(d.get("ok")),
+               "receipt": d.get("receipt"), "balance_before": str(bal), "balance_after": str(chain_after), "at": utc()}
         ret.append(row)
         Path(rec_path).write_text(json.dumps(rec, indent=1, default=str) + "\n")
         out(json.dumps(row))

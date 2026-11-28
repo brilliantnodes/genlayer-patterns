@@ -1,0 +1,1899 @@
+{
+ "net": "testnet-bradbury-phase-3",
+ "chain_id": 4221,
+ "tag": "b1",
+ "coupon_date": "2026-11-16",
+ "e0": 1795893000,
+ "e0_utc": "2026-11-28 19:10",
+ "retract_at": 1795893720,
+ "retract_at_utc": "2026-11-28 19:22",
+ "site": "https://privatecredit.brilliantnodes.com",
+ "build": "bradbury/build/coupon_cover_packed.py",
+ "build_sha256": "60196aae826ec119534a6335c69e7c75a0da615a91b8a1dac1a24363c1fe70cd",
+ "source": "contracts/coupon_cover.py",
+ "source_sha256": "a288beaca4fb025651c1ea57eef07f021467d3d143b3cc7d7c6c591cea7e1ff0",
+ "source_commit": "61b2b95",
+ "payout_wei": "100000000000000000",
+ "premium_bps": 250,
+ "minutes": {
+  "reading": 30,
+  "confirm_gap": 15,
+  "confirm_window": 30,
+  "retract_after_e0": 12
+ },
+ "contract": {
+  "address": "0x768e27440B41f3CEd61A257F7d5d2cDa01a271F5",
+  "deploy_tx": "0x3632260200ce2e51dd4e3e3f04493d62606497de9155c69bc2a825f07b5baf3c"
+ },
+ "accounts": {
+  "seller": "0x0be3C6E20dE799F841873baE35031fbE3aC17A6d",
+  "buyer": "0x939120C216346a97B51a0745A057976C0B9409f3",
+  "carol": "0xE6244596E7d75cda3BfA939D70587482CC149192"
+ },
+ "terms": {
+  "cancelled": {
+   "bond_name": "Calderbrook Energy plc 6.25% Notes due 2029",
+   "isin": "QZCALDRB2906",
+   "coupon_date": "2026-11-16",
+   "grace_end": "2026-11-28 19:10",
+   "reading_minutes": 30,
+   "confirm_gap_minutes": 15,
+   "confirm_window_minutes": 30,
+   "buy_by": "2026-11-28 19:08",
+   "notice_pages": [
+    {
+     "source": "Harrowgate Trustee Services Ltd",
+     "url": "https://privatecredit.brilliantnodes.com/coupon-cover/b1/normal/notices.html"
+    }
+   ],
+   "issuer_domain": "calderbrook-energy.example",
+   "premium_bps": 250,
+   "payout_wei": "10000000000000000"
+  },
+  "normal": {
+   "bond_name": "Calderbrook Energy plc 6.25% Notes due 2029",
+   "isin": "QZCALDRB2906",
+   "coupon_date": "2026-11-16",
+   "grace_end": "2026-11-28 19:10",
+   "reading_minutes": 30,
+   "confirm_gap_minutes": 15,
+   "confirm_window_minutes": 30,
+   "buy_by": "2026-11-28 19:08",
+   "notice_pages": [
+    {
+     "source": "Harrowgate Trustee Services Ltd",
+     "url": "https://privatecredit.brilliantnodes.com/coupon-cover/b1/normal/notices.html"
+    }
+   ],
+   "issuer_domain": "calderbrook-energy.example",
+   "premium_bps": 250,
+   "payout_wei": "100000000000000000"
+  },
+  "retracted": {
+   "bond_name": "Calderbrook Energy plc 6.25% Notes due 2029",
+   "isin": "QZCALDRB2906",
+   "coupon_date": "2026-11-16",
+   "grace_end": "2026-11-28 19:10",
+   "reading_minutes": 30,
+   "confirm_gap_minutes": 15,
+   "confirm_window_minutes": 30,
+   "buy_by": "2026-11-28 19:08",
+   "notice_pages": [
+    {
+     "source": "Harrowgate Trustee Services Ltd",
+     "url": "https://privatecredit.brilliantnodes.com/coupon-cover/b1/retracted/notices.html?after=1795893720"
+    }
+   ],
+   "issuer_domain": "calderbrook-energy.example",
+   "premium_bps": 250,
+   "payout_wei": "100000000000000000"
+  },
+  "whether-condition": {
+   "bond_name": "Calderbrook Energy plc 6.25% Notes due 2029",
+   "isin": "QZCALDRB2906",
+   "coupon_date": "2026-11-16",
+   "grace_end": "2026-11-28 19:10",
+   "reading_minutes": 30,
+   "confirm_gap_minutes": 15,
+   "confirm_window_minutes": 30,
+   "buy_by": "2026-11-28 19:08",
+   "notice_pages": [
+    {
+     "source": "Harrowgate Trustee Services Ltd",
+     "url": "https://privatecredit.brilliantnodes.com/coupon-cover/b1/whether-condition/notices.html"
+    }
+   ],
+   "issuer_domain": "calderbrook-energy.example",
+   "premium_bps": 250,
+   "payout_wei": "100000000000000000"
+  }
+ },
+ "covers": {
+  "cancelled": {
+   "id": "1",
+   "digest": "5b4fc9444dc5d8085d75503a418fceb11eee9c449f758b7c30a92ce978165843",
+   "premium_wei": "250000000000000",
+   "payout_wei": "10000000000000000",
+   "expect": "offered and cancelled by the seller before anyone bought it: WITHDRAWN, collateral back once finalized",
+   "decided_by": "0x3b425ac5da30316adbe6a8e5b4bd4d03634b3d5592bbef927a80da5af70a7961",
+   "decided_at": 1795891840
+  },
+  "normal": {
+   "id": "2",
+   "digest": "dbdd1e3a88bcf995a95727529c3da681a087473744335f6c4a3e9640926453ba",
+   "premium_wei": "2500000000000000",
+   "payout_wei": "100000000000000000",
+   "expect": "FAILURE, then FAILURE again after the gap: TRIGGERED, 0.1 GEN to the buyer",
+   "confirm_window": [
+    "2026-11-28 19:26",
+    "2026-11-28 19:56"
+   ],
+   "decided_by": "0xb56960095670a6e08016faed135a8c76693d5d40f776648e644c592a521a4434",
+   "decided_at": 1795894103
+  },
+  "retracted": {
+   "id": "3",
+   "digest": "4fc515056e9aae5fb9e0a6954d8318f9f4c0fe65b3f5405149ca4ce554b974d5",
+   "premium_wei": "2500000000000000",
+   "payout_wei": "100000000000000000",
+   "expect": "FAILURE, then (after the page shows its paid notice) NO_FAILURE: NOT_CONFIRMED, collateral to the seller",
+   "confirm_window": [
+    "2026-11-28 19:25",
+    "2026-11-28 19:55"
+   ],
+   "decided_by": "0xbc268fc23a54ca757d9e42694f4233c096d34832cc8ee37a9d6b43bd6bdc9c62",
+   "decided_at": 1795894062
+  },
+  "whether-condition": {
+   "id": "4",
+   "digest": "5b9488a4bdaf467455065adf9e0a979ba931e4fbca795e3b1be6601184cf175b",
+   "premium_wei": "2500000000000000",
+   "payout_wei": "100000000000000000",
+   "expect": "NOTHING (INTENT): 'considering whether, under Condition No. 10, an Event of Default has occurred' decides nothing; settle: EXPIRED",
+   "decided_by": "0x1f1dc6e4193389aaac5760d76eaa1fbfa40528916d54b6d4480d64afaa229dbb",
+   "decided_at": 1795894866
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "label": "deploy the packed build",
+   "case": "deploy",
+   "who": "seller",
+   "from": "0x0be3C6E20dE799F841873baE35031fbE3aC17A6d",
+   "method": "deploy",
+   "args": [],
+   "value": "0",
+   "tx": "0x3632260200ce2e51dd4e3e3f04493d62606497de9155c69bc2a825f07b5baf3c",
+   "internal_message_fee": false,
+   "fee_deposit_wei": "",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 5,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795891765",
+   "sent_at": "2026-11-28 18:49:23",
+   "seconds": 24,
+   "as_expected": true
+  },
+  {
+   "n": 2,
+   "label": "offer cancelled",
+   "case": "cancelled",
+   "who": "seller",
+   "from": "0x0be3C6E20dE799F841873baE35031fbE3aC17A6d",
+   "method": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-28 19:10\", \"reading_minutes\": 30, \"confirm_gap_minutes\": 15, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-28 19:08\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/b1/normal/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"10000000000000000\"}"
+   ],
+   "value": "10000000000000000",
+   "tx": "0x95fa6fc6b6285751a78ca277fcc258de1ff2a62d2c48992c6c4734ddef08fae8",
+   "internal_message_fee": false,
+   "fee_deposit_wei": "4000000000010352",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 5,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795891795",
+   "sent_at": "2026-11-28 18:49:54",
+   "seconds": 17,
+   "as_expected": true
+  },
+  {
+   "n": 3,
+   "label": "cancel cancelled",
+   "case": "cancelled",
+   "who": "seller",
+   "from": "0x0be3C6E20dE799F841873baE35031fbE3aC17A6d",
+   "method": "cancel",
+   "args": [
+    "1"
+   ],
+   "value": "0",
+   "tx": "0x3b425ac5da30316adbe6a8e5b4bd4d03634b3d5592bbef927a80da5af70a7961",
+   "internal_message_fee": true,
+   "fee_deposit_wei": "8000400000020704",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 5,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795891816",
+   "sent_at": "2026-11-28 18:50:15",
+   "seconds": 23,
+   "as_expected": true
+  },
+  {
+   "n": 4,
+   "label": "offer normal",
+   "case": "normal",
+   "who": "seller",
+   "from": "0x0be3C6E20dE799F841873baE35031fbE3aC17A6d",
+   "method": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-28 19:10\", \"reading_minutes\": 30, \"confirm_gap_minutes\": 15, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-28 19:08\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/b1/normal/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"100000000000000000\"}"
+   ],
+   "value": "100000000000000000",
+   "tx": "0x473f82b73f14ad3472b210389c1ac5dba1746c5dc9e4c7ff8bd8447a79f2d5c5",
+   "internal_message_fee": false,
+   "fee_deposit_wei": "4000000000010352",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 5,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795891843",
+   "sent_at": "2026-11-28 18:50:41",
+   "seconds": 29,
+   "as_expected": true
+  },
+  {
+   "n": 5,
+   "label": "offer retracted",
+   "case": "retracted",
+   "who": "seller",
+   "from": "0x0be3C6E20dE799F841873baE35031fbE3aC17A6d",
+   "method": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-28 19:10\", \"reading_minutes\": 30, \"confirm_gap_minutes\": 15, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-28 19:08\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/b1/retracted/notices.html?after=1795893720\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"100000000000000000\"}"
+   ],
+   "value": "100000000000000000",
+   "tx": "0x0f33c311a42ce8c4dc5ed418af78e6f0bee6acfeb8a99ce46a862e21ba0606a6",
+   "internal_message_fee": false,
+   "fee_deposit_wei": "4000000000010352",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 5,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795891877",
+   "sent_at": "2026-11-28 18:51:15",
+   "seconds": 22,
+   "as_expected": true
+  },
+  {
+   "n": 6,
+   "label": "offer whether-condition",
+   "case": "whether-condition",
+   "who": "seller",
+   "from": "0x0be3C6E20dE799F841873baE35031fbE3aC17A6d",
+   "method": "offer",
+   "args": [
+    "{\"bond_name\": \"Calderbrook Energy plc 6.25% Notes due 2029\", \"isin\": \"QZCALDRB2906\", \"coupon_date\": \"2026-11-16\", \"grace_end\": \"2026-11-28 19:10\", \"reading_minutes\": 30, \"confirm_gap_minutes\": 15, \"confirm_window_minutes\": 30, \"buy_by\": \"2026-11-28 19:08\", \"notice_pages\": [{\"source\": \"Harrowgate Trustee Services Ltd\", \"url\": \"https://privatecredit.brilliantnodes.com/coupon-cover/b1/whether-condition/notices.html\"}], \"issuer_domain\": \"calderbrook-energy.example\", \"premium_bps\": 250, \"payout_wei\": \"100000000000000000\"}"
+   ],
+   "value": "100000000000000000",
+   "tx": "0xc90bd2eb3fcfabb82665533a59abc1c2294e40d377da011c6e7d11c0ad207569",
+   "internal_message_fee": false,
+   "fee_deposit_wei": "4000000000010352",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 5,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795891904",
+   "sent_at": "2026-11-28 18:51:43",
+   "seconds": 24,
+   "as_expected": true
+  },
+  {
+   "n": 7,
+   "label": "buy refused: 1 wei short (credited back)",
+   "case": "normal",
+   "who": "buyer",
+   "from": "0x939120C216346a97B51a0745A057976C0B9409f3",
+   "method": "buy",
+   "args": [
+    "2",
+    "dbdd1e3a88bcf995a95727529c3da681a087473744335f6c4a3e9640926453ba"
+   ],
+   "value": "2499999999999999",
+   "tx": "0x43fd8ab3f63d6013146cd1040b4edccfcba162419608f5a42d01b07253694d7d",
+   "internal_message_fee": false,
+   "fee_deposit_wei": "4000000000010352",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 5,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795891934",
+   "sent_at": "2026-11-28 18:52:12",
+   "seconds": 16,
+   "as_expected": true,
+   "credited_back": "2499999999999999"
+  },
+  {
+   "n": 8,
+   "label": "buy normal",
+   "case": "normal",
+   "who": "buyer",
+   "from": "0x939120C216346a97B51a0745A057976C0B9409f3",
+   "method": "buy",
+   "args": [
+    "2",
+    "dbdd1e3a88bcf995a95727529c3da681a087473744335f6c4a3e9640926453ba"
+   ],
+   "value": "2500000000000000",
+   "tx": "0xcca49b4ea3a0e6836adbdfe9b44c39754827c2776885d4be3b2f4e87534ab247",
+   "internal_message_fee": false,
+   "fee_deposit_wei": "4000000000010352",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 5,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795891953",
+   "sent_at": "2026-11-28 18:52:31",
+   "seconds": 22,
+   "as_expected": true
+  },
+  {
+   "n": 9,
+   "label": "buy retracted",
+   "case": "retracted",
+   "who": "buyer",
+   "from": "0x939120C216346a97B51a0745A057976C0B9409f3",
+   "method": "buy",
+   "args": [
+    "3",
+    "4fc515056e9aae5fb9e0a6954d8318f9f4c0fe65b3f5405149ca4ce554b974d5"
+   ],
+   "value": "2500000000000000",
+   "tx": "0xe48686efb69e6bff7dcf01bd1ec762893d90a8146df3a870dc582991534f750b",
+   "internal_message_fee": false,
+   "fee_deposit_wei": "4000000000010352",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 5,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795891977",
+   "sent_at": "2026-11-28 18:52:55",
+   "seconds": 22,
+   "as_expected": true
+  },
+  {
+   "n": 10,
+   "label": "buy whether-condition",
+   "case": "whether-condition",
+   "who": "buyer",
+   "from": "0x939120C216346a97B51a0745A057976C0B9409f3",
+   "method": "buy",
+   "args": [
+    "4",
+    "5b9488a4bdaf467455065adf9e0a979ba931e4fbca795e3b1be6601184cf175b"
+   ],
+   "value": "2500000000000000",
+   "tx": "0xe4c77d0e21938c0ce80086da18b560b512c050786a8c24677bdf75078fb12293",
+   "internal_message_fee": false,
+   "fee_deposit_wei": "4000000000010352",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 5,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795892001",
+   "sent_at": "2026-11-28 18:53:20",
+   "seconds": 29,
+   "as_expected": true
+  },
+  {
+   "n": 11,
+   "label": "first reading: retracted",
+   "case": "retracted",
+   "who": "carol",
+   "from": "0xE6244596E7d75cda3BfA939D70587482CC149192",
+   "method": "read",
+   "args": [
+    "3"
+   ],
+   "value": "0",
+   "tx": "0xffb3a42d94dfb12d01f288d8e1a3cb027e58df1ea5e7dc5a05aef94f5df778e3",
+   "internal_message_fee": false,
+   "fee_deposit_wei": "4000000000010352",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 4,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "NONDET_DISAGREE",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795893044",
+   "sent_at": "2026-11-28 19:10:42",
+   "seconds": 64,
+   "as_expected": true,
+   "reading": {
+    "kind": "FAILURE",
+    "leader_pages": [
+     "FAILURE"
+    ],
+    "mode": "first",
+    "at": 1795893044
+   },
+   "state_after": "CONFIRMING"
+  },
+  {
+   "n": 12,
+   "label": "first reading: normal",
+   "case": "normal",
+   "who": "carol",
+   "from": "0xE6244596E7d75cda3BfA939D70587482CC149192",
+   "method": "read",
+   "args": [
+    "2"
+   ],
+   "value": "0",
+   "tx": "0x3a2318ea8735ba52c10794d66ab3017878c318aee3d05aed82db3884d06cc271",
+   "internal_message_fee": false,
+   "fee_deposit_wei": "4000000000010352",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 3,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "NONDET_DISAGREE",
+     "NONDET_DISAGREE",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795893111",
+   "sent_at": "2026-11-28 19:11:50",
+   "seconds": 30,
+   "as_expected": true,
+   "reading": {
+    "kind": "FAILURE",
+    "leader_pages": [
+     "FAILURE"
+    ],
+    "mode": "first",
+    "at": 1795893111
+   },
+   "state_after": "CONFIRMING"
+  },
+  {
+   "n": 13,
+   "label": "confirming reading at once (refused: the gap)",
+   "case": "normal",
+   "who": "carol",
+   "from": "0xE6244596E7d75cda3BfA939D70587482CC149192",
+   "method": "read",
+   "args": [
+    "2"
+   ],
+   "value": "0",
+   "tx": "0x9239a5958f40ccff2cc84ea6ff382c9bcfa103411ded11ac3e891f8173257ba4",
+   "internal_message_fee": false,
+   "fee_deposit_wei": "4000000000010352",
+   "expected": "agreed, FINISHED_WITH_ERROR",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_ERROR",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 5,
+    "votes": [
+     "FINISHED_WITH_ERROR",
+     "FINISHED_WITH_ERROR",
+     "FINISHED_WITH_ERROR",
+     "FINISHED_WITH_ERROR",
+     "FINISHED_WITH_ERROR"
+    ]
+   },
+   "created": "1795893145",
+   "sent_at": "2026-11-28 19:12:24",
+   "seconds": 23,
+   "as_expected": true
+  },
+  {
+   "n": 14,
+   "label": "first reading: whether-condition",
+   "case": "whether-condition",
+   "who": "carol",
+   "from": "0xE6244596E7d75cda3BfA939D70587482CC149192",
+   "method": "read",
+   "args": [
+    "4"
+   ],
+   "value": "0",
+   "tx": "0x7e4c8e7acc4c170399080e3d85ea837e95bff36e4284151677d08789c9f6c1ff",
+   "internal_message_fee": false,
+   "fee_deposit_wei": "4000000000010352",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 4,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "TIMEOUT",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795893173",
+   "sent_at": "2026-11-28 19:12:51",
+   "seconds": 41,
+   "as_expected": true,
+   "reading": {
+    "kind": "NOTHING",
+    "leader_pages": [
+     "INTENT"
+    ],
+    "mode": "first",
+    "at": 1795893173
+   },
+   "state_after": "ACTIVE"
+  },
+  {
+   "n": 15,
+   "label": "confirming reading: retracted",
+   "case": "retracted",
+   "who": "seller",
+   "from": "0x0be3C6E20dE799F841873baE35031fbE3aC17A6d",
+   "method": "read",
+   "args": [
+    "3"
+   ],
+   "value": "0",
+   "tx": "0xbc268fc23a54ca757d9e42694f4233c096d34832cc8ee37a9d6b43bd6bdc9c62",
+   "internal_message_fee": true,
+   "fee_deposit_wei": "8000400000020704",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 3,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "NONDET_DISAGREE",
+     "NONDET_DISAGREE"
+    ]
+   },
+   "created": "1795893995",
+   "sent_at": "2026-11-28 19:26:32",
+   "seconds": 68,
+   "as_expected": true,
+   "reading": {
+    "kind": "NO_FAILURE",
+    "leader_pages": [
+     "PAID"
+    ],
+    "mode": "confirm",
+    "at": 1795893995
+   },
+   "state_after": "NOT_CONFIRMED"
+  },
+  {
+   "n": 16,
+   "label": "confirming reading: normal",
+   "case": "normal",
+   "who": "buyer",
+   "from": "0x939120C216346a97B51a0745A057976C0B9409f3",
+   "method": "read",
+   "args": [
+    "2"
+   ],
+   "value": "0",
+   "tx": "0xb56960095670a6e08016faed135a8c76693d5d40f776648e644c592a521a4434",
+   "internal_message_fee": true,
+   "fee_deposit_wei": "8000400000020704",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 5,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795894066",
+   "sent_at": "2026-11-28 19:27:44",
+   "seconds": 37,
+   "as_expected": true,
+   "reading": {
+    "kind": "FAILURE",
+    "leader_pages": [
+     "FAILURE"
+    ],
+    "mode": "confirm",
+    "at": 1795894066
+   },
+   "state_after": "TRIGGERED"
+  },
+  {
+   "n": 17,
+   "label": "settle whether-condition",
+   "case": "whether-condition",
+   "who": "carol",
+   "from": "0xE6244596E7d75cda3BfA939D70587482CC149192",
+   "method": "settle",
+   "args": [
+    "4"
+   ],
+   "value": "0",
+   "tx": "0x1f1dc6e4193389aaac5760d76eaa1fbfa40528916d54b6d4480d64afaa229dbb",
+   "internal_message_fee": true,
+   "fee_deposit_wei": "8000400000020704",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 5,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795894836",
+   "sent_at": "2026-11-28 19:40:35",
+   "seconds": 30,
+   "as_expected": true
+  },
+  {
+   "n": 18,
+   "label": "withdraw seller",
+   "case": "withdraw",
+   "who": "seller",
+   "from": "0x0be3C6E20dE799F841873baE35031fbE3aC17A6d",
+   "method": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xca6e3e600e73bf767ee1abe818c1105942d086e4013c67362b623f684fe923e1",
+   "internal_message_fee": false,
+   "fee_deposit_wei": "4100400000010352",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 5,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795896695",
+   "sent_at": "2026-11-28 20:11:33",
+   "seconds": 28,
+   "as_expected": true
+  },
+  {
+   "n": 19,
+   "label": "withdraw buyer",
+   "case": "withdraw",
+   "who": "buyer",
+   "from": "0x939120C216346a97B51a0745A057976C0B9409f3",
+   "method": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x2004ea95fe4040bf3128ef61d041bafe013c527670fd5e7ecc2b94a161ac5a34",
+   "internal_message_fee": false,
+   "fee_deposit_wei": "4100400000010352",
+   "expected": "agreed, FINISHED_WITH_RETURN",
+   "result": "MAJORITY_AGREE",
+   "execution": "FINISHED_WITH_RETURN",
+   "validators": {
+    "of": 5,
+    "same_as_the_result": 5,
+    "votes": [
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN",
+     "FINISHED_WITH_RETURN"
+    ]
+   },
+   "created": "1795896727",
+   "sent_at": "2026-11-28 20:12:05",
+   "seconds": 30,
+   "as_expected": true
+  }
+ ],
+ "checks": [
+  {
+   "label": "contract rules: minute limits",
+   "value": {
+    "confirm_gap": [
+     10,
+     43200
+    ],
+    "confirm_window": [
+     30,
+     43200
+    ],
+    "reading": [
+     30,
+     129600
+    ]
+   },
+   "want": {
+    "reading": [
+     30,
+     129600
+    ],
+    "confirm_gap": [
+     10,
+     43200
+    ],
+    "confirm_window": [
+     30,
+     43200
+    ]
+   },
+   "ok": true,
+   "at": 1795891792
+  },
+  {
+   "label": "offer cancelled: cover 1 OFFERED with these terms",
+   "value": [
+    "OFFERED",
+    "https://privatecredit.brilliantnodes.com/coupon-cover/b1/normal/notices.html"
+   ],
+   "want": [
+    "OFFERED",
+    "https://privatecredit.brilliantnodes.com/coupon-cover/b1/normal/notices.html"
+   ],
+   "ok": true,
+   "at": 1795891814
+  },
+  {
+   "label": "cancelled: WITHDRAWN, payout pending until the cancel is finalized",
+   "value": [
+    "WITHDRAWN",
+    false
+   ],
+   "want": [
+    "WITHDRAWN",
+    false
+   ],
+   "ok": true,
+   "at": 1795891840
+  },
+  {
+   "label": "offer normal: cover 2 OFFERED with these terms",
+   "value": [
+    "OFFERED",
+    "https://privatecredit.brilliantnodes.com/coupon-cover/b1/normal/notices.html"
+   ],
+   "want": [
+    "OFFERED",
+    "https://privatecredit.brilliantnodes.com/coupon-cover/b1/normal/notices.html"
+   ],
+   "ok": true,
+   "at": 1795891874
+  },
+  {
+   "label": "offer retracted: cover 3 OFFERED with these terms",
+   "value": [
+    "OFFERED",
+    "https://privatecredit.brilliantnodes.com/coupon-cover/b1/retracted/notices.html?after=1795893720"
+   ],
+   "want": [
+    "OFFERED",
+    "https://privatecredit.brilliantnodes.com/coupon-cover/b1/retracted/notices.html?after=1795893720"
+   ],
+   "ok": true,
+   "at": 1795891901
+  },
+  {
+   "label": "offer whether-condition: cover 4 OFFERED with these terms",
+   "value": [
+    "OFFERED",
+    "https://privatecredit.brilliantnodes.com/coupon-cover/b1/whether-condition/notices.html"
+   ],
+   "want": [
+    "OFFERED",
+    "https://privatecredit.brilliantnodes.com/coupon-cover/b1/whether-condition/notices.html"
+   ],
+   "ok": true,
+   "at": 1795891930
+  },
+  {
+   "label": "buy 1 wei short: refused, the value credited back to the buyer",
+   "value": "2499999999999999",
+   "want": "2499999999999999",
+   "ok": true,
+   "at": 1795891950
+  },
+  {
+   "label": "buy normal: ACTIVE",
+   "value": "ACTIVE",
+   "want": "ACTIVE",
+   "ok": true,
+   "at": 1795891975
+  },
+  {
+   "label": "buy retracted: ACTIVE",
+   "value": "ACTIVE",
+   "want": "ACTIVE",
+   "ok": true,
+   "at": 1795891999
+  },
+  {
+   "label": "buy whether-condition: ACTIVE",
+   "value": "ACTIVE",
+   "want": "ACTIVE",
+   "ok": true,
+   "at": 1795892031
+  },
+  {
+   "label": "retracted: NOT_CONFIRMED",
+   "value": "NOT_CONFIRMED",
+   "want": "NOT_CONFIRMED",
+   "ok": true,
+   "at": 1795894062
+  },
+  {
+   "label": "normal: TRIGGERED",
+   "value": "TRIGGERED",
+   "want": "TRIGGERED",
+   "ok": true,
+   "at": 1795894103
+  },
+  {
+   "label": "settle whether-condition: EXPIRED",
+   "value": "EXPIRED",
+   "want": "EXPIRED",
+   "ok": true,
+   "at": 1795894866
+  },
+  {
+   "label": "cancelled: credited on finality (WITHDRAWN, 10000000000000000 wei to 0x0be3c6e20de799f841873bae35031fbe3ac17a6d)",
+   "value": true,
+   "want": true,
+   "ok": true,
+   "at": 1795894869
+  },
+  {
+   "label": "retracted: credited on finality (NOT_CONFIRMED, 100000000000000000 wei to 0x0be3c6e20de799f841873bae35031fbe3ac17a6d)",
+   "value": true,
+   "want": true,
+   "ok": true,
+   "at": 1795895888
+  },
+  {
+   "label": "normal: credited on finality (TRIGGERED, 100000000000000000 wei to 0x939120c216346a97b51a0745a057976c0b9409f3)",
+   "value": true,
+   "want": true,
+   "ok": true,
+   "at": 1795895958
+  },
+  {
+   "label": "whether-condition: credited on finality (EXPIRED, 100000000000000000 wei to 0x0be3c6e20de799f841873bae35031fbe3ac17a6d)",
+   "value": true,
+   "want": true,
+   "ok": true,
+   "at": 1795896691
+  },
+  {
+   "label": "withdraw seller: nothing left credited",
+   "value": 0,
+   "want": 0,
+   "ok": true,
+   "at": 1795896723
+  },
+  {
+   "label": "withdraw buyer: nothing left credited",
+   "value": 0,
+   "want": 0,
+   "ok": true,
+   "at": 1795896757
+  },
+  {
+   "label": "after the withdrawals finalized: totals 0 / 0 / 0 and the contract balance 0",
+   "value": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "want": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "ok": true,
+   "at": 1795898635
+  }
+ ],
+ "finality": {
+  "cancelled": {
+   "tx_finalized_at": 1795894869,
+   "messages": [
+    {
+     "messageType": 1,
+     "recipient": "0x768e27440B41f3CEd61A257F7d5d2cDa01a271F5",
+     "value": "0",
+     "data": "0xf85fb85c16007c636f6e6669726d5f6f7574636f6d650461726773150c3184046637633833356264383966303339656337333037323232653131636334333165623637333764313139363432323662653937653965373764373164633661396180",
+     "onAcceptance": false,
+     "saltNonce": "0",
+     "feeParams": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000000000000000000000000000000000000000c8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000038d7ea4c68000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000011e1a3000000000000000000000000000000000000000000000000000000000000b71b0000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000003",
+     "declaredBudget": "4000000000010352",
+     "allocationSubtree": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000768e27440b41f3ced61a257f7d5d2cda01a271f5636f6e6669726d5f6f7574636f6d650000000000000000000000000000000000000000000000000000000000000000000000000000000000000e35fa931a287000000000000000000000000000000000000000000000000000000000000000e000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000000000000000000000000000000000000000c8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000038d7ea4c68000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000011e1a3000000000000000000000000000000000000000000000000000000000000b71b0000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000003",
+     "callKey": "0x636f6e6669726d5f6f7574636f6d650000000000000000000000000000000000",
+     "useBalance": false
+    }
+   ],
+   "credit_seen_at": 1795894869,
+   "credit_seen_after_decision_s": 3029
+  },
+  "normal": {
+   "tx_finalized_at": 1795895924,
+   "messages": [
+    {
+     "messageType": 1,
+     "recipient": "0x768e27440B41f3CEd61A257F7d5d2cDa01a271F5",
+     "value": "0",
+     "data": "0xf85fb85c16007c636f6e6669726d5f6f7574636f6d650461726773150c3284043930643362343735313438356666333037623338663439613031363038363061353336373436303831633965663030656562383763323136373036393561393080",
+     "onAcceptance": false,
+     "saltNonce": "0",
+     "feeParams": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000000000000000000000000000000000000000c8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000038d7ea4c68000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000011e1a3000000000000000000000000000000000000000000000000000000000000b71b0000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000003",
+     "declaredBudget": "4000000000010352",
+     "allocationSubtree": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000768e27440b41f3ced61a257f7d5d2cda01a271f5636f6e6669726d5f6f7574636f6d650000000000000000000000000000000000000000000000000000000000000000000000000000000000000e35fa931a287000000000000000000000000000000000000000000000000000000000000000e000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000000000000000000000000000000000000000c8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000038d7ea4c68000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000011e1a3000000000000000000000000000000000000000000000000000000000000b71b0000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000003",
+     "callKey": "0x636f6e6669726d5f6f7574636f6d650000000000000000000000000000000000",
+     "useBalance": false
+    }
+   ],
+   "credit_seen_at": 1795895958,
+   "credit_seen_after_decision_s": 1855
+  },
+  "retracted": {
+   "tx_finalized_at": 1795895888,
+   "messages": [
+    {
+     "messageType": 1,
+     "recipient": "0x768e27440B41f3CEd61A257F7d5d2cDa01a271F5",
+     "value": "0",
+     "data": "0xf85fb85c16007c636f6e6669726d5f6f7574636f6d650461726773150c3384046330336333393130363265376365393232663137633164633831363461346162323630653564353838313361393836386435633137633962623339373766616280",
+     "onAcceptance": false,
+     "saltNonce": "0",
+     "feeParams": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000000000000000000000000000000000000000c8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000038d7ea4c68000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000011e1a3000000000000000000000000000000000000000000000000000000000000b71b0000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000003",
+     "declaredBudget": "4000000000010352",
+     "allocationSubtree": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000768e27440b41f3ced61a257f7d5d2cda01a271f5636f6e6669726d5f6f7574636f6d650000000000000000000000000000000000000000000000000000000000000000000000000000000000000e35fa931a287000000000000000000000000000000000000000000000000000000000000000e000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000000000000000000000000000000000000000c8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000038d7ea4c68000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000011e1a3000000000000000000000000000000000000000000000000000000000000b71b0000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000003",
+     "callKey": "0x636f6e6669726d5f6f7574636f6d650000000000000000000000000000000000",
+     "useBalance": false
+    }
+   ],
+   "credit_seen_at": 1795895888,
+   "credit_seen_after_decision_s": 1826
+  },
+  "whether-condition": {
+   "tx_finalized_at": 1795896691,
+   "messages": [
+    {
+     "messageType": 1,
+     "recipient": "0x768e27440B41f3CEd61A257F7d5d2cDa01a271F5",
+     "value": "0",
+     "data": "0xf85fb85c16007c636f6e6669726d5f6f7574636f6d650461726773150c3484046663393165373739353966616663373661656365366432373262656266666235363663373163643464616339346633346335313265653133663039386264383680",
+     "onAcceptance": false,
+     "saltNonce": "0",
+     "feeParams": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000000000000000000000000000000000000000c8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000038d7ea4c68000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000011e1a3000000000000000000000000000000000000000000000000000000000000b71b0000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000003",
+     "declaredBudget": "4000000000010352",
+     "allocationSubtree": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000768e27440b41f3ced61a257f7d5d2cda01a271f5636f6e6669726d5f6f7574636f6d650000000000000000000000000000000000000000000000000000000000000000000000000000000000000e35fa931a287000000000000000000000000000000000000000000000000000000000000000e000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000000000000000000000000000000000000000c8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000038d7ea4c68000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000011e1a3000000000000000000000000000000000000000000000000000000000000b71b0000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000003",
+     "callKey": "0x636f6e6669726d5f6f7574636f6d650000000000000000000000000000000000",
+     "useBalance": false
+    }
+   ],
+   "credit_seen_at": 1795896691,
+   "credit_seen_after_decision_s": 1825
+  }
+ },
+ "withdrawn": {
+  "seller": "217500000000000000",
+  "buyer": "102499999999999999"
+ },
+ "final": {
+  "covers": {
+   "cancelled": {
+    "agreed": "each reading's kind, the anchored ISIN and the canonical coupon date; leader_pages are the leader's, for the record",
+    "attempt_count": 0,
+    "attempts": [],
+    "bought_at": 0,
+    "buy_by": "2026-11-28 19:08",
+    "buyer": "",
+    "clock": 1795891816,
+    "created": 1795891795,
+    "decided": {
+     "at": 1795891816,
+     "by": "0x0be3c6e20de799f841873bae35031fbe3ac17a6d",
+     "why": "cancelled by the seller before anyone bought it"
+    },
+    "digest": "5b4fc9444dc5d8085d75503a418fceb11eee9c449f758b7c30a92ce978165843",
+    "due": {
+     "amount": "10000000000000000",
+     "to": "0x0be3c6e20de799f841873bae35031fbe3ac17a6d"
+    },
+    "final": true,
+    "finalized": true,
+    "first": null,
+    "id": "1",
+    "premium": "250000000000000",
+    "reading_closes": "2026-11-28 19:40",
+    "reading_opens": "2026-11-28 19:10",
+    "seller": "0x0be3c6e20de799f841873bae35031fbe3ac17a6d",
+    "state": "WITHDRAWN",
+    "terms": {
+     "bond_name": "Calderbrook Energy plc 6.25% Notes due 2029",
+     "buy_by": "2026-11-28 19:08",
+     "buyer": "",
+     "confirm_gap_minutes": 15,
+     "confirm_window_minutes": 30,
+     "coupon_date": "2026-11-16",
+     "grace_end": "2026-11-28 19:10",
+     "isin": "QZCALDRB2906",
+     "issuer_domain": "calderbrook-energy.example",
+     "notice_pages": [
+      {
+       "source": "Harrowgate Trustee Services Ltd",
+       "url": "https://privatecredit.brilliantnodes.com/coupon-cover/b1/normal/notices.html"
+      }
+     ],
+     "payout_wei": "10000000000000000",
+     "premium_bps": 250,
+     "reading_minutes": 30
+    }
+   },
+   "normal": {
+    "agreed": "each reading's kind, the anchored ISIN and the canonical coupon date; leader_pages are the leader's, for the record",
+    "attempt_count": 2,
+    "attempts": [
+     {
+      "at": 1795893111,
+      "by": "0xe6244596e7d75cda3bfa939d70587482cc149192",
+      "kind": "FAILURE",
+      "leader_pages": [
+       "FAILURE"
+      ],
+      "mode": "first"
+     },
+     {
+      "at": 1795894066,
+      "by": "0x939120c216346a97b51a0745a057976c0b9409f3",
+      "kind": "FAILURE",
+      "leader_pages": [
+       "FAILURE"
+      ],
+      "mode": "confirm"
+     }
+    ],
+    "bought_at": 1795891953,
+    "buy_by": "2026-11-28 19:08",
+    "buyer": "0x939120c216346a97b51a0745a057976c0b9409f3",
+    "clock": 1795894066,
+    "confirm_from": "2026-11-28 19:26",
+    "confirm_until": "2026-11-28 19:56",
+    "created": 1795891843,
+    "decided": {
+     "at": 1795894066,
+     "by": "0x939120c216346a97b51a0745a057976c0b9409f3",
+     "why": "failure-to-pay notice seen twice"
+    },
+    "digest": "dbdd1e3a88bcf995a95727529c3da681a087473744335f6c4a3e9640926453ba",
+    "due": {
+     "amount": "100000000000000000",
+     "to": "0x939120c216346a97b51a0745a057976c0b9409f3"
+    },
+    "final": true,
+    "finalized": true,
+    "first": {
+     "at": 1795893111,
+     "attempt": 1,
+     "by": "0xe6244596e7d75cda3bfa939d70587482cc149192"
+    },
+    "id": "2",
+    "premium": "2500000000000000",
+    "reading_closes": "2026-11-28 19:40",
+    "reading_opens": "2026-11-28 19:10",
+    "seller": "0x0be3c6e20de799f841873bae35031fbe3ac17a6d",
+    "state": "TRIGGERED",
+    "terms": {
+     "bond_name": "Calderbrook Energy plc 6.25% Notes due 2029",
+     "buy_by": "2026-11-28 19:08",
+     "buyer": "",
+     "confirm_gap_minutes": 15,
+     "confirm_window_minutes": 30,
+     "coupon_date": "2026-11-16",
+     "grace_end": "2026-11-28 19:10",
+     "isin": "QZCALDRB2906",
+     "issuer_domain": "calderbrook-energy.example",
+     "notice_pages": [
+      {
+       "source": "Harrowgate Trustee Services Ltd",
+       "url": "https://privatecredit.brilliantnodes.com/coupon-cover/b1/normal/notices.html"
+      }
+     ],
+     "payout_wei": "100000000000000000",
+     "premium_bps": 250,
+     "reading_minutes": 30
+    }
+   },
+   "retracted": {
+    "agreed": "each reading's kind, the anchored ISIN and the canonical coupon date; leader_pages are the leader's, for the record",
+    "attempt_count": 2,
+    "attempts": [
+     {
+      "at": 1795893044,
+      "by": "0xe6244596e7d75cda3bfa939d70587482cc149192",
+      "kind": "FAILURE",
+      "leader_pages": [
+       "FAILURE"
+      ],
+      "mode": "first"
+     },
+     {
+      "at": 1795893995,
+      "by": "0x0be3c6e20de799f841873bae35031fbe3ac17a6d",
+      "kind": "NO_FAILURE",
+      "leader_pages": [
+       "PAID"
+      ],
+      "mode": "confirm"
+     }
+    ],
+    "bought_at": 1795891977,
+    "buy_by": "2026-11-28 19:08",
+    "buyer": "0x939120c216346a97b51a0745a057976c0b9409f3",
+    "clock": 1795893995,
+    "confirm_from": "2026-11-28 19:25",
+    "confirm_until": "2026-11-28 19:55",
+    "created": 1795891877,
+    "decided": {
+     "at": 1795893995,
+     "by": "0x0be3c6e20de799f841873bae35031fbe3ac17a6d",
+     "why": "the confirming reading found a non-failure notice"
+    },
+    "digest": "4fc515056e9aae5fb9e0a6954d8318f9f4c0fe65b3f5405149ca4ce554b974d5",
+    "due": {
+     "amount": "100000000000000000",
+     "to": "0x0be3c6e20de799f841873bae35031fbe3ac17a6d"
+    },
+    "final": true,
+    "finalized": true,
+    "first": {
+     "at": 1795893044,
+     "attempt": 1,
+     "by": "0xe6244596e7d75cda3bfa939d70587482cc149192"
+    },
+    "id": "3",
+    "premium": "2500000000000000",
+    "reading_closes": "2026-11-28 19:40",
+    "reading_opens": "2026-11-28 19:10",
+    "seller": "0x0be3c6e20de799f841873bae35031fbe3ac17a6d",
+    "state": "NOT_CONFIRMED",
+    "terms": {
+     "bond_name": "Calderbrook Energy plc 6.25% Notes due 2029",
+     "buy_by": "2026-11-28 19:08",
+     "buyer": "",
+     "confirm_gap_minutes": 15,
+     "confirm_window_minutes": 30,
+     "coupon_date": "2026-11-16",
+     "grace_end": "2026-11-28 19:10",
+     "isin": "QZCALDRB2906",
+     "issuer_domain": "calderbrook-energy.example",
+     "notice_pages": [
+      {
+       "source": "Harrowgate Trustee Services Ltd",
+       "url": "https://privatecredit.brilliantnodes.com/coupon-cover/b1/retracted/notices.html?after=1795893720"
+      }
+     ],
+     "payout_wei": "100000000000000000",
+     "premium_bps": 250,
+     "reading_minutes": 30
+    }
+   },
+   "whether-condition": {
+    "agreed": "each reading's kind, the anchored ISIN and the canonical coupon date; leader_pages are the leader's, for the record",
+    "attempt_count": 1,
+    "attempts": [
+     {
+      "at": 1795893173,
+      "by": "0xe6244596e7d75cda3bfa939d70587482cc149192",
+      "kind": "NOTHING",
+      "leader_pages": [
+       "INTENT"
+      ],
+      "mode": "first"
+     }
+    ],
+    "bought_at": 1795892001,
+    "buy_by": "2026-11-28 19:08",
+    "buyer": "0x939120c216346a97b51a0745a057976c0b9409f3",
+    "clock": 1795894836,
+    "created": 1795891904,
+    "decided": {
+     "at": 1795894836,
+     "by": "0xe6244596e7d75cda3bfa939d70587482cc149192",
+     "why": "no failure-to-pay notice in the reading period"
+    },
+    "digest": "5b9488a4bdaf467455065adf9e0a979ba931e4fbca795e3b1be6601184cf175b",
+    "due": {
+     "amount": "100000000000000000",
+     "to": "0x0be3c6e20de799f841873bae35031fbe3ac17a6d"
+    },
+    "final": true,
+    "finalized": true,
+    "first": null,
+    "id": "4",
+    "premium": "2500000000000000",
+    "reading_closes": "2026-11-28 19:40",
+    "reading_opens": "2026-11-28 19:10",
+    "seller": "0x0be3c6e20de799f841873bae35031fbe3ac17a6d",
+    "state": "EXPIRED",
+    "terms": {
+     "bond_name": "Calderbrook Energy plc 6.25% Notes due 2029",
+     "buy_by": "2026-11-28 19:08",
+     "buyer": "",
+     "confirm_gap_minutes": 15,
+     "confirm_window_minutes": 30,
+     "coupon_date": "2026-11-16",
+     "grace_end": "2026-11-28 19:10",
+     "isin": "QZCALDRB2906",
+     "issuer_domain": "calderbrook-energy.example",
+     "notice_pages": [
+      {
+       "source": "Harrowgate Trustee Services Ltd",
+       "url": "https://privatecredit.brilliantnodes.com/coupon-cover/b1/whether-condition/notices.html"
+      }
+     ],
+     "payout_wei": "100000000000000000",
+     "premium_bps": 250,
+     "reading_minutes": 30
+    }
+   }
+  },
+  "totals": {
+   "accounted_for": "0",
+   "covers": 4,
+   "credited": "0",
+   "locked": "0",
+   "pending": "0",
+   "readings": 5
+  },
+  "contract_balance": "319999999999999999",
+  "claimable": {
+   "seller": 0,
+   "buyer": 0,
+   "carol": 0
+  },
+  "read_at": "2026-11-28 20:12:49"
+ },
+ "after_finality": {
+  "totals": {
+   "accounted_for": "0",
+   "covers": 4,
+   "credited": "0",
+   "locked": "0",
+   "pending": "0",
+   "readings": 5
+  },
+  "contract_balance": "0",
+  "read_at": "2026-11-28 20:43:49",
+  "withdrawals_finalized": true,
+  "wallets": {
+   "seller": "407097621329986766",
+   "buyer": "182325789809990942",
+   "carol": "89860199969992414"
+  }
+ },
+ "summary": {
+  "outcomes": {
+   "cancelled": "WITHDRAWN",
+   "normal": "TRIGGERED",
+   "retracted": "NOT_CONFIRMED",
+   "whether-condition": "EXPIRED"
+  },
+  "as_expected": true,
+  "transactions": 19,
+  "steps_as_expected": 19,
+  "steps": 19,
+  "checks_ok": 20,
+  "checks": 20
+ },
+ "validator_votes": {
+  "note": "each validator's vote is FINISHED_WITH_RETURN (its own reading\ngave the leader's kind, ISIN and coupon date), NONDET_DISAGREE (it did not), TIMEOUT or NOT_VOTED. Neither the\nchain nor the explorer stores a disagreeing validator's own reading or the reason it disagreed, so a page\nthat did not load, a copy refused by the contract's checks (no reading) and a different decided kind all\nshow as the same NONDET_DISAGREE. The table says so in each row instead of guessing.",
+  "summary": {
+   "readings": 6,
+   "with_disagreement": 4,
+   "votes": {
+    "FINISHED_WITH_RETURN": 19,
+    "NONDET_DISAGREE": 5,
+    "FINISHED_WITH_ERROR": 5,
+    "TIMEOUT": 1
+   },
+   "classes": {
+    "agree": 24,
+    "disagree (NONDET_DISAGREE)": 5,
+    "timeout (did not finish)": 1
+   },
+   "disagreeing_result_hashes": {
+    "0x9710b4cf959c6aaf52bb014a99cc7400950e534aec716a30f8a91d5b4bb0a887": 1,
+    "0x914a55a85836525ce5e82cc2e9077a5450fcfc3be731bdbd17f457c91f1da32b": 1,
+    "0x4c9a9c3279e8d4a194e8d878693735655f5d945abea993c197b16be147cc0036": 1,
+    "0x79535a08fcfe29f5d24a5bbc930984bacec1086779c155e58b92ed6466e54f7a": 1
+   },
+   "distinct_agreeing_result_hashes": 6,
+   "any_validator_shown_with_a_different_decided_kind": "unknown: not recorded on chain"
+  },
+  "readings": [
+   {
+    "n": 11,
+    "label": "first reading: retracted",
+    "case": "retracted",
+    "tx": "0xffb3a42d94dfb12d01f288d8e1a3cb027e58df1ea5e7dc5a05aef94f5df778e3",
+    "result": "MAJORITY_AGREE",
+    "execution": "FINISHED_WITH_RETURN",
+    "leader_reading": {
+     "kind": "FAILURE",
+     "leader_pages": [
+      "FAILURE"
+     ],
+     "mode": "first",
+     "at": 1795893044
+    },
+    "rounds_on_explorer": 0,
+    "explorer_rounds": [],
+    "validators": [
+     {
+      "address": "0x76D18f671B22A6c60abbce39cD0893EcbcA78977",
+      "leader": false,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0xb43ad11f5ed78c33f4323f3cdee960dce8a1ead0a9b65b09f7fb0c3365669f84",
+      "class": "agree"
+     },
+     {
+      "address": "0x912FC835ccC5C9226e45699A8E323D79fbc329E0",
+      "leader": false,
+      "vote": "NONDET_DISAGREE",
+      "result_hash": "0x9710b4cf959c6aaf52bb014a99cc7400950e534aec716a30f8a91d5b4bb0a887",
+      "class": "disagree (NONDET_DISAGREE)"
+     },
+     {
+      "address": "0x9D9A0390899B66F4803C9152F14CE9A8518aeCbb",
+      "leader": true,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0xb43ad11f5ed78c33f4323f3cdee960dce8a1ead0a9b65b09f7fb0c3365669f84",
+      "class": "agree"
+     },
+     {
+      "address": "0xf368F2e7262EfAB643ED6E1deF8616D8468A1514",
+      "leader": false,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0xb43ad11f5ed78c33f4323f3cdee960dce8a1ead0a9b65b09f7fb0c3365669f84",
+      "class": "agree"
+     },
+     {
+      "address": "0xE9259007EF1de0d8dE1998cd6bc24A00E7958F78",
+      "leader": false,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0xb43ad11f5ed78c33f4323f3cdee960dce8a1ead0a9b65b09f7fb0c3365669f84",
+      "class": "agree"
+     }
+    ],
+    "agreeing": 4,
+    "disagreeing": 1,
+    "disagreement_reason": "NONDET_DISAGREE: its own reading did not give the leader's kind, ISIN and date; whether it was no reading (page not loaded, copy refused) or a different decided kind is not recorded on chain or on the explorer",
+    "disagreeing_result_hashes": [
+     "0x9710b4cf959c6aaf52bb014a99cc7400950e534aec716a30f8a91d5b4bb0a887"
+    ]
+   },
+   {
+    "n": 12,
+    "label": "first reading: normal",
+    "case": "normal",
+    "tx": "0x3a2318ea8735ba52c10794d66ab3017878c318aee3d05aed82db3884d06cc271",
+    "result": "MAJORITY_AGREE",
+    "execution": "FINISHED_WITH_RETURN",
+    "leader_reading": {
+     "kind": "FAILURE",
+     "leader_pages": [
+      "FAILURE"
+     ],
+     "mode": "first",
+     "at": 1795893111
+    },
+    "rounds_on_explorer": 0,
+    "explorer_rounds": [],
+    "validators": [
+     {
+      "address": "0x2fd8b3Ce65Ca330A9ede089A3eF206d4E525eaD9",
+      "leader": true,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0xeaddf84b5f81183631961129abbf959bf74a89c28245914b1b64674ba66d9271",
+      "class": "agree"
+     },
+     {
+      "address": "0x4Fe20b9431357a539aA67f1Fa8B73BDf5Bf2dD82",
+      "leader": false,
+      "vote": "NONDET_DISAGREE",
+      "result_hash": "0x914a55a85836525ce5e82cc2e9077a5450fcfc3be731bdbd17f457c91f1da32b",
+      "class": "disagree (NONDET_DISAGREE)"
+     },
+     {
+      "address": "0xDE5BBCfC1923d6DA53111d60C6BeDdAda5187E44",
+      "leader": false,
+      "vote": "NONDET_DISAGREE",
+      "result_hash": "0x914a55a85836525ce5e82cc2e9077a5450fcfc3be731bdbd17f457c91f1da32b",
+      "class": "disagree (NONDET_DISAGREE)"
+     },
+     {
+      "address": "0xC36F3428B5D14aA1fDe17DdC030a7E236E58275B",
+      "leader": false,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0xeaddf84b5f81183631961129abbf959bf74a89c28245914b1b64674ba66d9271",
+      "class": "agree"
+     },
+     {
+      "address": "0x7507d4eA7eAd36038Ccc5B781b306B505ddd87Cf",
+      "leader": false,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0xeaddf84b5f81183631961129abbf959bf74a89c28245914b1b64674ba66d9271",
+      "class": "agree"
+     }
+    ],
+    "agreeing": 3,
+    "disagreeing": 2,
+    "disagreement_reason": "NONDET_DISAGREE: its own reading did not give the leader's kind, ISIN and date; whether it was no reading (page not loaded, copy refused) or a different decided kind is not recorded on chain or on the explorer",
+    "disagreeing_result_hashes": [
+     "0x914a55a85836525ce5e82cc2e9077a5450fcfc3be731bdbd17f457c91f1da32b"
+    ]
+   },
+   {
+    "n": 13,
+    "label": "confirming reading at once (refused: the gap)",
+    "case": "normal",
+    "tx": "0x9239a5958f40ccff2cc84ea6ff382c9bcfa103411ded11ac3e891f8173257ba4",
+    "result": "MAJORITY_AGREE",
+    "execution": "FINISHED_WITH_ERROR",
+    "leader_reading": null,
+    "rounds_on_explorer": 0,
+    "explorer_rounds": [],
+    "validators": [
+     {
+      "address": "0xDE5BBCfC1923d6DA53111d60C6BeDdAda5187E44",
+      "leader": false,
+      "vote": "FINISHED_WITH_ERROR",
+      "result_hash": "0x0662f8b076e25b3d3e80bcfe06c03349029203c6bbea5faf16580bd2d8f5f69b",
+      "class": "agree"
+     },
+     {
+      "address": "0x76D18f671B22A6c60abbce39cD0893EcbcA78977",
+      "leader": false,
+      "vote": "FINISHED_WITH_ERROR",
+      "result_hash": "0x0662f8b076e25b3d3e80bcfe06c03349029203c6bbea5faf16580bd2d8f5f69b",
+      "class": "agree"
+     },
+     {
+      "address": "0xC0f47778DE3770bfDce4F0802716029A0cccD6c5",
+      "leader": false,
+      "vote": "FINISHED_WITH_ERROR",
+      "result_hash": "0x0662f8b076e25b3d3e80bcfe06c03349029203c6bbea5faf16580bd2d8f5f69b",
+      "class": "agree"
+     },
+     {
+      "address": "0x5168332a5956A723d73CC3557059a3974E06e16B",
+      "leader": true,
+      "vote": "FINISHED_WITH_ERROR",
+      "result_hash": "0x0662f8b076e25b3d3e80bcfe06c03349029203c6bbea5faf16580bd2d8f5f69b",
+      "class": "agree"
+     },
+     {
+      "address": "0x7507d4eA7eAd36038Ccc5B781b306B505ddd87Cf",
+      "leader": false,
+      "vote": "FINISHED_WITH_ERROR",
+      "result_hash": "0x0662f8b076e25b3d3e80bcfe06c03349029203c6bbea5faf16580bd2d8f5f69b",
+      "class": "agree"
+     }
+    ],
+    "agreeing": 5,
+    "disagreeing": 0,
+    "disagreement_reason": "none",
+    "disagreeing_result_hashes": []
+   },
+   {
+    "n": 14,
+    "label": "first reading: whether-condition",
+    "case": "whether-condition",
+    "tx": "0x7e4c8e7acc4c170399080e3d85ea837e95bff36e4284151677d08789c9f6c1ff",
+    "result": "MAJORITY_AGREE",
+    "execution": "FINISHED_WITH_RETURN",
+    "leader_reading": {
+     "kind": "NOTHING",
+     "leader_pages": [
+      "INTENT"
+     ],
+     "mode": "first",
+     "at": 1795893173
+    },
+    "rounds_on_explorer": 0,
+    "explorer_rounds": [],
+    "validators": [
+     {
+      "address": "0xC0f47778DE3770bfDce4F0802716029A0cccD6c5",
+      "leader": false,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0x94350b398c3fe05148fea0ca1ff029b2ea59b5c39e518b3a9a520f0155c45d97",
+      "class": "agree"
+     },
+     {
+      "address": "0x947F285e0Cfa6ef8AEB0F7de6a1007F63C5837A9",
+      "leader": true,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0x94350b398c3fe05148fea0ca1ff029b2ea59b5c39e518b3a9a520f0155c45d97",
+      "class": "agree"
+     },
+     {
+      "address": "0x6Eb53260b0A5d7755a54d3de38Aee28d5B0853ec",
+      "leader": false,
+      "vote": "TIMEOUT",
+      "result_hash": "0x4c9a9c3279e8d4a194e8d878693735655f5d945abea993c197b16be147cc0036",
+      "class": "timeout (did not finish)"
+     },
+     {
+      "address": "0xFcfb283546cbdDEe8c12F204c3aF79caB9581F34",
+      "leader": false,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0x94350b398c3fe05148fea0ca1ff029b2ea59b5c39e518b3a9a520f0155c45d97",
+      "class": "agree"
+     },
+     {
+      "address": "0x66C81827d02f369EA11ca4Eff085496Bc5afC13A",
+      "leader": false,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0x94350b398c3fe05148fea0ca1ff029b2ea59b5c39e518b3a9a520f0155c45d97",
+      "class": "agree"
+     }
+    ],
+    "agreeing": 4,
+    "disagreeing": 1,
+    "disagreement_reason": "TIMEOUT: the validator did not finish in time (no result)",
+    "disagreeing_result_hashes": [
+     "0x4c9a9c3279e8d4a194e8d878693735655f5d945abea993c197b16be147cc0036"
+    ]
+   },
+   {
+    "n": 15,
+    "label": "confirming reading: retracted",
+    "case": "retracted",
+    "tx": "0xbc268fc23a54ca757d9e42694f4233c096d34832cc8ee37a9d6b43bd6bdc9c62",
+    "result": "MAJORITY_AGREE",
+    "execution": "FINISHED_WITH_RETURN",
+    "leader_reading": {
+     "kind": "NO_FAILURE",
+     "leader_pages": [
+      "PAID"
+     ],
+     "mode": "confirm",
+     "at": 1795893995
+    },
+    "rounds_on_explorer": 0,
+    "explorer_rounds": [],
+    "validators": [
+     {
+      "address": "0x9163d5D66600A42DC83251b0b1c818dcAf02A79A",
+      "leader": false,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0x492aebba565e75bcb5320030cb70b4e8e7fc7bc4fc8ea1e1affaecf7f7d09f2d",
+      "class": "agree"
+     },
+     {
+      "address": "0xE9259007EF1de0d8dE1998cd6bc24A00E7958F78",
+      "leader": true,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0x492aebba565e75bcb5320030cb70b4e8e7fc7bc4fc8ea1e1affaecf7f7d09f2d",
+      "class": "agree"
+     },
+     {
+      "address": "0x673172922d695aEfFFF895AEC62209D60daea453",
+      "leader": false,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0x492aebba565e75bcb5320030cb70b4e8e7fc7bc4fc8ea1e1affaecf7f7d09f2d",
+      "class": "agree"
+     },
+     {
+      "address": "0xDE5BBCfC1923d6DA53111d60C6BeDdAda5187E44",
+      "leader": false,
+      "vote": "NONDET_DISAGREE",
+      "result_hash": "0x79535a08fcfe29f5d24a5bbc930984bacec1086779c155e58b92ed6466e54f7a",
+      "class": "disagree (NONDET_DISAGREE)"
+     },
+     {
+      "address": "0x4Fe20b9431357a539aA67f1Fa8B73BDf5Bf2dD82",
+      "leader": false,
+      "vote": "NONDET_DISAGREE",
+      "result_hash": "0x79535a08fcfe29f5d24a5bbc930984bacec1086779c155e58b92ed6466e54f7a",
+      "class": "disagree (NONDET_DISAGREE)"
+     }
+    ],
+    "agreeing": 3,
+    "disagreeing": 2,
+    "disagreement_reason": "NONDET_DISAGREE: its own reading did not give the leader's kind, ISIN and date; whether it was no reading (page not loaded, copy refused) or a different decided kind is not recorded on chain or on the explorer",
+    "disagreeing_result_hashes": [
+     "0x79535a08fcfe29f5d24a5bbc930984bacec1086779c155e58b92ed6466e54f7a"
+    ]
+   },
+   {
+    "n": 16,
+    "label": "confirming reading: normal",
+    "case": "normal",
+    "tx": "0xb56960095670a6e08016faed135a8c76693d5d40f776648e644c592a521a4434",
+    "result": "MAJORITY_AGREE",
+    "execution": "FINISHED_WITH_RETURN",
+    "leader_reading": {
+     "kind": "FAILURE",
+     "leader_pages": [
+      "FAILURE"
+     ],
+     "mode": "confirm",
+     "at": 1795894066
+    },
+    "rounds_on_explorer": 0,
+    "explorer_rounds": [],
+    "validators": [
+     {
+      "address": "0x42e2B118D4A41734e176BA16232381aa05F9068A",
+      "leader": false,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0xd110a19d5a79419c4da7256a29e81b982cf75210604a6cf81c4945f83ab9b838",
+      "class": "agree"
+     },
+     {
+      "address": "0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264",
+      "leader": true,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0xd110a19d5a79419c4da7256a29e81b982cf75210604a6cf81c4945f83ab9b838",
+      "class": "agree"
+     },
+     {
+      "address": "0x2359d6786D21c9C7c59C287b5c7057F0311D03ED",
+      "leader": false,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0xd110a19d5a79419c4da7256a29e81b982cf75210604a6cf81c4945f83ab9b838",
+      "class": "agree"
+     },
+     {
+      "address": "0x9163d5D66600A42DC83251b0b1c818dcAf02A79A",
+      "leader": false,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0xd110a19d5a79419c4da7256a29e81b982cf75210604a6cf81c4945f83ab9b838",
+      "class": "agree"
+     },
+     {
+      "address": "0x7F1b585874512E2C82de69536782b68e4Befb42c",
+      "leader": false,
+      "vote": "FINISHED_WITH_RETURN",
+      "result_hash": "0xd110a19d5a79419c4da7256a29e81b982cf75210604a6cf81c4945f83ab9b838",
+      "class": "agree"
+     }
+    ],
+    "agreeing": 5,
+    "disagreeing": 0,
+    "disagreement_reason": "none",
+    "disagreeing_result_hashes": []
+   }
+  ]
+ },
+ "returned": [
+  {
+   "role": "seller",
+   "from": "0x0be3C6E20dE799F841873baE35031fbE3aC17A6d",
+   "to": "0x6A77Fedbd2a48719ACeE9cCf88f2F35F841F6E9d",
+   "wei": "407097411329986766",
+   "gas": 21000,
+   "gas_price_wei": "10000000",
+   "tx": "0x41c674cd047d1ded155896200c7429891e1459284fa588da85393c9b1e277c7c",
+   "ok": true,
+   "receipt": {
+    "status": 1,
+    "gasUsed": 21000,
+    "blockNumber": 736266,
+    "read_with": "eth_getTransactionReceipt after the transfer (the helper's own wait gave null)"
+   },
+   "balance_before": "407097621329986766",
+   "balance_after": "0",
+   "at": "2026-11-28 20:53:09"
+  },
+  {
+   "role": "buyer",
+   "from": "0x939120C216346a97B51a0745A057976C0B9409f3",
+   "to": "0x6A77Fedbd2a48719ACeE9cCf88f2F35F841F6E9d",
+   "wei": "182325579809990942",
+   "gas": 21000,
+   "gas_price_wei": "10000000",
+   "tx": "0x567d440c0cf0041b1cc97cff0c56677ab2042d9f932a9404fcdc97c210959d2b",
+   "ok": true,
+   "receipt": {
+    "status": 1,
+    "gasUsed": 21000,
+    "blockNumber": 736323,
+    "read_with": "eth_getTransactionReceipt after the transfer (the helper's own wait gave null)"
+   },
+   "balance_before": "182325789809990942",
+   "balance_after": "0",
+   "at": "2026-11-28 20:59:20"
+  },
+  {
+   "role": "carol",
+   "from": "0xE6244596E7d75cda3BfA939D70587482CC149192",
+   "to": "0x6A77Fedbd2a48719ACeE9cCf88f2F35F841F6E9d",
+   "wei": "89859989969992414",
+   "gas": 21000,
+   "gas_price_wei": "10000000",
+   "tx": "0x7b66e46bdc4a2a6e64c3097005977e00e2c44bfb093bc535f07c2c9658d19e30",
+   "ok": true,
+   "receipt": {
+    "status": 1,
+    "gasUsed": 21000,
+    "blockNumber": 736329,
+    "read_with": "eth_getTransactionReceipt after the transfer (the helper's own wait gave null)"
+   },
+   "balance_before": "89860199969992414",
+   "balance_after": "0",
+   "at": "2026-11-28 21:05:31"
+  }
+ ],
+ "gen": {
+  "funded_wei": {
+   "seller": "500000000000000000",
+   "buyer": "90000000000000000",
+   "carol": "90000000000000000"
+  },
+  "funded_from": "0x6A77Fedbd2a48719ACeE9cCf88f2F35F841F6E9d",
+  "wallets_after_run_wei": {
+   "seller": "407097621329986766",
+   "buyer": "182325789809990942",
+   "carol": "89860199969992414"
+  },
+  "returned_wei": "679282981109970122",
+  "returned_gen": 0.6792829811099701,
+  "spent_on_run_fees_wei": "716388890029878",
+  "spent_on_return_gas_wei": "630000000000",
+  "wallets_left_wei": {
+   "seller": "0",
+   "buyer": "0",
+   "carol": "0"
+  }
+ }
+}

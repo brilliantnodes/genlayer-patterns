@@ -197,9 +197,12 @@ class FakeBradbury:
     def fees(self):
         return {"plain": 4000000000010352, "internal": 8000400000020704, "payee": 4100400000010352}
 
-    def transfer(self, role, to, amount):
+    def gas_price(self, role, to):
+        return 10**7, 21000
+
+    def transfer(self, role, to, amount, gas_price):
         a = self.acc[role].lower()
-        self.balances[a] -= amount + 21000 * 10**7
+        self.balances[a] -= amount + 21000 * gas_price
         assert self.balances[a] >= 0
         self.balances[to.lower()] = self.balances.get(to.lower(), 0) + amount
         return {"ok": True, "hash": "0x" + "ab" * 32, "receipt": {"status": "success"}}
@@ -262,10 +265,10 @@ def test_dry_run_clean(fake):
     n = sum(1 for s in run.rec["steps"] if s["tx"])
     print(f"\nclean dry run: {n} transactions, {len(run.rec['checks'])} checks, {round((clock.t - t0) / 60)} virtual minutes")
     print("\n".join(lines))
-    # the GEN goes back, 0.005 left in each wallet
+    # the GEN goes back, only the transfer's gas kept: each wallet ends at 0
     lb.return_gen(ch, run.rec_path, "0x6A77Fedbd2a48719ACeE9cCf88f2F35F841F6E9d", out=lambda s: None)
     for r in lb.ROLES:
-        assert lb.KEEP <= ch.balance(run.rec["accounts"][r]) < lb.KEEP + 10**15
+        assert ch.balance(run.rec["accounts"][r]) == 0
     rec = json.loads(run.rec_path.read_text())
     assert len(rec["returned"]) == 3
 
