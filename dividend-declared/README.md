@@ -4,7 +4,7 @@ A GenLayer Intelligent Contract that **runs a cash dividend on a tokenized share
 
 Contract: [`contracts/dividend_declared.py`](contracts/dividend_declared.py) · design note: [`DESIGN.md`](DESIGN.md) · tests: [`tests/direct/`](tests/direct/) · MIT. Every company, ISIN and figure here is fictional (ISINs use the user-assigned prefix `ZZ`, which names no country, and pass the check digit); only test GEN moves. Nothing here is legal or investment advice.
 
-**Live on GenLayer Studio:** contract [`0x3109aA970B00536FFF9bC73589F3Af8d267b9833`](https://studio.genlayer.com/?import-contract=0x3109aA970B00536FFF9bC73589F3Af8d267b9833) (open in Studio), run s3 on 27 Nov 2026, the current contract after two independent reviews (deployed code byte-identical to [`contracts/dividend_declared.py`](contracts/dividend_declared.py), sha256 `c24e15ba…6ed1`): 5 dividends, all 5 ended as their pages were built to, every step by the script; see [Live results](#live-results-on-studio-run-s3). The earlier runs s2 (review-1 contract `0xFf5B0a7CA0d9d44dB16208Be5de962D25801CC69`, 15 cases) and s1 (phase-1 contract `0xF838D39AF210e46545E2D89bd35C11A2F3Be901C`, 13 cases) are kept below it.
+**Live on GenLayer Studio:** contract [`0x9Eaa96D79C1a8fD70972b9261eD91A1E09948818`](https://studio.genlayer.com/?import-contract=0x9Eaa96D79C1a8fD70972b9261eD91A1E09948818) (open in Studio), run s4 on 28 Nov 2026, the current contract after two independent reviews and a final check (deployed code byte-identical to [`contracts/dividend_declared.py`](contracts/dividend_declared.py), sha256 `75c5eade…6fba`): 5 dividends, all 5 ended as their pages were built to, every step by the script; see [Live results](#live-results-on-studio-run-s4). Earlier runs on earlier versions of the contract are kept below it: s3 (`0x3109aA970B00536FFF9bC73589F3Af8d267b9833`, review 2), s2 (review 1) and s1 (phase 1).
 
 ## The problem
 
@@ -141,6 +141,24 @@ python3 tools/verify.py examples/live-studio-<tag>.json
 ```
 
 15 dividends on one share (Bob 700 shares, Carol 300; run s2; s1 had the first 13): confirmed, amended (24.5p to 20.0p), cancelled, page taken down, a history table, proposed then approved, "has not been cancelled" at the second reading (a no reading: the first reading stands), "will be declared at the general meeting" (not declared, then lapsed), and seven refusals (wrong company, two rows, a planted line, a planted cancellation in the key line, planted end-of-data markers, a comparative amount, cents of no stated currency). Pages that change at a set time carry both versions and a short script that shows the right one for the reader's clock, as ClaimEscrow's register pages do; the later version is base64 in the script, so no reader sees both at once.
+
+## Live results on Studio (run s4)
+
+Contract [`0x9Eaa96D79C1a8fD70972b9261eD91A1E09948818`](https://studio.genlayer.com/?import-contract=0x9Eaa96D79C1a8fD70972b9261eD91A1E09948818) (the final contract, commit 32141a0), deployed 28 Nov 2026 08:22 UTC (0x626a…369d); E0 08:45 UTC: record time 09:17, payment time 09:30, confirm close 10:00. Bob held 700 shares and Carol 300; Bob moved 100 to Carol at E0 (counted) and 200 after the record time (not counted): every claim used 600 / 400. Record: [`examples/live-studio-s4.json`](examples/live-studio-s4.json); check against the chain: [`examples/live-studio-s4-check.json`](examples/live-studio-s4-check.json).
+
+| Dividend (page) | Readings (transaction) | Outcome | Holders paid (GEN) | Back to the issuer (GEN) |
+|---|---|---|---|---|
+| confirmed | READ DECLARED 24.5p (0x8fbd…dc15); second reading before the payment time refused (0xd9a4…d31e); READ DECLARED (0xc6cc…8462) | **PAY_CONFIRMED** | 10.000000000000000006 | 0.000000000000000001 (1 wei dust) |
+| cancelled (the s1 wording: "The previously declared final dividend of 24.5p per share (record date …) has been cancelled by the Board and will not be paid.") | READ DECLARED (0x1c74…f28f); READ CANCELLED (0x9b27…293e) | **CANCELLED** | 0 | 5 |
+| other-cancelled ("…will be paid as declared; the special dividend announced in June has been cancelled" from the payment time) | READ DECLARED (0x3c53…b3da); a cancellation in another clause: NO_READING N2_STATUS (0x0aad…830e); settle after the confirm close | **PAY_FIRST_STANDS** | 5 | 0 |
+| since-cancelled ("…was declared on 1 October; it has since been cancelled.") | NO_READING N2_STATUS (0xcd67…5b95); settle at the payment time | **LAPSED** | 0 | 1 |
+| bracketed-withdrawn ("Final dividend of 24.5p per share (share buyback programme withdrawn), …") | NO_READING N2_STATUS (0x52b2…6f5a); settle at the payment time | **LAPSED** | 0 | 1 |
+
+- **All five as designed, every step sent by the script; nothing by hand.** The switching pages were seen switched at the second reading.
+- **Final-check rules on the live chain:** a cancellation in another clause of the line, whether this dividend's own ("it has since been cancelled") or another's, refused the line and never decided; a status word in brackets refused the line. The usual cancellation wording was read as CANCELLED.
+- **Money:** 22.2 GEN + 7 wei paid in (two refused declarations credited back); all of it withdrawn; contract balance 0 after the withdrawals finalized; `totals()` adds up. All 4 claims exactly floor(pool x shares / 1000) against the record-time balances. Each decision was marked finalized by its own `on="finalized"` message 36 to 122 seconds after it; no claim or release ran before the mark.
+- **verify.py:** all 33 transactions match the chain; all 5 outcomes as built; balance reconciles; the deployed code (read with `gen_getContractCode`) is byte-identical to the repository's contract (sha256 `75c5eade26fb03e7a333ca1dac154011075f31ad77ec835ccaa1615e396b6fba`).
+- **An earlier start of s4 was stopped before E0.** Started at 06:41 UTC for an earlier E0, it was killed when the shell that started it ended, after deploying `0x2e636C073AF063f0a5a8aA29dB9DFF485c5ed01f` and sending the declarations only: no reading, claim or withdrawal. Its partial record is kept as [`examples/live-studio-s4-stopped-0642.json`](examples/live-studio-s4-stopped-0642.json); the pages were regenerated for E0 08:45 and the run above was started afresh on a new contract.
 
 ## Live results on Studio (run s3)
 
