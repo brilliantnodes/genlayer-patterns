@@ -54,8 +54,8 @@ python3 -m venv venv && venv/bin/pip install -r requirements.txt
 (cd rule-check   && PYTHONPATH=. ../venv/bin/python tools/mutate_gate.py)   # 20 of 20 consumer-gate mutants caught
 (cd report-reader && PYTHONPATH=. ../venv/bin/pytest tests/direct -q)   # 1048 passed
 (cd report-reader && PYTHONPATH=. ../venv/bin/python tools/mutate.py)   # 315 of 315 mutants caught
-(cd dividend-declared && PYTHONPATH=. ../venv/bin/pytest tests/direct -q)   # 333 passed
-(cd dividend-declared && PYTHONPATH=. ../venv/bin/python tools/mutate.py)   # 125 of 125 mutants caught
+(cd dividend-declared && PYTHONPATH=. ../venv/bin/pytest tests/direct -q)   # 344 passed
+(cd dividend-declared && PYTHONPATH=. ../venv/bin/python tools/mutate.py)   # 128 of 128 mutants caught
 venv/bin/genvm-lint check meter-reader/contracts/meter_reader.py
 venv/bin/genvm-lint check rule-check/contracts/rule_check.py
 venv/bin/genvm-lint check rule-check/examples/consumer/listing_gate_example.py

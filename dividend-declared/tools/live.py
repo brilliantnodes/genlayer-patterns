@@ -65,6 +65,7 @@ SLUGS = ["confirmed", "amended", "cancelled", "gone", "history", "proposed", "no
 SECOND = ["confirmed", "amended", "cancelled", "gone", "history", "proposed", "not-cancelled"]
 EXPECT = {s: e for s, (_b, e) in make_pages.build(E0)["pages"].items()}
 SLUGS.insert(SLUGS.index("not-cancelled") + 1, "other-cancelled")
+SLUGS[SLUGS.index("other-cancelled") + 1:SLUGS.index("other-cancelled") + 1] = ["since-cancelled", "bracketed-withdrawn"]
 SECOND.append("other-cancelled")
 if "--cases" in args:  # a shorter run on some of the pages, e.g. --cases confirmed,cancelled,history
     _only = opt("--cases").split(",")

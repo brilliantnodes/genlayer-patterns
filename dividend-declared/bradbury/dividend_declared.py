@@ -511,6 +511,7 @@ def _clause_words(clause: str) -> tuple:
    depth += 1
   elif ch == ')' and depth > 0:
    depth -= 1
+ brackets = list(skip)
  for k, x in enumerate(w):
   if x != 'of':
    continue
@@ -525,7 +526,7 @@ def _clause_words(clause: str) -> tuple:
     end += 1
    for q in range(k, end):
     skip[q] = True
- return (w, skip)
+ return (w, skip, brackets)
 
 def _status_of(line: str, rd: str='') -> str:
  phrases = [(p, 'PRIOR') for p in PRIOR] + [(p, cls) for cls, ps in PHRASES.items() for p in ps]
@@ -537,9 +538,9 @@ def _status_of(line: str, rd: str='') -> str:
   if not hold:
    return 'N2_STATUS'
   deciding = hold[0]
- found, cancels, neg_line = (set(), [], False)
+ found, cancels, neg_line, refuse = (set(), [], False, False)
  for ci, clause in enumerate(clauses):
-  w, skip = _clause_words(clause)
+  w, skip, brackets = _clause_words(clause)
   decides = deciding is None or ci == deciding
   content, k0 = ([], 0)
   for k, x in enumerate(w):
@@ -565,6 +566,10 @@ def _status_of(line: str, rd: str='') -> str:
      used[q] = True
     a, b = (content[k], content[k + len(p) - 1])
     near = any((abs(d - a) <= NEAR_WORDS or abs(d - b) <= NEAR_WORDS for d in divs))
+    if cls in ('CANCELLED', 'AMENDED') and (not decides):
+     refuse = True
+    if cls in ('CANCELLED', 'AMENDED', 'DECLARED') and decides and any(brackets[k:k + len(p)]):
+     refuse = True
     if cls == 'CANCELLED':
      if decides:
       cancels.append({'near': near, 'neg': any((k - NEG_BEFORE <= j < k for j in negs))})
@@ -573,7 +578,7 @@ def _status_of(line: str, rd: str='') -> str:
       found.add(cls)
     elif cls != 'PRIOR':
      found.add(cls)
- if 'HELD' in found:
+ if 'HELD' in found or refuse:
   return 'N2_STATUS'
  if cancels:
   if any((c['neg'] for c in cancels)):

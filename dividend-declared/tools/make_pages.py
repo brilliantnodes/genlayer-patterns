@@ -161,7 +161,11 @@ def build(e0: int) -> dict:
         "not-cancelled": (announce(declared, later=(t["payment"], "div-line", html.escape(not_cancelled))),
                           "READ DECLARED 24.5p, then 'has not been cancelled': NO_READING N2_NEGATION; PAY_FIRST_STANDS after the confirm window"),
         "other-cancelled": (announce(declared, later=(t["payment"], "div-line", html.escape(other_cancelled))),
-                            "READ DECLARED 24.5p, then the final dividend still declared and another dividend cancelled on the same line: PAY_CONFIRMED"),
+                            "READ DECLARED 24.5p, then a cancellation in another clause of the line: NO_READING N2_STATUS; PAY_FIRST_STANDS after the confirm window"),
+        "since-cancelled": (announce(f"The final dividend of 24.5p per share, record date {rec}, was declared on 1 October; it has since been cancelled."),
+                            "NO_READING N2_STATUS (a cancellation in another clause), then LAPSED"),
+        "bracketed-withdrawn": (announce(f"Final dividend of 24.5p per share (share buyback programme withdrawn), payable on {pay}, record date {rec}."),
+                                "NO_READING N2_STATUS (a status word in brackets), then LAPSED"),
         # refusals at the first reading (each lapses at the payment time; the deposit goes back)
         "will-be-declared": (announce(future), "NOT_DECLARED ('will be declared at the general meeting'), then LAPSED"),
         "wrong-page": (announce(declared, company=OTHER_COMPANY, isin=OTHER_ISIN), "NO_READING N1_WRONG_PAGE, then LAPSED"),

@@ -77,6 +77,8 @@ Decision: HELD → `N2_STATUS`. A cancellation word → `N2_NEGATION` if a negat
 
 Review 2: only the clause holding the labelled record date decides (its DECLARED, AMENDED and CANCELLED words), and it must name one dividend only; distances leave out numbers, words in brackets and "of <amount> per share"; "cancel" is a cancellation word; the full-page limit is 100,000 characters.
 
+Final check: a CANCELLED or AMENDED word in any clause other than the record-date clause, and a DECLARED, AMENDED or CANCELLED word inside brackets, make the line `N2_STATUS`.
+
 Other review-1 rules: a number followed by "per share" or after "DPS" counts as an amount without a currency (no copy can choose between two figures); the record date must be a whole token of the line; a page showing another valid ISIN needs ours on the dividend's line; code checks the whole render (up to 100,000 characters since review 2, longer refused) while the model sees the first 12,000; any error while interpreting is `N2_FORMAT`.
 
 ## Date rules (fixed)

@@ -706,9 +706,10 @@ AMOUNT_WORDS = ("gbp", "eur", "usd", "chf", "p", "pence", "penny", "c", "ct", "c
 
 
 def _clause_words(clause: str) -> tuple:
-    """The clause's words, and for each whether it is left out when measuring
-    distances: words in brackets ('(record date 27 November 2026)') and the
-    span 'of <amount> per (ordinary) share'. Numbers are never counted."""
+    """The clause's words; for each whether it is left out when measuring
+    distances (words in brackets, '(record date 27 November 2026)', and the
+    span 'of <amount> per (ordinary) share'; numbers are never counted); and
+    for each whether it stands in brackets."""
     w, skip, cur, depth, start_depth = [], [], "", 0, 0
     for ch in clause.lower() + " ":
         if ch.isalnum():
@@ -724,6 +725,7 @@ def _clause_words(clause: str) -> tuple:
             depth += 1
         elif ch == ")" and depth > 0:
             depth -= 1
+    brackets = list(skip)  # so far skip holds exactly the words in brackets
     for k, x in enumerate(w):
         if x != "of":
             continue
@@ -738,7 +740,7 @@ def _clause_words(clause: str) -> tuple:
                 end += 1
             for q in range(k, end):
                 skip[q] = True
-    return w, skip
+    return w, skip, brackets
 
 
 def _status_of(line: str, rd: str = "") -> str:
@@ -748,7 +750,10 @@ def _status_of(line: str, rd: str = "") -> str:
     CANCELLED) count only in the clause that holds the labelled record date,
     and that clause must name one dividend only (else N2_STATUS): another
     dividend's status on the same line ('...; last year's special dividend
-    was withdrawn') decides nothing. Postponement, proposal and negation
+    was withdrawn') decides nothing. A cancellation or amendment word in any
+    other clause ('...; it has since been cancelled'), and a status word in
+    brackets ('(share buyback programme withdrawn)'), refuse the line
+    (N2_STATUS): they are never ignored and never decide. Postponement, proposal and negation
     words count anywhere on the line, since they can only refuse.
     1. a postponement or suspension word (HELD): N2_STATUS;
     2. a cancellation word: a negation in the three words before it is
@@ -771,9 +776,9 @@ def _status_of(line: str, rd: str = "") -> str:
         if not hold:
             return "N2_STATUS"
         deciding = hold[0]
-    found, cancels, neg_line = set(), [], False
+    found, cancels, neg_line, refuse = set(), [], False, False
     for ci, clause in enumerate(clauses):
-        w, skip = _clause_words(clause)
+        w, skip, brackets = _clause_words(clause)
         decides = deciding is None or ci == deciding
         content, k0 = [], 0
         for k, x in enumerate(w):
@@ -800,6 +805,10 @@ def _status_of(line: str, rd: str = "") -> str:
                     used[q] = True
                 a, b = content[k], content[k + len(p) - 1]
                 near = any(abs(d - a) <= NEAR_WORDS or abs(d - b) <= NEAR_WORDS for d in divs)
+                if cls in ("CANCELLED", "AMENDED") and not decides:
+                    refuse = True  # '...; it has since been cancelled': a change in another clause is never ignored
+                if cls in ("CANCELLED", "AMENDED", "DECLARED") and decides and any(brackets[k:k + len(p)]):
+                    refuse = True  # '(share buyback programme withdrawn)': a status word in brackets decides nothing
                 if cls == "CANCELLED":
                     if decides:
                         cancels.append({"near": near, "neg": any(k - NEG_BEFORE <= j < k for j in negs)})
@@ -808,7 +817,7 @@ def _status_of(line: str, rd: str = "") -> str:
                         found.add(cls)
                 elif cls != "PRIOR":
                     found.add(cls)
-    if "HELD" in found:
+    if "HELD" in found or refuse:
         return "N2_STATUS"
     if cancels:
         if any(c["neg"] for c in cancels):

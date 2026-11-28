@@ -102,9 +102,14 @@ def test_not_cancelled_after_the_payment_time_decides_nothing(mod):
     assert outcome(mod, "not-cancelled", AFTER) == {"kind": "NO_READING", "reason": "N2_NEGATION"}
 
 
-def test_other_dividend_cancelled_keeps_ours_declared(mod):
+def test_other_dividend_cancelled_on_the_line_refuses(mod):
     assert outcome(mod, "other-cancelled", BEFORE) == DECLARED
-    assert outcome(mod, "other-cancelled", AFTER) == DECLARED
+    assert outcome(mod, "other-cancelled", AFTER) == {"kind": "NO_READING", "reason": "N2_STATUS"}
+
+
+@pytest.mark.parametrize("slug", ["since-cancelled", "bracketed-withdrawn"])
+def test_final_check_pages_refuse(mod, slug):
+    assert outcome(mod, slug, BEFORE) == {"kind": "NO_READING", "reason": "N2_STATUS"}
 
 
 def test_will_be_declared_is_not_declared(mod):

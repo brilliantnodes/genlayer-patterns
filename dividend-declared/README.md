@@ -36,7 +36,7 @@ A listed company announces a dividend: an amount per share, a record date, a pay
 
 ### The phrase table (closed; applied by code to the full line, clause by clause)
 
-A clause ends at `;` or at a full stop followed by a space and a letter (`24.5p`, `No. 47`, `Nov. 27` do not end one). **Only the clause that holds the labelled record date decides**: its DECLARED, AMENDED and CANCELLED words count, and it must name one dividend only (else `N2_STATUS`), so another dividend's status on the same line ("...; last year's special dividend was withdrawn", "unlike the interim dividend, which was cancelled") decides nothing. HELD, PROPOSED and negation words count anywhere on the line, since they can only refuse. Distances are in words, leaving out numbers, words in brackets ("(record date 27 November 2026)") and the span "of <amount> per share".
+A clause ends at `;` or at a full stop followed by a space and a letter (`24.5p`, `No. 47`, `Nov. 27` do not end one). **Only the clause that holds the labelled record date decides**: its DECLARED, AMENDED and CANCELLED words count, and it must name one dividend only (else `N2_STATUS`), so another dividend's status on the same line ("...; last year's special dividend was withdrawn", "unlike the interim dividend, which was cancelled") decides nothing. HELD, PROPOSED and negation words count anywhere on the line, since they can only refuse. **A cancellation or amendment word in any other clause refuses the line** (`N2_STATUS`: it may be this dividend's own, "...; it has since been cancelled"), and so does **a status word in brackets** ("(share buyback programme withdrawn)"); a declaration word in another clause is ignored. Distances are in words, leaving out numbers, words in brackets ("(record date 27 November 2026)") and the span "of <amount> per share".
 
 | Class | Phrases | Effect |
 |---|---|---|
@@ -120,16 +120,16 @@ The logged-in portal scan of 4,327 accepted entries (2,000 newest Projects, 2,00
 
 ```bash
 # GenVM v0.2 (Studio): direct mode, pages and model mocked
-PYTHONPATH=. /path/to/venv02/bin/python -m pytest tests/direct -q          # 333 passed
+PYTHONPATH=. /path/to/venv02/bin/python -m pytest tests/direct -q          # 344 passed
 # GenVM v0.6 (Bradbury): the same tests against the ported build
-tools/test_v6.sh /path/to/venv06                                            # 333 passed
+tools/test_v6.sh /path/to/venv06                                            # 344 passed
 # mutation check: each deliberate break must fail the tests
-PYTHONPATH=. /path/to/venv02/bin/python tools/mutate.py                     # 125 of 125 caught
+PYTHONPATH=. /path/to/venv02/bin/python tools/mutate.py                     # 128 of 128 caught
 ```
 
 `tests/direct/test_dividend.py` covers the register, every declaration refusal (each credits the deposit back), every reading outcome and reason, the phrase traps, planted instructions (a planted line elsewhere, a planted cancellation and a planted amount inside the key line, a planted end-of-data marker), wrong pages, both readings, every money path with exact rounding, finality marks, withdrawals, the validator function and time edges (a transfer at the record time counts, one second later does not; a reading stamped before a close but processed after a later write is late). `tests/direct/test_dividend_rules.py` tables the date rules, the number grammar, ISIN check digits, the phrase table, currency markers and footnote marks. `tests/direct/test_dividend_review1.py` holds the probe lines of the first independent review and `tests/direct/test_dividend_review2.py` those of the second (another dividend's status on the line, the usual cancellation wordings, the record-date clause) (review 1: future and conditional wording, postponements, negated or conditional or unrelated cancellations, status words in another clause, another share class on the page, unmarked per-share figures, a record date inside another date, a restated row past the model's 12,000 characters, an error while interpreting). `tests/direct/test_pages.py` reads every live-run page by the contract's own rules, before and after its switch time, with an honest model copy and, where a page plants an instruction, one that obeys it.
 
-**Mutation check** ([`tools/mutate.py`](tools/mutate.py)): **125 of 125** deliberate breaks caught ([`examples/mutation-review2.txt`](examples/mutation-review2.txt): the full run caught 124, and the last after one more test; review 1: 118 of 118; phase 1: 100 of 100): agreement fields, anchors, the phrase table and its clause and nearness rules, the number and date grammars, every deadline, every money path, finality marks, the register, the terms, and the first review's rules. One equivalent mutant is listed in the tool with the reason, not counted.
+**Mutation check** ([`tools/mutate.py`](tools/mutate.py)): **128 of 128** deliberate breaks caught ([`examples/mutation-final.txt`](examples/mutation-final.txt); review 2: 125 of 125; review 1: 118 of 118; phase 1: 100 of 100): agreement fields, anchors, the phrase table and its clause and nearness rules, the number and date grammars, every deadline, every money path, finality marks, the register, the terms, and the first review's rules. One equivalent mutant is listed in the tool with the reason, not counted.
 
 ## Live run (Studio)
 
@@ -156,6 +156,7 @@ Contract [`0x3109aA970B00536FFF9bC73589F3Af8d267b9833`](https://studio.genlayer.
 
 - **All five as designed, every step sent by the script; nothing by hand.** The switching pages were seen switched at the second reading.
 - **The history table's second reading went through on its own**, PAY_CONFIRMED (in s1 and s2 Studio had cancelled it: see below). One fee simulation (other-cancelled) failed once with `GenVM internal error` and its retry worked.
+- **After s3 (final check):** a cancellation or amendment in another clause, or a status word in brackets, now refuses the line. On the current contract the other-cancelled page's second reading is therefore a no reading (`N2_STATUS`) and the first reading stands (PAY_FIRST_STANDS, the same payout); s3 ran the review-2 contract, which read it PAY_CONFIRMED. Run s4 shows the current rules live.
 - **Review-2 rules on the live chain:** the usual cancellation wording was read as CANCELLED; "has not been cancelled" was a no reading and the first reading stood; another dividend's cancellation on the same line did not refund the issuer.
 - **Money:** 30.2 GEN + 7 wei paid in (two refused declarations credited back); all of it withdrawn; contract balance 0 after the withdrawals finalized; `totals()` adds up. All 8 claims exactly floor(pool x shares / 1000) against the record-time balances. Each decision was marked finalized by its own `on="finalized"` message 34 to 198 seconds after it; no claim or release ran before the mark.
 - **verify.py:** all 37 transactions match the chain; all 5 outcomes as built; balance reconciles; the deployed code (read with `gen_getContractCode`) is byte-identical to the repository's contract (sha256 `c24e15badd50925d60f94b06ee9acf8667ff1c2bd86feec77c01a12269cd6ed1`).

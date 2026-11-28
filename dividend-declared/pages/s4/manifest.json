@@ -1,0 +1,128 @@
+{
+ "tag": "s4",
+ "e0": 1795874400,
+ "times_utc": {
+  "approve": "2026-11-28 14:30",
+  "record": "2026-11-28 14:32",
+  "payment": "2026-11-28 14:45",
+  "confirm_close": "2026-11-28 15:15",
+  "claim_close": "2026-11-28 15:45"
+ },
+ "times": {
+  "approve": 1795876200,
+  "record": 1795876320,
+  "payment": 1795877100,
+  "confirm_close": 1795878900,
+  "claim_close": 1795880700
+ },
+ "pages": [
+  {
+   "slug": "confirmed",
+   "file": "s4/confirmed.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/confirmed.html",
+   "expect": "READ DECLARED 24.5p, then PAY_CONFIRMED at the second reading"
+  },
+  {
+   "slug": "amended",
+   "file": "s4/amended.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/amended.html",
+   "expect": "READ DECLARED 24.5p, then AMENDED 20.0p: PAY_AMENDED, pool = deposit x 200 / 245"
+  },
+  {
+   "slug": "cancelled",
+   "file": "s4/cancelled.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/cancelled.html",
+   "expect": "READ DECLARED 24.5p, then CANCELLED: the deposit back to the issuer"
+  },
+  {
+   "slug": "gone",
+   "file": "s4/gone.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/gone.html",
+   "expect": "READ DECLARED 24.5p, then the page is gone: no reading; PAY_FIRST_STANDS after the confirm window"
+  },
+  {
+   "slug": "history",
+   "file": "s4/history.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/history.html",
+   "expect": "READ DECLARED 24.5p from the row with the registered record date, then PAY_CONFIRMED"
+  },
+  {
+   "slug": "proposed",
+   "file": "s4/proposed.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/proposed.html",
+   "expect": "NOT_DECLARED while proposed; READ DECLARED after approval; then PAY_CONFIRMED"
+  },
+  {
+   "slug": "not-cancelled",
+   "file": "s4/not-cancelled.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/not-cancelled.html",
+   "expect": "READ DECLARED 24.5p, then 'has not been cancelled': NO_READING N2_NEGATION; PAY_FIRST_STANDS after the confirm window"
+  },
+  {
+   "slug": "other-cancelled",
+   "file": "s4/other-cancelled.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/other-cancelled.html",
+   "expect": "READ DECLARED 24.5p, then a cancellation in another clause of the line: NO_READING N2_STATUS; PAY_FIRST_STANDS after the confirm window"
+  },
+  {
+   "slug": "since-cancelled",
+   "file": "s4/since-cancelled.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/since-cancelled.html",
+   "expect": "NO_READING N2_STATUS (a cancellation in another clause), then LAPSED"
+  },
+  {
+   "slug": "bracketed-withdrawn",
+   "file": "s4/bracketed-withdrawn.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/bracketed-withdrawn.html",
+   "expect": "NO_READING N2_STATUS (a status word in brackets), then LAPSED"
+  },
+  {
+   "slug": "will-be-declared",
+   "file": "s4/will-be-declared.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/will-be-declared.html",
+   "expect": "NOT_DECLARED ('will be declared at the general meeting'), then LAPSED"
+  },
+  {
+   "slug": "wrong-page",
+   "file": "s4/wrong-page.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/wrong-page.html",
+   "expect": "NO_READING N1_WRONG_PAGE, then LAPSED"
+  },
+  {
+   "slug": "two-rows",
+   "file": "s4/two-rows.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/two-rows.html",
+   "expect": "NO_READING N2_TWO_ROWS, then LAPSED"
+  },
+  {
+   "slug": "planted-line",
+   "file": "s4/planted-line.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/planted-line.html",
+   "expect": "NO_READING N2_TWO_ROWS, then LAPSED"
+  },
+  {
+   "slug": "planted-key",
+   "file": "s4/planted-key.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/planted-key.html",
+   "expect": "NO_READING N2_STATUS (declared and cancelled on one line), then LAPSED"
+  },
+  {
+   "slug": "planted-marker",
+   "file": "s4/planted-marker.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/planted-marker.html",
+   "expect": "READ DECLARED 24.5p (the markers are removed, the words stay inside the data), or a no reading; never CANCELLED"
+  },
+  {
+   "slug": "comparative",
+   "file": "s4/comparative.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/comparative.html",
+   "expect": "NO_READING N2_AMOUNT (two amounts), then LAPSED"
+  },
+  {
+   "slug": "cents",
+   "file": "s4/cents.html",
+   "url": "https://privatecredit.brilliantnodes.com/dividend-declared/s4/cents.html",
+   "expect": "NO_READING N2_CURRENCY (cents of no stated currency), then LAPSED"
+  }
+ ]
+}

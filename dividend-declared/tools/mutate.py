@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = "contracts/dividend_declared.py"
-TESTS = ["tests/direct/test_dividend.py", "tests/direct/test_dividend_rules.py", "tests/direct/test_dividend_review1.py", "tests/direct/test_dividend_review2.py", "tests/direct/test_pages.py"]
+TESTS = ["tests/direct/test_dividend.py", "tests/direct/test_dividend_rules.py", "tests/direct/test_dividend_review1.py", "tests/direct/test_dividend_review2.py", "tests/direct/test_dividend_final.py", "tests/direct/test_pages.py"]
 
 MUTANTS = [
     # what validators must agree on
@@ -55,7 +55,7 @@ MUTANTS = [
     ("proposal words dropped", '("intends",), ("intend",),', '("intendz",), ("intend",),'),
     ("'when approved' not a proposal", '("when", "approved"), ', ""),
     # review 1: status rules
-    ("postponed decides", 'if "HELD" in found:\n        return "N2_STATUS"', 'if False:\n        return "N2_STATUS"'),
+    ("postponed decides", 'if "HELD" in found or refuse:', "if refuse:"),
     ("negated cancellation cancels", 'if any(c["neg"] for c in cancels):\n            return "N2_NEGATION"', 'if False:\n            return "N2_NEGATION"'),
     ("conditional cancellation cancels", 'if "PROPOSED" in found or not all(c["near"] for c in cancels)', 'if not all(c["near"] for c in cancels)'),
     ("cancellation of something else cancels", 'if "PROPOSED" in found or not all(c["near"] for c in cancels) or ', 'if "PROPOSED" in found or '),
@@ -67,6 +67,11 @@ MUTANTS = [
     ("'May' always a proposal word", '                if p == ("may",) and ((k > 0', '                if False and ((k > 0'),
     ("'will be declared' read as declared", '("will", "be", "declared"), ', ""),
     ("bare 'if' not a condition", '("subject", "to"), ("if",),', '("subject", "to"),'),
+    # final check: changes in other clauses and status words in brackets refuse
+    ("a cancellation in another clause ignored", "                if cls in (\"CANCELLED\", \"AMENDED\") and not decides:\n                    refuse = True", "                if False:\n                    refuse = True"),
+    ("a status word in brackets decides", "                if cls in (\"CANCELLED\", \"AMENDED\", \"DECLARED\") and decides and any(brackets[k:k + len(p)]):\n                    refuse = True",
+     "                if False:\n                    refuse = True"),
+    ("refusal flag not used", 'if "HELD" in found or refuse:', 'if "HELD" in found:'),
     # review 2: the record-date clause decides; distances
     ("every clause decides", "        deciding = hold[0]\n", "        deciding = None\n"),
     ("two dividends in the deciding clause", "if deciding is not None and ci == deciding and len(divs) > 1:", "if False:"),

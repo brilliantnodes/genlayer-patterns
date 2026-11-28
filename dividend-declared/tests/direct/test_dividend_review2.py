@@ -26,10 +26,16 @@ def test_another_dividends_status_decides_nothing(env, line):
     assert (r["kind"], r["reason"]) == ("NO_READING", "N2_STATUS")
 
 
-def test_the_record_date_clause_decides_and_other_clauses_do_not(env):
+def test_a_cancellation_in_another_clause_refuses_the_line(env):
+    # final check: a cancellation in another clause may be this dividend's own ('it has since been cancelled'), so it is never ignored
     line = "The final dividend of 24.5p per share, record date 27 November 2026, will be paid as declared; the special dividend announced in June has been cancelled."
     r = full(env, line)
-    assert r["status"] == "DECLARED" and r["amount"] == str(A1)
+    assert (r["kind"], r["reason"]) == ("NO_READING", "N2_STATUS")
+
+
+def test_a_declaration_in_another_clause_is_still_ignored(env):
+    line = "The final dividend of 24.5p per share, record date 27 November 2026, will be paid; the interim dividend was declared in June."
+    assert full(env, line)["status"] == "DECLARED"
 
 
 @pytest.mark.parametrize("line", [
@@ -53,10 +59,11 @@ def test_other_wordings_stay_no_readings(env, line, reason):
 
 
 def test_distance_leaves_out_brackets_and_the_amount_span(mod):
-    w, skip = mod._clause_words("the final dividend of 24.5p per ordinary share (record date 27 november 2026) has been cancelled")
+    w, skip, brackets = mod._clause_words("the final dividend of 24.5p per ordinary share (record date 27 november 2026) has been cancelled")
+    assert [x for x, b in zip(w, brackets) if b] == ["record", "date", "27", "november", "2026"]
     kept = [x for x, k in zip(w, skip) if not k and not any(c.isdigit() for c in x)]
     assert kept == ["the", "final", "dividend", "has", "been", "cancelled"]
-    w, skip = mod._clause_words("the dividend of the company was paid")  # 'of' with no amount is kept
+    w, skip, _b = mod._clause_words("the dividend of the company was paid")  # 'of' with no amount is kept
     assert not any(skip)
 
 
@@ -70,7 +77,8 @@ def test_other_cancelled_at_the_second_reading_pays_the_holders(env):
     read(env)
     line = "The final dividend of 24.5p per share, record date 27 November 2026, will be paid as declared; the special dividend announced in June has been cancelled."
     r = read(env, answer(line), page_with(line), at=PAY + 60)
-    assert r["decided"] == "PAY_CONFIRMED"
+    assert (r["kind"], r["reason"]) == ("NO_READING", "N2_STATUS")  # refused, so the first reading stands
+    assert call(env, "settle", "1", at=CONFIRM_CLOSE)["outcome"] == "PAY_FIRST_STANDS"
     deliver(env)
     assert claim(env, "bob")["credited"] == str(due(DEPOSIT, 600))
 
