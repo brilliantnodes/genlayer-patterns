@@ -151,7 +151,7 @@ Compare against the last decided vintage (raw figure, rank, release date):
 - **Skipped runs.** A window that closes undecided is skipped. "A run nobody reads counts as if that vintage was never published." [I5]
   - The README guides callers: one scheduled release per window, and windows of days in real use.
   - Our demos run a public keeper.
-- **`close_final()`** [I4]: anyone may call it, once, after the final window if the final run is undecided.
+- **`close_final()`** [I4]: anyone may call it after the final window if the final run is undecided; it can be called again only if its parent was struck or, after the grace period, to settle on the last counted record (§13–15).
   - If some run decided, the range becomes (h_last, h_last): the last honoured figure stands on silence. With "unbounded until final" this means a skipped final run settles on the last decided vintage, possibly the first print. Stated.
   - If no run decided, the state becomes VOID.
 
@@ -167,7 +167,7 @@ Compare against the last decided vintage (raw figure, rank, release date):
   - close_final extends the prefix only when it is marked and its parent matches.
   - VOID counts only when marked.
   - Once a close is posted, nothing after its parent counts (§15).
-- **Claims never credit a negative difference.** If a floor is ever below what was already credited, the position is frozen and flag FLOOR_BELOW_CREDIT is recorded. This should be unreachable, and it is tested by forcing a mismatched parent. (A late-mark path after a grace-period close reached it in the build before §15; that path is closed.)
+- **Claims never credit a negative difference.** If a floor is ever below what was already credited, nothing is credited and flag FLOOR_BELOW_CREDIT is recorded. This should be unreachable; `test_i3_settle_never_credits_beyond_the_margins` forces it by calling `_settle` with a range outside the credited one. (A late-mark path after a grace-period close reached it in the build before §15; that path is closed.)
 
 ## 5. Money
 - **Floors** for the effective range:
@@ -291,7 +291,7 @@ Paying on the first print only would give UP 9 and DOWN 11. The final figure giv
 - **The page withdraws a figure.** An agreed reading whose leader reason is the model's WITHDRAWN or NOT_OFFICIAL clears the pending reading, so seen-twice starts again.
 - **Marks by hash.** Pending marks are kept as a set of hashes, so a slow mark never stalls a replaced or decided pending reading. A decision mark arriving with another hash **strikes** the record. Struck records are skipped, the run can decide again inside its window, later decisions chain from the last good record, and close_final can be called again if its parent was struck.
 - **The chain also checks ranges.** Each counted record's range_before must equal the previous counted range.
-- **Claims.** A claim never credits a negative difference, side by side. The position is not frozen; a floor below credit is flagged and nothing is credited (unreachable in every test since §15).
+- **Claims.** A claim never credits a negative difference, side by side. The position is not frozen; a floor below credit is flagged and nothing is credited (since §15, reached only by the test that forces it).
 - **Model prompt.** It tells the model not to judge whether the publisher is genuine or an estimate preliminary, and to answer WITHDRAWN or NOT_OFFICIAL only if the page itself says so. The model's fields are compared as values, not strings.
 - **Wording.** "Held back ≤ tick × range width". "The model can cause a refusal per reading, never a different figure; a refusal lasting a whole window skips the run."
 - **Dates on the live pages** are relative to the run's own day, never later than the day a stage is read. Every stage is tested through the reader.
@@ -325,8 +325,8 @@ Paying on the first print only would give UP 9 and DOWN 11. The final figure giv
   - every finding above has a regression test in tests/direct/test_review.py.
 
 ## 15. After the package review (as built)
-- **A posted close caps the counted chain** (final confirmation review, finding 1). In the earlier build, a decided run whose marks arrived after a grace-period `close_final` (settled on an earlier record) but before the close's own mark could count for a while: the range narrowed to that run's range, then moved to the earlier figure when the close counted, so `lo` fell once and a position credited at the narrower range kept part of its margins locked. Now `_effective` stops counting after the posted close's parent (and counts nothing after a posted VOID), so the range never widens whatever order the marks arrive in. Three regression tests (`tests/direct/test_review_late.py`) fail on the earlier build and pass now; two new mutants (99 in all) are caught. Both live runs and the consumer runs were recorded again on this build.
-- **A consumer.** `examples/consumer/step_up_example.py` (StepUpExample) pays a capped step-up from `honoured_range()`: `step(lo)` before the final run, `step(h)` (or what the receiver was already credited, if more) and the rest of the cap to the payer at the final run, and the unreleased rest of the cap to the payer on VOID. It reads no page and calls no model. 15 tests on v0.2 and v0.6, 16 of 16 mutants caught, live on Studio against both recorded runs (`examples/live-studio-consumer*.json`, `all_ok`). The deployed TrueUp code is unchanged.
+- **A posted close caps the counted chain** (final confirmation review, finding 1). In the earlier build, a decided run whose marks arrived after a grace-period `close_final` (settled on an earlier record) but before the close's own mark could count for a while: the range narrowed to that run's range, then moved to the earlier figure when the close counted, so `lo` fell once and a position credited at the narrower range kept part of its margins locked. Now `_effective` stops counting after the posted close's parent (and counts nothing after a posted VOID), so the range never widens whatever order the marks arrive in. Three regression tests (`tests/direct/test_review_late.py`) pass now; the two in which the late marks arrive before the close's own mark fail on the earlier build; two new mutants (99 in all) are caught. Both live runs and the consumer runs were recorded again on this build.
+- **A consumer.** `examples/consumer/step_up_example.py` (StepUpExample) pays a capped step-up from `honoured_range()`: `step(lo)` before the final run, `step(h)` (or what the receiver was already credited, if more) and the rest of the cap to the payer at the final run, and the unreleased rest of the cap to the payer on VOID. It reads no page and calls no model. 15 tests on v0.2 and v0.6, 16 of 16 mutants caught, live on Studio against both recorded runs (`examples/live-studio-consumer*.json`, `all_ok`). Adding the consumer changed nothing in TrueUp.
 - **Wording.** The texts say what was checked: final credits recomputed to the wei and recorded claims never decreasing (not every credit); 95 test functions plus 500 random lifecycles (not "650 tests"); a planted line can block a reading but never change the figure; TrueUp works like Great Britain's settlement runs. The price of a band is stated: a revision bigger than the band is not followed, and the excess is recorded.
 - **The payroll figures** are like for like: 911,000 (preliminary benchmark) and 862,000 (final benchmark), both not seasonally adjusted.
 - **Test logs** for both runtimes are in `examples/test-logs/`.
