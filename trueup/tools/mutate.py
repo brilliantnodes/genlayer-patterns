@@ -152,12 +152,10 @@ MUTANTS = [
 # contains the template's own following text plus a second valid field after it;
 # with exact field grammars and fixed literals no such table passed our attempts.
 # The "exactly one parse" rule is kept as a guard.
-# Also equivalent: "void with a decided run" (close_final writes VOID only when no
-# unstruck run decided, and struck runs are skipped in both places) and "withdraw
-# more than credited" (u256 refuses the negative balance and the write fails anyway).
+# Also equivalent: "withdraw more than credited" (u256 refuses the negative balance
+# and the write fails anyway).
 EQUIVALENT = [
     ("ambiguous template match allowed", "    if len(ms) != 1:\n", "    if len(ms) == 0:\n"),
-    ("void with a decided run", "                if fr[\"kind\"] == \"VOID\" and not any_decided:", "                if fr[\"kind\"] == \"VOID\":"),
     ("withdraw more than credited", "        if not 0 < amount <= have:", "        if not 0 < amount:"),
     ("chain continues after a break", "            if not ok:\n                broken = True\n                continue", "            if not ok:\n                continue"),
 ]

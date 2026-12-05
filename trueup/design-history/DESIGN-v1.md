@@ -1,6 +1,6 @@
 # TrueUp: design v1
 
-Sat 5 Dec 2026, Dubai. Effort: Extra (design). For an independent review, then v2, then Petros's approval. Nothing built yet.
+5 Dec 2026. The first design, written before any code, for an independent review; superseded by DESIGN-v2.md and then DESIGN.md (as built).
 
 ## 0. One line
 
@@ -8,7 +8,7 @@ Pay on the first published figure, then settle the difference automatically each
 
 ## 1. Why this exists
 
-- **Official figures are revised for months.** US payrolls for the year to March 2025 were revised down by 911,000 in the preliminary benchmark (9 Sep 2025), then by 898,000 in the final benchmark (11 Feb 2026); 2025 job growth went from +584,000 to +181,000. Source agencies traditionally overwrote older data; the St. Louis Fed's ALFRED has kept vintages since 2006.
+- **Official figures are revised for months.** US payrolls for the year to March 2025 were revised down by 911,000 in the preliminary benchmark (9 Sep 2025), then by 862,000 in the final benchmark (11 Feb 2026) [corrected after publication: this line first gave 898,000; the like-for-like figure, not seasonally adjusted as the 911,000 is, is 862,000]; 2025 job growth went from +584,000 to +181,000. Source agencies traditionally overwrote older data; the St. Louis Fed's ALFRED has kept vintages since 2006.
 - **Markets dodge revisions instead of settling them:**
   - Kalshi's GDP contracts resolve on the BEA Advance Estimate, and later revisions are not taken into account.
   - ISDA inflation trades reference the "non-revised" CPI series.
@@ -27,7 +27,7 @@ Pay on the first published figure, then settle the difference automatically each
 - **What is missing on chain:** paying early on a figure that can still change, without ever needing to claw money back. TrueUp solves this with one rule: the honoured range.
 
 ### Existing work and how this differs
-| | Errata (accepted, 3 points) | NAV Desk (ours) | Kalshi-style first print | TrueUp |
+| | A correction-aware fact registry (accepted on the portal) | NAV Desk (ours) | Kalshi-style first print | TrueUp |
 |---|---|---|---|---|
 | What it records | a revision lineage of a fact, with claims going stale | one NAV per dealing day | one figure | every vintage of one figure, with its label and release date |
 | Money | none | fund orders at one NAV; one correction in a fixed window | pays once; revisions ignored | pays early, then true-ups at every run until a final run |

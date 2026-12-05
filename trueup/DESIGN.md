@@ -1,17 +1,17 @@
 # TrueUp: design (as built)
 
-Design v2 after two independent design reviews, with the changes the confirmation review asked for listed at the end. The finding numbers in brackets refer to those reviews.
+Design v2 after two design reviews by independent AI review agents, with the changes the confirmation review, the code review and the package review asked for listed at the end (§13–15). The finding numbers in brackets refer to those reviews.
 
 
 ## 0. One line
 
 An indexed payment on an official figure that is paid out as soon as the figure is published, then trued up automatically each time the publisher revises it, on a fixed calendar of settlement runs. A final run freezes the figure. **Money that has been released is never needed back.**
 
-- Money held back at any moment = tick × width of the honoured range. Everything else is paid out. [I12]
+- Money held back at any moment ≤ tick × width of the honoured range (tick in wei per printed step, width in printed steps). Everything else is paid out. [I12]
 - The model and code read the page independently. Money moves only when the two readers agree. [I7]
 
 ## 1. Why this exists
-- **Official figures keep moving after they are first published.** US payrolls for the year to March 2025 were revised down by 911,000 in the preliminary benchmark (BLS, 9 Sep 2025) and by 898,000 in the final benchmark (BLS CES benchmark article, Feb 2026). Reuters reported 2025 job growth revised from 584,000 to 181,000.
+- **Official figures keep moving after they are first published.** US payrolls for the year to March 2025 had been overstated by 911,000 jobs according to the preliminary benchmark (BLS, 9 Sep 2025) and by 862,000 according to the final benchmark (BLS CES benchmark article, Feb 2026), both not seasonally adjusted. Reuters reported 2025 job growth revised from 584,000 to 181,000.
 - **Markets dodge revisions.**
   - Kalshi's GDP terms use the value "as documented by the Source Agency on the Expiration Date"; revisions after expiration "will not be accounted for".
   - ISDA inflation trades reference "non-revised" CPI series.
@@ -30,7 +30,7 @@ An indexed payment on an official figure that is paid out as soon as the figure 
   - a supplier or generator paid on metered or allocated volumes that are re-settled for months;
   - a rent or wage step-up indexed to an inflation print, with a cap and floor;
   - a revenue share or earn-out on an officially published figure.
-- **Portal scan** (dated, kept in docs): 2,520 accepted Intelligent Contracts on 5 Dec 2026; none settles money on revisions. The nearest is a correction-aware fact registry with no money. Public docs name no other submission's score. [I12]
+- **Portal scan** (5 Dec 2026, 02:10 Dubai, all 2,520 accepted Intelligent Contracts in the portal's own listing): no hits for true-up, settlement run, reconciliation run or re-settle; none settles money on revisions. The nearest are correction-aware fact registries, which move no money (README, "How it differs"). [I12]
 
 ## 2. Terms, frozen at deploy (sha256 of the canonical terms is stored and checked by verify.py) [nit]
 
@@ -253,12 +253,12 @@ Paying on the first print only would give UP 9 and DOWN 11. The final figure giv
 3. **Readers**: template compiler, number and date grammars, normalisation, the model check with stub models (obedient to injection, wrong status, garbage).
 4. **Offers and payable refusals.**
 5. **Contract tests** in direct mode on GenVM v0.2, plus test_v6.sh on v0.6.
-6. **Mutation testing**, limited to the money engine, run engine and offers; the target is all killed or documented equivalent. [cut 5]
-7. **Live runs**, frozen by Sunday 18:00 UTC.
+6. **Mutation testing** of the money engine, run engine, chain, offers, consensus and readers: 97 of 97 caught, 3 more documented as equivalent (`tools/mutate.py`). [cut 5]
+7. **Live runs**, recorded on Saturday 5 December 2026 from 10:00 UTC.
 - **Config examples:** `examples/terms/` holds a payroll month and a quarterly GDP figure, with templates matched against real line formats and real calendars, each validated by a unit test. [I7]
 
 ## 10. Live runs (Studio; G = 3; windows 25 minutes; our tool is the keeper and retries failed fee simulations) [I6, cut 4]
-- **A, the worked example** (planted instruction in the page footer):
+- **A, the worked example** (a planted instruction in a page note on every stage):
   - run 0 decides 2.3;
   - run 1 first shows a silent change (2.4, same key), which is flagged and moves nothing, then the labelled 2.9 decides;
   - the final run decides 2.8;
@@ -268,15 +268,15 @@ Paying on the first print only would give UP 9 and DOWN 11. The final figure giv
   - run 1: an out-of-band figure is capped and flagged;
   - the final run is not read, so close_final settles on the last honoured figure.
 - **C (void):** unit test only.
-- **Checks:** every transaction and vote is recorded; verify.py checks the chain, the code hash and the terms digest, and re-derives every credit to the wei.
+- **Checks:** every transaction and vote is recorded; verify.py checks every transaction's status and execution result against the chain, the code hash and the terms digest, re-derives every honoured figure, range and parent, recomputes each position's final credits to the wei and checks that recorded claims never decreased.
 
 ## 11. Reviewer path [I12]
 - The Valdoria page takes `?t0=` in its URL. A JavaScript switch shows each stage at a fixed minute after t0, the pattern already used in CouponCover and DividendDeclared.
-- `tools/try.py` prints the constructor arguments for a fresh walk-through starting 10 minutes from now. A reviewer deploys on Studio and calls read and claim. The walk-through takes about 80 minutes.
+- `tools/try.py` prints the constructor arguments for a fresh walk-through starting 15 minutes from now (the cut-off must be at least 10 minutes after the deploy). A reviewer deploys on Studio and calls read and claim. The walk-through takes about 80 minutes.
 
 ## 12. Evidence and documents
 - Folder `trueup/` on its own branch of brilliantnodes/genlayer-patterns, with the evidence pinned to a commit.
-- README: payment uses first; "how consensus binds the money", with the validator_fn snippet; "the model points out problems, code proves the figure"; the traps table; the dated portal scan.
+- README: payment uses first; "how consensus binds the money", with the validator_fn snippet; "the model points out problems, code proves the figure"; the traps table; the consumer; "How it differs".
 - DESIGN.md, REVIEWERS.md, the recorded runs and checks.
 - Studio import link and Explorer link of deployment A.
 - Medium article and video.
@@ -321,5 +321,11 @@ Paying on the first print only would give UP 9 and DOWN 11. The final figure giv
 - **Dashes.** Dash and minus glyphs map to `-` (so an en dash used as a minus reads as a minus). Section 4.1's "the en dash is left as is" is replaced by this.
 - **The live script** stops on any off-script outcome instead of retrying it, posts lost marks again after 12 minutes, and never lets a wait for marks block the next window.
 - **Tests:**
-  - 647 in all, on GenVM v0.2 and v0.6 (500 random lifecycles);
+  - 647 cases in all (92 test functions, 500 of the cases seeds of the random-lifecycle test), on GenVM v0.2 and v0.6;
   - every finding above has a regression test in tests/direct/test_review.py.
+
+## 15. After the package review (as built)
+- **A consumer.** `examples/consumer/step_up_example.py` (StepUpExample) pays a capped step-up from `honoured_range()`: `step(lo)` before the final run, `step(h)` and the rest of the cap to the payer at the final run, the cap back on VOID. It reads no page and calls no model. 14 tests on v0.2 and v0.6, 15 of 15 mutants caught, live on Studio against both recorded runs (`examples/live-studio-consumer*.json`, `all_ok`). The deployed TrueUp code is unchanged.
+- **Wording.** The texts say what was checked: final credits recomputed to the wei and recorded claims never decreasing (not every credit); 92 test functions plus 500 random lifecycles (not 647 tests); a planted line can block a reading but never change the figure; TrueUp works like Great Britain's settlement runs. The price of a band is stated: a revision bigger than the band is not followed, and the excess is recorded.
+- **The payroll figures** are like for like: 911,000 (preliminary benchmark) and 862,000 (final benchmark), both not seasonally adjusted.
+- **Test logs** for both runtimes are in `examples/test-logs/`.

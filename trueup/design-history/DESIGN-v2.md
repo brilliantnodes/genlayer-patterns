@@ -1,6 +1,6 @@
 # TrueUp: design v2
 
-Sat 5 Dec 2026, Dubai. Effort: Extra (design). Supersedes DESIGN-v1.md. Every finding of the independent review is answered here: B1–B4, I1–I12, the nits and the cuts. The finding numbers are given in brackets.
+5 Dec 2026. Supersedes DESIGN-v1.md; superseded by DESIGN.md (as built). Every finding of the independent review is answered here: B1–B4, I1–I12, the nits and the cuts. The finding numbers are given in brackets.
 
 ## 0. One line
 
@@ -10,7 +10,7 @@ An indexed payment on an official figure that is paid out as soon as the figure 
 - The model and code read the page independently. Money moves only when the two readers agree. [I7]
 
 ## 1. Why this exists
-- **Official figures keep moving after they are first published.** US payrolls for the year to March 2025 were revised down by 911,000 in the preliminary benchmark (BLS, 9 Sep 2025) and by 898,000 in the final benchmark (BLS CES benchmark article, Feb 2026). Reuters reported 2025 job growth revised from 584,000 to 181,000.
+- **Official figures keep moving after they are first published.** US payrolls for the year to March 2025 were revised down by 911,000 in the preliminary benchmark (BLS, 9 Sep 2025) and by 862,000 in the final benchmark (BLS CES benchmark article, Feb 2026) [corrected after publication: this line first gave 898,000; the like-for-like figure, not seasonally adjusted as the 911,000 is, is 862,000]. Reuters reported 2025 job growth revised from 584,000 to 181,000.
 - **Markets dodge revisions.**
   - Kalshi's GDP terms use the value "as documented by the Source Agency on the Expiration Date"; revisions after expiration "will not be accounted for".
   - ISDA inflation trades reference "non-revised" CPI series.
@@ -29,7 +29,7 @@ An indexed payment on an official figure that is paid out as soon as the figure 
   - a supplier or generator paid on metered or allocated volumes that are re-settled for months;
   - a rent or wage step-up indexed to an inflation print, with a cap and floor;
   - a revenue share or earn-out on an officially published figure.
-- **Portal scan** (dated, kept in docs): 2,520 accepted Intelligent Contracts on 5 Dec 2026; none settles money on revisions. The nearest is a correction-aware fact registry with no money. Public docs name no other submission's score. [I12]
+- **Portal scan** (5 Dec 2026, the portal's own listing): 2,520 accepted Intelligent Contracts on 5 Dec 2026; none settles money on revisions. The nearest is a correction-aware fact registry with no money. [I12]
 
 ## 2. Terms, frozen at deploy (sha256 of the canonical terms is stored and checked by verify.py) [nit]
 

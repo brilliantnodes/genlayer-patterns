@@ -8,10 +8,10 @@ from pathlib import Path
 import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
-PICS = [("img/01-payrolls.jpg", "US payrolls for the year to March 2025, revised twice after the first reports (BLS)."),
-        ("img/02-range.jpg", "The honoured range shrinks run by run; what each side can take only grows."),
-        ("img/03-readers.jpg", "Two readers, one page: code reads the figure line, the AI reads the whole page."),
-        ("img/04-proof.jpg", "The recorded runs on GenLayer Studio, checked against the chain.")]
+PICS = [("img/01-payrolls-v2.jpg", "US payrolls for the year to March 2025: overstated by 911,000 jobs in the preliminary benchmark and by 862,000 in the final one (BLS, before seasonal adjustment)."),
+        ("img/02-range-v2.jpg", "Runs 0, 1 and 2 of the example: the honoured range shrinks around each new figure, and what each side can take only grows."),
+        ("img/03-readers-v2.jpg", "Two readers, one page: code reads the figure line, the AI reads the whole page."),
+        ("img/04-proof-v2.jpg", "The recorded runs on GenLayer Studio, checked against the chain.")]
 STYLE = """:root{--ink:#1b2128;--muted:#5c6670;--line:#e2e5e8;--accent:#0f8f82;--bg:#fbfbfa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.72 Georgia,"Iowan Old Style","Times New Roman",serif}
 header,main,footer{max-width:740px;margin:0 auto;padding:0 22px}header{padding-top:56px}
@@ -40,10 +40,10 @@ def main():
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(dek)}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(dek)}">
-<meta property="og:image" content="img/01-payrolls.jpg"><style>{STYLE}</style></head>
+<meta property="og:image" content="https://privatecredit.brilliantnodes.com/trueup/img/01-payrolls-v2.jpg"><style>{STYLE}</style></head>
 <body><header><h1>{html.escape(title)}</h1><p class="dek">{html.escape(dek)}</p></header>
 <main>{body}</main>
-<footer>Brilliant Nodes · TrueUp is open source: github.com/brilliantnodes/genlayer-patterns (folder trueup). Fictional publisher and figures; test tokens only; not investment advice.</footer>
+<footer><a href="https://brilliantnodes.com">Brilliant Nodes</a> · TrueUp is open source: <a href="https://github.com/brilliantnodes/genlayer-patterns/tree/main/trueup">github.com/brilliantnodes/genlayer-patterns/tree/main/trueup</a>. The Valdoria publisher and its figures are fictional. Test tokens only; not investment advice.</footer>
 </body></html>
 """
     (ROOT / "docs" / "article.html").write_text(page)

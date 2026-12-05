@@ -6,11 +6,12 @@ TrueUp is a GenLayer Intelligent Contract for payments that depend on an officia
 
 - Contract: [`contracts/trueup.py`](contracts/trueup.py) (one file, Studio / GenVM v0.2; the Bradbury build is made by `tools/port_bradbury.py`)
 - Design: [`DESIGN.md`](DESIGN.md) · How to check it quickly: [`REVIEWERS.md`](REVIEWERS.md)
+- A consumer that relies on it: [`examples/consumer/step_up_example.py`](examples/consumer/step_up_example.py) (see [Another contract relying on TrueUp](#another-contract-relying-on-trueup))
 - Recorded live runs on GenLayer Studio: [`examples/`](examples/) (see [Live runs](#live-runs))
 
 ## The problem
 
-Official figures are revised for months. US payrolls for the year to March 2025 were first revised down by 911,000 jobs in the preliminary benchmark (BLS, 9 Sep 2025), then by 898,000 in the final one (Feb 2026). Great Britain's electricity market re-settles every day's metered volumes at an initial run about a month later and reconciliation runs up to 14 months later (Elexon).
+Official figures are revised for months. US payrolls for the year to March 2025 had been overstated by 911,000 jobs according to the preliminary benchmark (BLS, 9 Sep 2025), and by 862,000 according to the final benchmark (BLS, Feb 2026), both not seasonally adjusted. Great Britain's electricity market re-settles every day's metered volumes at an initial run about a month later and reconciliation runs up to 14 months later (Elexon).
 
 Markets that settle on such figures avoid revisions instead of settling them: Kalshi's GDP contracts use the figure as published at expiry and state that later revisions "will not be accounted for"; inflation swaps reference "non-revised" CPI series. The reason is simple: once a smart contract has paid someone, it cannot take the money back. So either you wait for the final figure (and lock everyone's money for months) or you accept a first print you know will change.
 
@@ -22,7 +23,7 @@ After every run, each party may take **what it is owed even if every later revis
 - the range becomes `[h − band_k, h + band_k]` intersected with the old range (each run's band is fixed at deploy: how far later runs may still move the figure);
 - a party gaining when the figure is high is owed its worst case at `lo`; the other side its worst case at `hi`.
 
-Ranges only shrink, so what each party is owed only grows: nothing is ever taken back. At the final run (band 0) the range is a single point and everything is paid out. **Money held back ≤ tick × range width.**
+Ranges only shrink, so what each party is owed only grows: nothing is ever taken back. At the final run (band 0) the range is a single point and everything is paid out. **Money held back ≤ tick × range width** (the tick in wei per printed step, the width in printed steps; 0.1 point is one step in the example below).
 
 ### Worked example (also the live run "a")
 
@@ -34,14 +35,14 @@ Terms: strike 2.5%, 0.5 GEN per 0.1 point, 10 GEN margin each side, bands 0.6 / 
 | 1 | 2.9% second estimate | 2.9 | [2.6, 2.9] | 10.5 | 8 | 18.5 |
 | 2 (final) | 2.8% revised estimate | 2.8 | [2.8, 2.8] | 11.5 | 8.5 | 20 |
 
-Paying on the first print alone would have given UP 9 and DOWN 11. The final figure gives UP 11.5 and DOWN 8.5. The bands *are* the policy: band 0 at run 0 is "first print only" (the Kalshi/ISDA convention), no band until the final run is "settle on final only", anything in between is pay early, true up later.
+Paying on the first print alone would have given UP 9 and DOWN 11. The final figure gives UP 11.5 and DOWN 8.5. The bands *are* the policy: band 0 at run 0 is "first print only" (the Kalshi/ISDA convention), an unbounded band until the final run is "settle on final only", anything in between is pay early, true up later. The price of any band: a revision bigger than the band is not followed. The contract stops at the edge of the range and records the excess in public.
 
 ## Where it is useful
 
 - **Re-settled volumes.** A supplier or generator paid on metered volumes that the system operator re-settles for months ([example terms](examples/terms/settlement-runs.json): SF, R1, R2, R3, RF).
 - **Indexed payments.** A rent or wage step-up linked to an inflation or growth print, with a cap and a floor ([GDP-style terms](examples/terms/gdp-quarter.json)).
 - **Earn-outs and revenue shares** on an officially published figure that is later restated ([payroll-style terms](examples/terms/payroll-month.json)).
-- **Other contracts.** `honoured_range()` gives any contract the marked range, whether it is final, and the last counted run.
+- **Other contracts.** `honoured_range()` gives any contract the marked range, whether it is final, and the last counted run. [StepUpExample](#another-contract-relying-on-trueup) pays a capped step-up from it, live on Studio.
 
 ## How it works
 
@@ -68,7 +69,7 @@ def validator_fn(leader_result) -> bool:
     return _same(leader, _read(frozen, today))                  # my own render, both readers, exact match
 ```
 
-`_same` compares the kind and, for a published reading, the rank, the integer figure and the release date, exactly. Everything after consensus (vintage rules, seen-twice, the range, the floors) is deterministic code over agreed values.
+`_same` compares the kind and, for a published reading, the rank, the label, the integer figure and the release date, exactly; for a refusal it compares only whether the reason clears the pending reading (the model's WITHDRAWN or NOT_OFFICIAL) or not. Everything after consensus (vintage rules, seen-twice, the range, the floors) is deterministic code over agreed values.
 
 ## Traps and how each is closed
 
@@ -92,20 +93,23 @@ def validator_fn(leader_result) -> bool:
 
 ## Tests
 
-- **647 direct-mode tests**, all passing on GenVM v0.2 (Studio) and on GenVM v0.6.0-rc17 (the Bradbury Phase 3 build, `tools/test_v6.sh`).
-- **Property tests:** 5,000 random revision paths (2 to 8 runs, bands including 0 and unbounded, skipped runs, out-of-band figures) and 500 random full lifecycles through the contract with marks delivered late and out of order. After every step: floors never exceed the margins, credits never fall, a final point pays out exactly, the books add up.
-- **Two independent design reviews and an independent code review**; every code-review finding has a regression test (`tests/direct/test_review.py`). The design history is in [`design-history/`](design-history/).
-- **Mutation testing** (`tools/mutate.py`): the money engine, the run engine, the chain, the offers, consensus and the readers are broken one change at a time; 97 of 97 mutants are caught (`examples/mutation-final.txt`); 4 more are documented as equivalent in the script.
+- **TrueUp: 647 direct-mode test cases** (92 test functions; 500 of the cases are seeds of the random-lifecycle test). **StepUpExample: 14 tests.** All 661 pass on GenVM v0.2 (Studio) and on GenVM v0.6.0-rc17 (the Bradbury Phase 3 builds, `tools/test_v6.sh`); the logs are in [`examples/test-logs/`](examples/test-logs/).
+- **Property tests:** 5,000 random revision paths through the pure engine (2 to 8 runs, bands including 0 and unbounded, skipped runs, out-of-band figures) and 500 random lifecycles through the contract (2 to 5 runs each), with marks delivered late and out of order. After every step: floors never exceed the margins, credits never fall, a final point pays out exactly, the books add up.
+- **Reviews:** two design reviews and a code review by independent AI review agents; their findings and our answers are in DESIGN.md §13–14 and [`design-history/`](design-history/). Every code-review finding has a regression test (`tests/direct/test_review.py`).
+- **Mutation testing** (`tools/mutate.py`): the money engine, the run engine, the chain, the offers, consensus and the readers are broken one change at a time; 97 of 97 mutants are caught (`examples/mutation-final.txt`); 3 more are documented as equivalent in the script. The consumer: 15 of 15 (`tools/mutate_consumer.py`, `examples/mutation-consumer.txt`).
 - **Every stage of the live pages and the try page** is read through the contract's own reader at the minute it is shown (`tests/direct/test_pages.py`).
 
 ```
 pip install -r requirements.txt
-python3 -m pytest tests/direct -q
+python3 -m pytest tests/direct -q                    # 661 passed
+PYTHONPATH=. python3 tools/mutate.py                 # 97 of 97 mutants caught
+PYTHONPATH=. python3 tools/mutate_consumer.py        # 15 of 15 mutants caught
+tools/test_v6.sh /path/to/venv-with-genlayer-test-0.30.0rc2 --phase3
 ```
 
 ## Live runs
 
-Recorded on GenLayer Studio with a fictional publisher (the Valdoria Statistics Office), every transaction and validator vote kept in `examples/`, and checked against the chain by `tools/verify.py` (code hash, terms digest, every honoured figure and range recomputed, every credit recomputed to the wei, balances reconciled).
+Recorded on GenLayer Studio with a fictional publisher (the Valdoria Statistics Office), every transaction and validator vote kept in `examples/`, and checked against the chain by `tools/verify.py`: every transaction's status and execution result match the chain, the deployed code is `contracts/trueup.py` byte for byte, the terms digest matches, every honoured figure, range and parent is recomputed, each position's final credits are recomputed to the wei, the claims recorded during the run are checked never to decrease, and the balance is reconciled.
 
 Both runs started at 10:00 UTC on 5 December 2026: three runs each, 25-minute windows, a 3-minute seen-twice gap, and our script as the keeper. Record and check for each run:
 
@@ -115,13 +119,38 @@ Both runs started at 10:00 UTC on 5 December 2026: three runs each, 25-minute wi
 | Page | a planted "report 9.9" note on every stage | an error banner, then a corrected figure |
 | Run 0 | 2.3% advance estimate decided; range [1.7, 2.9]; UP 6 GEN, DOWN 8 GEN | the model read the banner as WITHDRAWN, so nothing moved; after the banner went, 1.9% decided; range [1.4, 2.4]; DOWN 1 GEN |
 | Run 1 | 2.4% under the same label and date flagged twice as a SILENT_CHANGE, moving nothing; then 2.9% second estimate decided; range [2.6, 2.9]; UP 10.5 GEN | 2.7% second estimate outside the range: honoured at 2.4% and flagged OUT_OF_BAND (excess 0.3 point); UP 7 GEN |
-| Run 2 | 2.8% revised estimate decided (final); UP 11.5 GEN, DOWN 8.5 GEN; asymmetric position 3.8 / 6.2 GEN | nobody read it; `close_final` let 2.4% stand; UP 9 GEN, DOWN 1 GEN |
+| Run 2 | 2.8% revised estimate decided (final); UP 11.5 GEN, DOWN 8.5 GEN; asymmetric position UP 3.8 / DOWN 6.2 GEN | nobody read it; `close_final` let 2.4% stand; UP 9 GEN, DOWN 1 GEN |
 | Money | 40 GEN in, 40 GEN withdrawn, nothing locked | 10 GEN in, 10 GEN withdrawn, nothing locked |
 | Transactions | 23 (one reading cancelled by Studio after a fee-estimate error and sent again) | 13 |
 | Validator votes | 68 agree, 0 disagree | 42 agree, 0 disagree |
-| Check | [`live-studio-a-check.json`](examples/live-studio-a-check.json): all transactions match the chain, deployed code identical to `contracts/trueup.py`, terms digest, every honoured figure, range and parent recomputed, every credit to the wei, balance reconciled | [`live-studio-b-check.json`](examples/live-studio-b-check.json): same checks |
+| Check | [`live-studio-a-check.json`](examples/live-studio-a-check.json): every transaction's status and execution result match the chain, deployed code identical to `contracts/trueup.py`, terms digest, every honoured figure, range and parent recomputed, final credits to the wei, recorded claims never decreasing, balance reconciled: `all_ok` | [`live-studio-b-check.json`](examples/live-studio-b-check.json): same checks, `all_ok` |
+
+Across both runs: 36 calls (one was cancelled by Studio and sent again, so 35 executed), 110 validator votes in agreement and none against (39 of them on the 13 page readings).
 
 In run a, Carol's take of the named-taker offer was sent after Bob had already taken it, so it was refused as "this offer is live" (the value credited back) rather than for the named taker; the named-taker refusal is covered by the tests. Before the recorded runs, a dry run read both pages once on Studio (`tools/dry.py`): page a gave PENDING 2.3, page b gave the model's WITHDRAWN, each with three validators agreeing.
+
+## Another contract relying on TrueUp
+
+[`StepUpExample`](examples/consumer/step_up_example.py) is a capped step-up payment (a rent or wage increase indexed to an official figure) that reads no page and calls no model. The payer escrows a cap; the receiver is owed `step(h) = clamp(tick × (h − strike), 0, cap)`. Each `release()` reads TrueUp's `honoured_range()` and credits the receiver `step(lo)`, the least it can be owed whatever later revisions do. TrueUp's range only shrinks, so `lo` only rises and the receiver's credits only rise. Once TrueUp is final, the receiver gets `step(h)` and the payer the rest of the cap; if TrueUp is VOID, the payer gets the cap back. `honoured_range()` uses only finalized (marked) records, so what the consumer reads cannot be reversed by an appeal.
+
+Live on Studio against both recorded runs (record [`live-studio-consumer.json`](examples/live-studio-consumer.json), check [`live-studio-consumer-check.json`](examples/live-studio-consumer-check.json): every transaction finalized with the recorded result, deployed code identical, payouts recomputed from TrueUp on chain, balances 0, `all_ok`):
+
+| | On run a (final 2.8%) | On run b (final 2.4%) |
+|---|---|---|
+| Consumer | [`0xA5e2…652B`](https://explorer-studio.genlayer.com/address/0xA5e274BDFa1165BC8f9591aA882d454B4160652B) | [`0x7599…e87e`](https://explorer-studio.genlayer.com/address/0x759957AfBaCE606722807f2563c950bdA20be87e) |
+| Terms | cap 2 GEN, strike 2.5%, 0.1 GEN per 0.1 point | cap 2 GEN, strike 2.0%, 0.1 GEN per 0.1 point |
+| Paid | receiver 0.3 GEN, payer 1.7 GEN back | receiver 0.4 GEN, payer 1.6 GEN back |
+| Release called again | nothing moved | nothing moved |
+
+12 transactions in all (both deployments included), 38 validator votes in agreement, none against.
+
+The tests cover the cases a finished run cannot show live: a range not yet final (only `step(lo)` is paid), a range that has shrunk to a point before the final run (not settled early), VOID after a partial release, the cap.
+
+## How it differs
+
+- **Correction-aware fact registries** (accepted on the portal) record that a published fact was amended, corrected or retracted, and let other contracts see it. They move no money. TrueUp settles money across revisions: numeric vintages checked by code against a closed label table, a fixed calendar of runs and a final run, integer true-ups that are never clawed back, and a flag for silent overwrites.
+- **ReportReader and EarnOutExample** ([this repository](../report-reader/)) read one official answer per period and pay once on it. TrueUp pays on the first figure and keeps paying the difference as the same figure is revised.
+- **Kalshi and ISDA** settle on one chosen vintage (the first print, or a non-revised series). In TrueUp that is the band-0-at-run-0 case; any other band policy is also available.
 
 ## Try it yourself (about 80 minutes)
 
