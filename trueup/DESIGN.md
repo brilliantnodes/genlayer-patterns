@@ -321,5 +321,5 @@ Paying on the first print only would give UP 9 and DOWN 11. The final figure giv
 - **Dashes.** Dash and minus glyphs map to `-` (so an en dash used as a minus reads as a minus). Section 4.1's "the en dash is left as is" is replaced by this.
 - **The live script** stops on any off-script outcome instead of retrying it, posts lost marks again after 12 minutes, and never lets a wait for marks block the next window.
 - **Tests:**
-  - 646 in all, on GenVM v0.2 and v0.6 (500 random lifecycles);
+  - 647 in all, on GenVM v0.2 and v0.6 (500 random lifecycles);
   - every finding above has a regression test in tests/direct/test_review.py.

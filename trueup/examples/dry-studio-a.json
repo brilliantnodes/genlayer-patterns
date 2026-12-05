@@ -1,0 +1,138 @@
+{
+ "net": "studio",
+ "tag": "dry-a",
+ "e0": 1796463060,
+ "contract": {
+  "address": "0x0a4DB077979ee863b5ba17e4ceB2652A97968204",
+  "deploy_tx": "0x718b88032e5a8d725a47bad371ad3ed3ac2cc99060d734e7f45990d3981b7458",
+  "terms": {
+   "publisher": "Valdoria Statistics Office",
+   "url": "https://privatecredit.brilliantnodes.com/trueup/dry/a/qog.html",
+   "template": "VSO-QOG output growth, {period}: {num}% ({label}, released {date})",
+   "date_template": "",
+   "period": "Q3 2026",
+   "number_format": {
+    "decimal_separator": ".",
+    "thousands_separator": ",",
+    "decimals": 1,
+    "plus_sign": false
+   },
+   "labels": [
+    {
+     "text": "advance estimate",
+     "rank": 1
+    },
+    {
+     "text": "second estimate",
+     "rank": 2
+    },
+    {
+     "text": "third estimate",
+     "rank": 3
+    },
+    {
+     "text": "revised estimate",
+     "rank": 4
+    },
+    {
+     "text": "final estimate",
+     "rank": 5
+    }
+   ],
+   "runs": [
+    {
+     "open": "2026-12-05 09:31",
+     "close": "2026-12-05 09:56",
+     "band": 6
+    },
+    {
+     "open": "2026-12-05 10:01",
+     "close": "2026-12-05 10:26",
+     "band": 3
+    },
+    {
+     "open": "2026-12-05 10:31",
+     "close": "2026-12-05 10:56",
+     "band": 0
+    }
+   ],
+   "cutoff": "2026-12-05 09:31",
+   "gap_minutes": 3,
+   "min_margin": 100000000000000000
+  }
+ },
+ "accounts": {
+  "alice": "0xaBd535a2Afd6F04F53064c99B177Dc109A3B87d5",
+  "bob": "0x804A06743424951F2bb635f7826F1210074342B3",
+  "carol": "0x261Bf2f70e72eB2be374c82b65CbB218AB38671e"
+ },
+ "positions": {},
+ "steps": [
+  {
+   "case": "dry read at minute 1",
+   "sent_at": "2026-12-05 09:32:00",
+   "at": "2026-12-05 09:32:36",
+   "from": "0x261Bf2f70e72eB2be374c82b65CbB218AB38671e",
+   "fn": "read",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x2c8e2d3b0cfb28d8ebd308a833912ce17b9cc2f90001b389c23c2590f084ef3b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "class": "CANDIDATE",
+    "confirm_from": "2026-12-05 09:35",
+    "k": 0,
+    "kind": "PUBLISHED",
+    "ok": true,
+    "outcome": "PENDING",
+    "reason": ""
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   }
+  },
+  {
+   "case": "dry read at minute 5",
+   "sent_at": "2026-12-05 09:36:00",
+   "at": "2026-12-05 09:36:52",
+   "from": "0x261Bf2f70e72eB2be374c82b65CbB218AB38671e",
+   "fn": "read",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x45840d138acf48f01c7eb8be08b4bcfdb01fab7da01c66ccd15deda766b5a267",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "class": "CANDIDATE",
+    "honoured": "23",
+    "k": 0,
+    "kind": "PUBLISHED",
+    "ok": true,
+    "outcome": "DECIDED",
+    "range": [
+     "17",
+     "29"
+    ],
+    "reason": ""
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   }
+  }
+ ],
+ "finality": {},
+ "checks": {}
+}

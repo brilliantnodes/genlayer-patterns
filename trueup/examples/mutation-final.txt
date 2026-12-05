@@ -1,0 +1,103 @@
+Mutation run on contracts/trueup.py (sha256 357619b3ae89e5aa...), 5 Dec 2026, tests/direct (646 tests at the start).
+caught    1 value not capped below
+caught    2 value not capped above
+caught    3 floors at the wrong ends
+caught    4 unbounded range pays out
+caught    5 clamp wrong
+caught    6 figure not clamped into the range
+caught    7 range not intersected low
+caught    8 range not intersected high
+caught    9 band ignored
+caught   10 unbounded band narrows
+caught   11 excess not recorded
+caught   12 later date, lower rank accepted
+caught   13 silent change accepted
+caught   14 same-day correction refused
+caught   15 relabel accepted
+caught   16 backward accepted
+caught   17 reprint treated as new
+caught   18 seen once decides
+caught   19 gap off by one
+caught   20 stale render replaces pending
+caught   21 read before the window
+caught   22 read at the close
+caught   23 decided run read again
+caught   24 unmarked decision counts
+caught   25 parent not checked
+caught   26 range before not checked
+caught   27 record hash not rechecked
+caught   28 mark accepted from anyone
+caught   29 wrong decision mark accepted
+caught   30 mismatch does not strike
+caught   31 last decided ignores struck
+caught   32 parent not stored
+caught   33 close before the final window ends
+caught   34 silence settles on the wrong figure
+caught   35 void pays the wrong margins
+caught   36 locked not reduced
+caught   37 credit to the wrong side
+caught   38 withdraw keeps the credit
+caught   39 offer after the cut-off
+caught   40 take after the cut-off
+caught   41 minimum margin on one side only
+caught   42 wrong maker value accepted
+caught   43 wrong taker value accepted
+caught   44 named taker ignored
+caught   45 maker takes its own offer
+caught   46 taken offer taken again
+caught   47 refusal keeps the value
+caught   48 cancel by anyone
+caught   49 cancel a live position
+caught   50 kind not compared
+caught   51 leader figure form not checked
+caught   52 model figure not compared
+caught   53 model date not compared
+caught   54 model label not compared
+caught   55 two lines allowed
+caught   56 publisher not checked
+caught   57 footnotes ignored
+caught   58 future date allowed
+caught   59 decimals not enforced
+caught   60 minus ignored
+caught   61 plus always allowed
+caught   62 date line count not checked
+caught   63 weekday not checked
+caught   64 too-long page read
+caught   65 bands may increase
+caught   66 final band not zero
+caught   67 short windows allowed
+caught   68 overlapping runs allowed
+caught   69 cut-off after run 0
+caught   70 period not right after the anchor
+caught   71 pending compared without the figure
+caught   72 pending compared without the date
+caught   73 withdrawn keeps pending
+caught   74 pending mark not needed
+caught   75 struck record counts
+caught   76 unmarked final counts
+caught   77 final on a parent outside the chain
+MISSED   78 silence with another figure
+caught   79 closed twice
+caught   80 backstop before the grace period
+caught   81 negative difference credited
+caught   82 strike does not cascade
+caught   83 repeated bad mark strikes again
+caught   84 current pending mark not kept
+caught   85 figure not compared
+caught   86 rank not compared
+caught   87 date not compared
+caught   88 label not compared
+caught   89 none reasons not compared
+caught   90 leader label not checked
+caught   91 leader rank type not checked
+caught   92 withdrawn read as current
+caught   93 not official read as current
+caught   94 digit before num allowed
+caught   95 separator after num allowed
+caught   96 publisher may be invisible
+caught   97 long page shown in part
+96 of 97 mutants caught
+
+Mutant 78 was missed in this run; tests/direct/test_review.py::test_a_close_with_a_figure_other_than_its_parent_never_counts was added and the mutant re-run alone:
+caught   78 silence with another figure
+Result: 97 of 97 counted mutants caught; 4 equivalent mutants documented in tools/mutate.py (EQUIVALENT).

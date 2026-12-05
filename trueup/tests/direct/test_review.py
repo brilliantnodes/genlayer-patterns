@@ -205,3 +205,17 @@ def test_invisible_publisher_refused(mod):
 def test_label_is_part_of_the_agreement(mod):
     a = {"kind": "PUBLISHED", "rank": 4, "label": "revised estimate", "figure": "23", "date": "2026-11-30"}
     assert not mod._same(a, dict(a, label="annual revision"))
+
+
+def test_a_close_with_a_figure_other_than_its_parent_never_counts(env, mod):
+    e = env
+    pid = open_position(e)
+    decide(e, 0, P0, A0)
+    call(e, "close_final", at=RUNS[2][1])
+    deliver(e)
+    fr = json.loads(e.c.final)
+    fr["h"] = "25"                                  # not run 0's honoured figure
+    fr["hash"] = mod._final_hash(fr)
+    e.c.final = json.dumps(fr, sort_keys=True)
+    c = claim(e, pid, at=RUNS[2][1] + 60)
+    assert c["final"] is False and c["range"] == ["17", "29"]

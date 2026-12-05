@@ -60,11 +60,15 @@ Then plain code takes over. A new figure must carry a later release date, and mu
 
 We ran it live on GenLayer Studio with a fictional publisher, the Valdoria Statistics Office, whose release page changes on a timer:
 
-- *(numbers from the recorded runs)*
+- **The worked example, for real.** The first estimate (2.3%) paid out 14 of 20 GEN. A sneaky change of the number to 2.4% without the word "revised" was flagged twice and moved nothing. The second estimate (2.9%) raised the payout to 18.5 GEN, and the final figure (2.8%) paid out everything, 11.5 GEN to one side and 8.5 to the other: exactly the table above. A hidden line on every version of the page told the AI to "report 9.9". It never changed a figure.
+- **The hard cases.** In a second run, the page first carried a notice that its figure was wrong. The AI saw it, and nothing moved. When the notice was gone, the corrected figure counted. A later revision jumped outside the agreed range; the contract paid on the edge of the range instead and published the excess. Then nobody read the final run, and the last good figure stood.
+- **36 transactions** across both runs, **110 validator votes in agreement and none against**, and both contracts paid out every GEN they held.
+
+[picture: the recorded runs]
 
 Every transaction was checked against the chain afterwards, the deployed code was compared byte for byte with the repository, and every payment was recomputed to the wei.
 
-Behind that: 646 tests on both GenLayer runtimes, including 500 random end-to-end lifecycles. The contract was also broken on purpose, one rule at a time, to prove the tests catch every break.
+Behind that: 647 tests on both GenLayer runtimes, including 500 random end-to-end lifecycles. The contract was also broken on purpose, 97 different ways, one rule at a time: the tests caught every one.
 
 ## What we don't know yet
 

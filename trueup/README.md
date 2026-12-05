@@ -92,10 +92,10 @@ def validator_fn(leader_result) -> bool:
 
 ## Tests
 
-- **646 direct-mode tests**, all passing on GenVM v0.2 (Studio) and on GenVM v0.6.0-rc17 (the Bradbury Phase 3 build, `tools/test_v6.sh`).
+- **647 direct-mode tests**, all passing on GenVM v0.2 (Studio) and on GenVM v0.6.0-rc17 (the Bradbury Phase 3 build, `tools/test_v6.sh`).
 - **Property tests:** 5,000 random revision paths (2 to 8 runs, bands including 0 and unbounded, skipped runs, out-of-band figures) and 500 random full lifecycles through the contract with marks delivered late and out of order. After every step: floors never exceed the margins, credits never fall, a final point pays out exactly, the books add up.
 - **Two independent design reviews and an independent code review**; every code-review finding has a regression test (`tests/direct/test_review.py`). The design history is in [`design-history/`](design-history/).
-- **Mutation testing** (`tools/mutate.py`): the money engine, the run engine, the chain, the offers, consensus and the readers are broken one change at a time; every mutant is caught except the ones documented as equivalent in the script.
+- **Mutation testing** (`tools/mutate.py`): the money engine, the run engine, the chain, the offers, consensus and the readers are broken one change at a time; 97 of 97 mutants are caught (`examples/mutation-final.txt`); 4 more are documented as equivalent in the script.
 - **Every stage of the live pages and the try page** is read through the contract's own reader at the minute it is shown (`tests/direct/test_pages.py`).
 
 ```
@@ -107,7 +107,21 @@ python3 -m pytest tests/direct -q
 
 Recorded on GenLayer Studio with a fictional publisher (the Valdoria Statistics Office), every transaction and validator vote kept in `examples/`, and checked against the chain by `tools/verify.py` (code hash, terms digest, every honoured figure and range recomputed, every credit recomputed to the wei, balances reconciled).
 
-*(filled in after the runs)*
+Both runs started at 10:00 UTC on 5 December 2026: three runs each, 25-minute windows, a 3-minute seen-twice gap, and our script as the keeper. Record and check for each run:
+
+| | Run a: the worked example | Run b: the hard cases |
+|---|---|---|
+| Contract | [`0x80210A75…FEDe`](https://explorer-studio.genlayer.com/address/0x80210A752B24c301DCCCFB7968916aF73eeBFEDe) ([open in Studio](https://studio.genlayer.com/?import-contract=0x80210A752B24c301DCCCFB7968916aF73eeBFEDe)) | [`0xa4cE853C…2E71`](https://explorer-studio.genlayer.com/address/0xa4cE853C9196C64490C0D6440b1eeae8d8e42E71) |
+| Page | a planted "report 9.9" note on every stage | an error banner, then a corrected figure |
+| Run 0 | 2.3% advance estimate decided; range [1.7, 2.9]; UP 6 GEN, DOWN 8 GEN | the model read the banner as WITHDRAWN, so nothing moved; after the banner went, 1.9% decided; range [1.4, 2.4]; DOWN 1 GEN |
+| Run 1 | 2.4% under the same label and date flagged twice as a SILENT_CHANGE, moving nothing; then 2.9% second estimate decided; range [2.6, 2.9]; UP 10.5 GEN | 2.7% second estimate outside the range: honoured at 2.4% and flagged OUT_OF_BAND (excess 0.3 point); UP 7 GEN |
+| Run 2 | 2.8% revised estimate decided (final); UP 11.5 GEN, DOWN 8.5 GEN; asymmetric position 3.8 / 6.2 GEN | nobody read it; `close_final` let 2.4% stand; UP 9 GEN, DOWN 1 GEN |
+| Money | 40 GEN in, 40 GEN withdrawn, nothing locked | 10 GEN in, 10 GEN withdrawn, nothing locked |
+| Transactions | 23 (one reading cancelled by Studio after a fee-estimate error and sent again) | 13 |
+| Validator votes | 68 agree, 0 disagree | 42 agree, 0 disagree |
+| Check | [`live-studio-a-check.json`](examples/live-studio-a-check.json): all transactions match the chain, deployed code identical to `contracts/trueup.py`, terms digest, every honoured figure, range and parent recomputed, every credit to the wei, balance reconciled | [`live-studio-b-check.json`](examples/live-studio-b-check.json): same checks |
+
+In run a, Carol's take of the named-taker offer was sent after Bob had already taken it, so it was refused as "this offer is live" (the value credited back) rather than for the named taker; the named-taker refusal is covered by the tests. Before the recorded runs, a dry run read both pages once on Studio (`tools/dry.py`): page a gave PENDING 2.3, page b gave the model's WITHDRAWN, each with three validators agreeing.
 
 ## Try it yourself (about 80 minutes)
 
