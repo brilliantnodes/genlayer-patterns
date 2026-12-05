@@ -818,7 +818,8 @@ class TrueUp(gl.contract.Contract):
   return None
 
  def _effective(self, t: dict) -> dict:
-  prev, rng, last, broken = (GENESIS, None, -1, False)
+  cap = json.loads(self.final)['parent'] if self.final else None
+  prev, rng, last, broken = (GENESIS, None, -1, cap == GENESIS)
   chain = {GENESIS: (None, -1, None)}
   for k in range(len(t['runs'])):
    d = self._run(k)
@@ -833,6 +834,8 @@ class TrueUp(gl.contract.Contract):
     continue
    prev, rng, last = (dec['hash'], _rng_of(dec['after']), k)
    chain[prev] = (rng, k, int(dec['h']))
+   if prev == cap:
+    broken = True
   void, final = (False, rng is not None and rng[0] == rng[1])
   if self.final:
    fr = json.loads(self.final)

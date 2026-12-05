@@ -18,6 +18,6 @@
 6. **Try it** with `python3 tools/try.py` (about 80 minutes on Studio).
 
 **Where to look for weak points**
-- `close_final` and struck records: section 13 of DESIGN.md.
+- `close_final`, struck records, the grace-period backstop and the posted-close cap: DESIGN.md §13–15 (the late-mark tests are in `tests/direct/test_review_late.py`).
 - The template matcher `_match`: exactly one full parse of the line is required.
 - The stated limits at the end of the README.

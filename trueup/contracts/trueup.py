@@ -1042,8 +1042,11 @@ class TrueUp(gl.Contract):
         """What money uses: the longest chain of decided runs whose decision
         and pending marks have arrived and whose parents and starting ranges
         match, then the final record if it is marked and its parent is a
-        record of that chain (or GENESIS for VOID)."""
-        prev, rng, last, broken = GENESIS, None, -1, False
+        record of that chain (or GENESIS for VOID). A posted close settles on
+        its parent: from then on no later record counts, even if its marks
+        arrive late, so the range never widens."""
+        cap = json.loads(self.final)["parent"] if self.final else None
+        prev, rng, last, broken = GENESIS, None, -1, cap == GENESIS
         chain = {GENESIS: (None, -1, None)}  # hash -> (range after, run, honoured figure)
         for k in range(len(t["runs"])):
             d = self._run(k)
@@ -1059,6 +1062,8 @@ class TrueUp(gl.Contract):
                 continue
             prev, rng, last = dec["hash"], _rng_of(dec["after"]), k
             chain[prev] = (rng, k, int(dec["h"]))
+            if prev == cap:
+                broken = True  # the close's parent: nothing after it counts
         void, final = False, rng is not None and rng[0] == rng[1]
         if self.final:
             fr = json.loads(self.final)

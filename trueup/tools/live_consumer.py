@@ -27,8 +27,8 @@ import live  # noqa: E402
 
 G = 10**18
 SOURCES = {
-    "a": {"trueup": "0x80210A752B24c301DCCCFB7968916aF73eeBFEDe", "strike": 25},
-    "b": {"trueup": "0xa4cE853C9196C64490C0D6440b1eeae8d8e42E71", "strike": 20},
+    "a": {"trueup": "0x7d36263a6F4EC59BB73A2a8AEdb00620547D5136", "strike": 25},
+    "b": {"trueup": "0xA73c0b434D1e5817316E37da686A3AE164755A44", "strike": 20},
 }
 CAP, TICK = 2 * G, G // 10
 

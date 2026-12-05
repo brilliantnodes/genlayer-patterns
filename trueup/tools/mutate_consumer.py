@@ -31,6 +31,7 @@ MUTANTS = [
     ("payer can be receiver", "        if r == me:\n", "        if False:\n"),
     ("withdraw sends nothing", "        _Wallet(Address(me)).emit_transfer(value=u256(amount))", "        pass"),
     ("locked not reduced on credit", "            self.locked = u256(int(self.locked) - amount)\n", "            pass\n"),
+    ("rest computed from the final step", "                rest = cap - int(d[\"to_receiver\"])", "                rest = cap - owed"),
 ]
 
 # Equivalent: "withdraw without balance" (have <= 0 -> have < 0): with nothing

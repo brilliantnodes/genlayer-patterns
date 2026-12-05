@@ -1,4 +1,4 @@
-Mutation run on contracts/trueup.py (sha256 357619b3ae89e5aa...), 5 Dec 2026, tests/direct (646 tests at the start).
+Mutation run on contracts/trueup.py (sha256 dd919158fefbc258...), 5 Dec 2026 12:47-13:57 UTC, tests/direct (664 tests at the start).
 caught    1 value not capped below
 caught    2 value not capped above
 caught    3 floors at the wrong ends
@@ -76,7 +76,7 @@ caught   74 pending mark not needed
 caught   75 struck record counts
 caught   76 unmarked final counts
 caught   77 final on a parent outside the chain
-MISSED   78 silence with another figure
+caught   78 silence with another figure
 caught   79 closed twice
 caught   80 backstop before the grace period
 caught   81 negative difference credited
@@ -96,8 +96,8 @@ caught   94 digit before num allowed
 caught   95 separator after num allowed
 caught   96 publisher may be invisible
 caught   97 long page shown in part
-96 of 97 mutants caught
+caught   98 a posted close does not cap the chain
+caught   99 a posted VOID does not cap the chain
+99 of 99 mutants caught
 
-Mutant 78 was missed in this run; tests/direct/test_review.py::test_a_close_with_a_figure_other_than_its_parent_never_counts was added and the mutant re-run alone:
-caught   78 silence with another figure
-Result: 97 of 97 counted mutants caught; 4 equivalent mutants documented in tools/mutate.py (EQUIVALENT).
+Result: 99 of 99 counted mutants caught; 3 equivalent mutants documented in tools/mutate.py (EQUIVALENT).

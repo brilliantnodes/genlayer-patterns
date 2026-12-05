@@ -1,10 +1,10 @@
 {
  "net": "studio",
  "tag": "a",
- "e0": 1796464800,
+ "e0": 1796476800,
  "contract": {
-  "address": "0x80210A752B24c301DCCCFB7968916aF73eeBFEDe",
-  "deploy_tx": "0x7925464155e53820cda2c71adf787904eabce1a87cd2d8f837eee3bc310e9bbd",
+  "address": "0x7d36263a6F4EC59BB73A2a8AEdb00620547D5136",
+  "deploy_tx": "0xb34ec78189eab35d90b707070d074d23e943259c5d24e104b150cc60f118b46d",
   "terms": {
    "publisher": "Valdoria Statistics Office",
    "url": "https://privatecredit.brilliantnodes.com/trueup/a/qog.html",
@@ -41,30 +41,30 @@
    ],
    "runs": [
     {
-     "open": "2026-12-05 10:00",
-     "close": "2026-12-05 10:25",
+     "open": "2026-12-05 13:20",
+     "close": "2026-12-05 13:45",
      "band": 6
     },
     {
-     "open": "2026-12-05 10:30",
-     "close": "2026-12-05 10:55",
+     "open": "2026-12-05 13:50",
+     "close": "2026-12-05 14:15",
      "band": 3
     },
     {
-     "open": "2026-12-05 11:00",
-     "close": "2026-12-05 11:25",
+     "open": "2026-12-05 14:20",
+     "close": "2026-12-05 14:45",
      "band": 0
     }
    ],
-   "cutoff": "2026-12-05 10:00",
+   "cutoff": "2026-12-05 13:20",
    "gap_minutes": 3,
    "min_margin": 100000000000000000
   }
  },
  "accounts": {
-  "alice": "0x2CF684f5628AEFcdf858c138199f4a4638eeB8Ca",
-  "bob": "0x7162A0df639705412921A23c1b0c3421c6219e25",
-  "carol": "0x525D80A49E7595da653A447afBF61C0EB01863cd"
+  "alice": "0x46fd648373ec1e3567B68BF3053759F9abe34f8e",
+  "bob": "0x947668EF9741e1d2fEC0dea3977F93833F83b812",
+  "carol": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6"
  },
  "positions": {
   "1": "worked example",
@@ -73,9 +73,9 @@
  "steps": [
   {
    "case": "offer worked example",
-   "sent_at": "2026-12-05 09:35:13",
-   "at": "2026-12-05 09:35:20",
-   "from": "0x2CF684f5628AEFcdf858c138199f4a4638eeB8Ca",
+   "sent_at": "2026-12-05 12:48:02",
+   "at": "2026-12-05 12:48:08",
+   "from": "0x46fd648373ec1e3567B68BF3053759F9abe34f8e",
    "fn": "offer",
    "args": [
     "UP",
@@ -83,10 +83,10 @@
     500000000000000000,
     10000000000000000000,
     10000000000000000000,
-    "0x7162A0df639705412921A23c1b0c3421c6219e25"
+    "0x947668EF9741e1d2fEC0dea3977F93833F83b812"
    ],
    "value": "10000000000000000000",
-   "tx": "0x2c33bf258d37ed9f1ab7e88032ee0448f4d6ef93dbf18e9731b661770b34b514",
+   "tx": "0xb22f0834b6212535ed4fe7d8ca36713edb1c4445036d59da9ac4dc253b89a0e8",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -95,50 +95,50 @@
    },
    "votes": {
     "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
-    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
-    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
-    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
     "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
    }
   },
   {
    "case": "take worked example",
-   "sent_at": "2026-12-05 09:35:20",
-   "at": "2026-12-05 09:35:27",
-   "from": "0x7162A0df639705412921A23c1b0c3421c6219e25",
+   "sent_at": "2026-12-05 12:48:08",
+   "at": "2026-12-05 12:48:19",
+   "from": "0x947668EF9741e1d2fEC0dea3977F93833F83b812",
    "fn": "take",
    "args": [
     1
    ],
    "value": "10000000000000000000",
-   "tx": "0x91dac480e25c9b214168cd9a2ce811bf3aa41137ae0533ba84ba1179474a5264",
+   "tx": "0x7df716cfdcd03c9d89eaba7ba88d59d4fb8047a3401b42b99ae2551d25c35318",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
-    "down": "0x7162a0df639705412921a23c1b0c3421c6219e25",
+    "down": "0x947668ef9741e1d2fec0dea3977f93833f83b812",
     "id": 1,
     "ok": true,
-    "up": "0x2cf684f5628aefcdf858c138199f4a4638eeb8ca"
+    "up": "0x46fd648373ec1e3567b68bf3053759f9abe34f8e"
    },
    "votes": {
-    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
-    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
-    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
-    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
-    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
    }
   },
   {
    "case": "refused: Carol is not the named taker",
-   "sent_at": "2026-12-05 09:35:27",
-   "at": "2026-12-05 09:35:33",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 12:48:19",
+   "at": "2026-12-05 12:48:26",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "take",
    "args": [
     1
    ],
    "value": "10000000000000000000",
-   "tx": "0xef5186362ed9bdd94faef348a788d47cc79adb0b1664128053f270b2920c519d",
+   "tx": "0x436b0d52316c8d04a09ea4f033916d5b5b857ef91ecfa3ad2335c0c901fc1946",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -147,19 +147,19 @@
     "reason": "this offer is live"
    },
    "votes": {
-    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
-    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
-    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
-    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
-    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
    },
    "expect": "refused, credited back"
   },
   {
    "case": "offer asymmetric",
-   "sent_at": "2026-12-05 09:35:33",
-   "at": "2026-12-05 09:35:40",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 12:48:26",
+   "at": "2026-12-05 12:48:33",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "offer",
    "args": [
     "DOWN",
@@ -170,7 +170,7 @@
     ""
    ],
    "value": "7000000000000000000",
-   "tx": "0xe0aeccd1f0b2d723907f2d8a8366a6670d4a469d655cafaeda1ee67385219564",
+   "tx": "0x07802b188b32c2f0c8112a18b84134493d2354fb54c23746c75edbcfde0efe84",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -178,56 +178,56 @@
     "ok": true
    },
    "votes": {
-    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
-    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
-    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
-    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
-    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
    }
   },
   {
    "case": "take asymmetric",
-   "sent_at": "2026-12-05 09:35:40",
-   "at": "2026-12-05 09:35:46",
-   "from": "0x2CF684f5628AEFcdf858c138199f4a4638eeB8Ca",
+   "sent_at": "2026-12-05 12:48:33",
+   "at": "2026-12-05 12:48:43",
+   "from": "0x46fd648373ec1e3567B68BF3053759F9abe34f8e",
    "fn": "take",
    "args": [
     2
    ],
    "value": "3000000000000000000",
-   "tx": "0xb59cbf0cd7d1f0edee5a6b1f8f6456fb1789e030797f9c869a5c6756543cd86b",
+   "tx": "0xb387ea652ecb78357ebade613e8b1964c113097ec9beb6881e3e2ecbea8b9e18",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
-    "down": "0x525d80a49e7595da653a447afbf61c0eb01863cd",
+    "down": "0x446a3c1e991f1ddd90df8ef898d37fd4c48797d6",
     "id": 2,
     "ok": true,
-    "up": "0x2cf684f5628aefcdf858c138199f4a4638eeb8ca"
+    "up": "0x46fd648373ec1e3567b68bf3053759f9abe34f8e"
    },
    "votes": {
-    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
-    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
-    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
-    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
     "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
    }
   },
   {
    "case": "run 0 first",
-   "sent_at": "2026-12-05 10:01:00",
-   "at": "2026-12-05 10:01:56",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 13:21:00",
+   "at": "2026-12-05 13:21:52",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "read",
    "args": [
     0
    ],
    "value": "0",
-   "tx": "0x270e172368d0ef27baede2df4355e78b9e8ff1644fd2d9cdbc6cd46f8e540b9a",
+   "tx": "0x901a08869ab1702190ea7535bb4fbd7eb52f6dbb25f0025a4a5c6c0b9b739885",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
     "class": "CANDIDATE",
-    "confirm_from": "2026-12-05 10:04",
+    "confirm_from": "2026-12-05 13:24",
     "k": 0,
     "kind": "PUBLISHED",
     "ok": true,
@@ -235,24 +235,24 @@
     "reason": ""
    },
    "votes": {
-    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
-    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
-    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
-    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
-    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
    }
   },
   {
    "case": "run 0 confirm",
-   "sent_at": "2026-12-05 10:05:16",
-   "at": "2026-12-05 10:05:59",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 13:25:12",
+   "at": "2026-12-05 13:25:58",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "read",
    "args": [
     0
    ],
    "value": "0",
-   "tx": "0x018f5aba798c8b8ff25e8507478399a0975879ee3bf54b058146e408389a6a80",
+   "tx": "0xfe1d86aba04f86d3916989e13e5c913ec9d9d4c281ce2b4d0d89ae4fe3c6d5d9",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -269,24 +269,24 @@
     "reason": ""
    },
    "votes": {
-    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
-    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
-    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
-    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
-    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle"
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
    }
   },
   {
    "case": "claims after run 0",
-   "sent_at": "2026-12-05 10:06:33",
-   "at": "2026-12-05 10:06:40",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 13:26:33",
+   "at": "2026-12-05 13:26:40",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "claim",
    "args": [
     1
    ],
    "value": "0",
-   "tx": "0x3a83a75732ea0fbbc56be11c9e33150960000150cb2f41a9c6b54ae2f33be9f9",
+   "tx": "0x8164f586f1754781fbf43b3096b7922c1af52800d771c4ff84818941f0dadebb",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -304,24 +304,24 @@
     "void": false
    },
    "votes": {
-    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
-    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
-    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
-    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
     "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
    }
   },
   {
    "case": "claims after run 0",
-   "sent_at": "2026-12-05 10:06:40",
-   "at": "2026-12-05 10:06:46",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 13:26:40",
+   "at": "2026-12-05 13:26:47",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "claim",
    "args": [
     2
    ],
    "value": "0",
-   "tx": "0x3789996a53f151b59707a713e4da17e90456ab523824827187f99b2f69c4ebd6",
+   "tx": "0xedb71bd1154ce2afc7c8e180eb7fc301f51d9315cdd5f3e36bc3c99901d734a0",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -339,24 +339,24 @@
     "void": false
    },
    "votes": {
-    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
-    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
-    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
     "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
     "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
    }
   },
   {
    "case": "run 1 silent change",
-   "sent_at": "2026-12-05 10:31:00",
-   "at": "2026-12-05 10:31:43",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 13:51:00",
+   "at": "2026-12-05 13:51:51",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "read",
    "args": [
     1
    ],
    "value": "0",
-   "tx": "0xd248d9c725ae73410f34eb11970e8ac35bdc1eaeebe765c0294dbb21c57ebf25",
+   "tx": "0xa4625190c197ab982eb6f8cc2bf7c90ef541fb02b9049b8818d05efca6fc9103",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -368,24 +368,24 @@
     "reason": ""
    },
    "votes": {
-    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
-    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
-    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
-    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
-    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
    }
   },
   {
    "case": "run 1 silent change again",
-   "sent_at": "2026-12-05 10:34:00",
-   "at": "2026-12-05 10:34:38",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 13:54:00",
+   "at": "2026-12-05 13:54:34",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "read",
    "args": [
     1
    ],
    "value": "0",
-   "tx": "0xdc040825bb58f502a94c1dfd63a0404fd916e246ab26792f11fb9c01222f13f5",
+   "tx": "0xf5b339a84b621cdc5dd1f03b849799782e6ef69869f7b0f809c45e6c9d94008a",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -397,29 +397,29 @@
     "reason": ""
    },
    "votes": {
-    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
     "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
     "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
-    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
-    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
    }
   },
   {
    "case": "run 1 first",
-   "sent_at": "2026-12-05 10:40:00",
-   "at": "2026-12-05 10:40:47",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 14:00:00",
+   "at": "2026-12-05 14:00:52",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "read",
    "args": [
     1
    ],
    "value": "0",
-   "tx": "0xe54063c39b2c8c715109960748076678c1ce7dfbef90470409b89b10b95b38f8",
+   "tx": "0xf7cfb1e42b6d474429c50f89e901fe455cb2aad75c8a20e17f6bf2fa2bd05250",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
     "class": "CANDIDATE",
-    "confirm_from": "2026-12-05 10:43",
+    "confirm_from": "2026-12-05 14:03",
     "k": 1,
     "kind": "PUBLISHED",
     "ok": true,
@@ -427,24 +427,24 @@
     "reason": ""
    },
    "votes": {
-    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
-    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
-    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
-    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
     "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
    }
   },
   {
    "case": "run 1 confirm",
-   "sent_at": "2026-12-05 10:44:07",
-   "at": "2026-12-05 10:44:50",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 14:04:12",
+   "at": "2026-12-05 14:05:00",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "read",
    "args": [
     1
    ],
    "value": "0",
-   "tx": "0x4374b56ba6641cada067a9cdb1cf4532124b70426fb3dcafe92ca036808ac9c9",
+   "tx": "0x03410039494406954534b9e839563cef76286698666f1bf65015c769dd749ce8",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -461,24 +461,24 @@
     "reason": ""
    },
    "votes": {
-    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
-    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
     "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
-    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
-    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
    }
   },
   {
    "case": "claims after run 1",
-   "sent_at": "2026-12-05 10:45:25",
-   "at": "2026-12-05 10:45:32",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 14:05:35",
+   "at": "2026-12-05 14:05:41",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "claim",
    "args": [
     1
    ],
    "value": "0",
-   "tx": "0x48b606d0156515da52a15e4ed57e510bb1b698475b72986d7044e3e240883736",
+   "tx": "0x87912ee03ba10d420c6abafa07ce23ec962d9da392d02597b2b3d9b1eed29035",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -496,24 +496,24 @@
     "void": false
    },
    "votes": {
-    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
-    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
-    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
-    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
-    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
    }
   },
   {
    "case": "claims after run 1",
-   "sent_at": "2026-12-05 10:45:32",
-   "at": "2026-12-05 10:45:39",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 14:05:41",
+   "at": "2026-12-05 14:05:48",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "claim",
    "args": [
     2
    ],
    "value": "0",
-   "tx": "0x0c2e3531ad75b8d18511f23dd058da00bfc34e660e3bb9ee05958ac41203b0b3",
+   "tx": "0x70f3210ae37da4679f4601b16a71976106c6064b5a10d3e14debdf6f42fd7a6c",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -531,29 +531,29 @@
     "void": false
    },
    "votes": {
-    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
-    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
-    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
-    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
-    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
    }
   },
   {
    "case": "run 2 (final) first",
-   "sent_at": "2026-12-05 11:01:00",
-   "at": "2026-12-05 11:01:47",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 14:21:00",
+   "at": "2026-12-05 14:21:39",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "read",
    "args": [
     2
    ],
    "value": "0",
-   "tx": "0xb39f729e66a39a5cc76e43252c300a6970a97da8fef80bfbe5c22cacc97ed2a5",
+   "tx": "0x8540f599528e627f79fdf7797e26e07144bf7536d10229b9d8ed7392ce4e56ac",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
     "class": "CANDIDATE",
-    "confirm_from": "2026-12-05 11:04",
+    "confirm_from": "2026-12-05 14:24",
     "k": 2,
     "kind": "PUBLISHED",
     "ok": true,
@@ -561,39 +561,24 @@
     "reason": ""
    },
    "votes": {
-    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
-    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
-    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
-    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
-    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
    }
   },
   {
    "case": "run 2 (final) confirm",
-   "sent_at": "2026-12-05 11:05:07",
-   "at": "2026-12-05 11:06:58",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 14:24:59",
+   "at": "2026-12-05 14:25:37",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "read",
    "args": [
     2
    ],
    "value": "0",
-   "tx": "0x6a36cd5529e34054ee5201195b3c5b32eea0b70ac17971915a12e468ed6ec939",
-   "status": "CANCELED",
-   "execution": null,
-   "result": null
-  },
-  {
-   "case": "run 2 (final) confirm",
-   "sent_at": "2026-12-05 11:07:18",
-   "at": "2026-12-05 11:08:25",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
-   "fn": "read",
-   "args": [
-    2
-   ],
-   "value": "0",
-   "tx": "0x4c184b8115486468891082a8d668011864291c76fa9b65e84f7417258fef193f",
+   "tx": "0x1c7554328f4534b91c80412a1ee65a55f1b3ebd005e2bc3af1a962a7734e6ec2",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -610,24 +595,24 @@
     "reason": ""
    },
    "votes": {
-    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
-    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
-    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
-    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
-    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
    }
   },
   {
    "case": "final claims",
-   "sent_at": "2026-12-05 11:09:06",
-   "at": "2026-12-05 11:09:17",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 14:26:12",
+   "at": "2026-12-05 14:26:19",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "claim",
    "args": [
     1
    ],
    "value": "0",
-   "tx": "0x2f387b966fe215c1c2145c9fead18eda963ae7f090fca75369b5a46095682664",
+   "tx": "0x295eaae41ae9aea22b66ece750a23c2d3a1a471022560d2916fcf17c9df392f5",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -645,24 +630,24 @@
     "void": false
    },
    "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
     "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
-    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
-    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
-    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
-    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
    }
   },
   {
    "case": "final claims",
-   "sent_at": "2026-12-05 11:09:17",
-   "at": "2026-12-05 11:09:24",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 14:26:19",
+   "at": "2026-12-05 14:26:25",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "claim",
    "args": [
     2
    ],
    "value": "0",
-   "tx": "0xf41c642f63f812ddc1a94f6f878c9d302be62f4a858e85375d5974a05c84365d",
+   "tx": "0x71315498277710dc0e29d082ff7836a325dbee9acaa848b6a472b656c40a4029",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -680,24 +665,24 @@
     "void": false
    },
    "votes": {
-    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
     "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
-    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
-    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
-    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
    }
   },
   {
    "case": "withdraw alice",
-   "sent_at": "2026-12-05 11:09:25",
-   "at": "2026-12-05 11:09:35",
-   "from": "0x2CF684f5628AEFcdf858c138199f4a4638eeB8Ca",
+   "sent_at": "2026-12-05 14:26:26",
+   "at": "2026-12-05 14:26:33",
+   "from": "0x46fd648373ec1e3567B68BF3053759F9abe34f8e",
    "fn": "withdraw",
    "args": [
     0
    ],
    "value": "0",
-   "tx": "0xe0d1be80a0f725dbe71fa49e7a49d25ec774600415d4c1170ebfb42f1999e9f7",
+   "tx": "0x13a1406344914e0703cf6de262696f88fb5c3bf933d8d503b76531a16aa21320",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -706,24 +691,24 @@
     "ok": true
    },
    "votes": {
-    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
-    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
-    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
-    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
-    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
    }
   },
   {
    "case": "withdraw bob",
-   "sent_at": "2026-12-05 11:09:36",
-   "at": "2026-12-05 11:09:43",
-   "from": "0x7162A0df639705412921A23c1b0c3421c6219e25",
+   "sent_at": "2026-12-05 14:26:33",
+   "at": "2026-12-05 14:26:40",
+   "from": "0x947668EF9741e1d2fEC0dea3977F93833F83b812",
    "fn": "withdraw",
    "args": [
     0
    ],
    "value": "0",
-   "tx": "0xf28f8795877b67505f3b0dd7172142814525639d885c1a988ada4af658658b3e",
+   "tx": "0x52e1b5ed806120993b595a40f236367418a94c4be31d1d55ba89e453fbc784f3",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -733,23 +718,23 @@
    },
    "votes": {
     "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
-    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
-    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
-    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
-    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
    }
   },
   {
    "case": "withdraw carol",
-   "sent_at": "2026-12-05 11:09:43",
-   "at": "2026-12-05 11:09:54",
-   "from": "0x525D80A49E7595da653A447afBF61C0EB01863cd",
+   "sent_at": "2026-12-05 14:26:40",
+   "at": "2026-12-05 14:26:47",
+   "from": "0x446a3C1E991F1DDd90DF8EF898d37fD4C48797D6",
    "fn": "withdraw",
    "args": [
     0
    ],
    "value": "0",
-   "tx": "0xacc6238502b7f928e1c10e727458a9edda5bf53173063535934fbc539bdb82d7",
+   "tx": "0xfb2f12fc96c1e9291841fa306d55faf349ca02e45d0670474b50977dbb612a20",
    "status": "ACCEPTED",
    "execution": "SUCCESS",
    "result": {
@@ -758,18 +743,18 @@
     "ok": true
    },
    "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
     "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
-    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
-    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
-    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
-    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
    }
   }
  ],
  "finality": {
   "run0_marks_s": 35,
   "run1_marks_s": 35,
-  "run2_marks_s": 42
+  "run2_marks_s": 35
  },
  "checks": {},
  "late_claims_for_runs": [],
@@ -777,32 +762,32 @@
   "runs": [
    {
     "band": 6,
-    "close": "2026-12-05 10:25",
+    "close": "2026-12-05 13:45",
     "decision": {
      "after": [
       "17",
       "29"
      ],
-     "at": 1796465132,
+     "at": 1796477128,
      "before": null,
      "date": "2026-11-29",
      "excess": "0",
      "figure": "23",
      "h": "23",
-     "hash": "7db4ee837acd4358301f8df1d3409d7de315e80e97fadee9fe5127f4b74bfbe0",
+     "hash": "cb4ed163400096258a90791980e93ac937de9b5ebc8cc4b7f10cd64612bbf949",
      "k": 0,
      "label": "advance estimate",
      "marked": true,
      "parent": "0000000000000000000000000000000000000000000000000000000000000000",
-     "pending": "b9081c21f1579a3948ca38907912220042a4a9701f9607e2d55cdc47ae3ef890",
+     "pending": "948b63fe256663266b73a1fba3f7457ebc92483332540f0c1ed90f6d9c7562a5",
      "rank": 1
     },
     "flags": 0,
     "k": 0,
     "log": [
      {
-      "at": 1796464877,
-      "by": "0x525d80a49e7595da653a447afbf61c0eb01863cd",
+      "at": 1796476876,
+      "by": "0x446a3c1e991f1ddd90df8ef898d37fd4c48797d6",
       "date": "2026-11-29",
       "figure": "23",
       "kind": "PUBLISHED",
@@ -810,8 +795,8 @@
       "reason": ""
      },
      {
-      "at": 1796465132,
-      "by": "0x525d80a49e7595da653a447afbf61c0eb01863cd",
+      "at": 1796477128,
+      "by": "0x446a3c1e991f1ddd90df8ef898d37fd4c48797d6",
       "date": "2026-11-29",
       "figure": "23",
       "kind": "PUBLISHED",
@@ -819,13 +804,13 @@
       "reason": ""
      }
     ],
-    "open": "2026-12-05 10:00",
+    "open": "2026-12-05 13:20",
     "pending": {
-     "at": 1796464877,
-     "by": "0x525d80a49e7595da653a447afbf61c0eb01863cd",
+     "at": 1796476876,
+     "by": "0x446a3c1e991f1ddd90df8ef898d37fd4c48797d6",
      "date": "2026-11-29",
      "figure": "23",
-     "hash": "b9081c21f1579a3948ca38907912220042a4a9701f9607e2d55cdc47ae3ef890",
+     "hash": "948b63fe256663266b73a1fba3f7457ebc92483332540f0c1ed90f6d9c7562a5",
      "label": "advance estimate",
      "marked": true,
      "rank": 1
@@ -837,13 +822,13 @@
    },
    {
     "band": 3,
-    "close": "2026-12-05 10:55",
+    "close": "2026-12-05 14:15",
     "decision": {
      "after": [
       "26",
       "29"
      ],
-     "at": 1796467468,
+     "at": 1796479481,
      "before": [
       "17",
       "29"
@@ -852,20 +837,20 @@
      "excess": "0",
      "figure": "29",
      "h": "29",
-     "hash": "4256ef094d055630bc787481d042db3ded1e662d1a77b1d29a97086ef1554386",
+     "hash": "548c9ca9e528b25f4994a33071411ff1ecddbfb32191a3cc0dd38a1eacb477e7",
      "k": 1,
      "label": "second estimate",
      "marked": true,
-     "parent": "7db4ee837acd4358301f8df1d3409d7de315e80e97fadee9fe5127f4b74bfbe0",
-     "pending": "71dc7f160d12beb83d7b064d2a3741215885a8e4d0e44d2e96bb122adb06034b",
+     "parent": "cb4ed163400096258a90791980e93ac937de9b5ebc8cc4b7f10cd64612bbf949",
+     "pending": "f690989d5fb97ee6aa54de608ab2718da81bdf2976316668a8f9b2394fa90576",
      "rank": 2
     },
     "flags": 1,
     "k": 1,
     "log": [
      {
-      "at": 1796466677,
-      "by": "0x525d80a49e7595da653a447afbf61c0eb01863cd",
+      "at": 1796478676,
+      "by": "0x446a3c1e991f1ddd90df8ef898d37fd4c48797d6",
       "date": "2026-11-29",
       "figure": "24",
       "kind": "PUBLISHED",
@@ -873,8 +858,8 @@
       "reason": ""
      },
      {
-      "at": 1796466856,
-      "by": "0x525d80a49e7595da653a447afbf61c0eb01863cd",
+      "at": 1796478856,
+      "by": "0x446a3c1e991f1ddd90df8ef898d37fd4c48797d6",
       "date": "2026-11-29",
       "figure": "24",
       "kind": "PUBLISHED",
@@ -882,8 +867,8 @@
       "reason": ""
      },
      {
-      "at": 1796467221,
-      "by": "0x525d80a49e7595da653a447afbf61c0eb01863cd",
+      "at": 1796479217,
+      "by": "0x446a3c1e991f1ddd90df8ef898d37fd4c48797d6",
       "date": "2026-12-02",
       "figure": "29",
       "kind": "PUBLISHED",
@@ -891,8 +876,8 @@
       "reason": ""
      },
      {
-      "at": 1796467468,
-      "by": "0x525d80a49e7595da653a447afbf61c0eb01863cd",
+      "at": 1796479481,
+      "by": "0x446a3c1e991f1ddd90df8ef898d37fd4c48797d6",
       "date": "2026-12-02",
       "figure": "29",
       "kind": "PUBLISHED",
@@ -900,13 +885,13 @@
       "reason": ""
      }
     ],
-    "open": "2026-12-05 10:30",
+    "open": "2026-12-05 13:50",
     "pending": {
-     "at": 1796467221,
-     "by": "0x525d80a49e7595da653a447afbf61c0eb01863cd",
+     "at": 1796479217,
+     "by": "0x446a3c1e991f1ddd90df8ef898d37fd4c48797d6",
      "date": "2026-12-02",
      "figure": "29",
-     "hash": "71dc7f160d12beb83d7b064d2a3741215885a8e4d0e44d2e96bb122adb06034b",
+     "hash": "f690989d5fb97ee6aa54de608ab2718da81bdf2976316668a8f9b2394fa90576",
      "label": "second estimate",
      "marked": true,
      "rank": 2
@@ -918,13 +903,13 @@
    },
    {
     "band": 0,
-    "close": "2026-12-05 11:25",
+    "close": "2026-12-05 14:45",
     "decision": {
      "after": [
       "28",
       "28"
      ],
-     "at": 1796468878,
+     "at": 1796480719,
      "before": [
       "26",
       "29"
@@ -933,20 +918,20 @@
      "excess": "0",
      "figure": "28",
      "h": "28",
-     "hash": "3b590bfbe25f0e359efe82e2796ef9dd0df08fa6ae26141d034c2ce1ea039f10",
+     "hash": "f816e9554109a34fec0373f0a730cc08b0a59525035a74277e563b4431a16184",
      "k": 2,
      "label": "revised estimate",
      "marked": true,
-     "parent": "4256ef094d055630bc787481d042db3ded1e662d1a77b1d29a97086ef1554386",
-     "pending": "752d81fdfe55f371cffc8706c7dea4cf442c43bf8698abd7ebf3ea158780304b",
+     "parent": "548c9ca9e528b25f4994a33071411ff1ecddbfb32191a3cc0dd38a1eacb477e7",
+     "pending": "e9da9e372b0261114a7298f9583adfd812bba2f6a777d57b58b74c8f930f2efd",
      "rank": 4
     },
     "flags": 0,
     "k": 2,
     "log": [
      {
-      "at": 1796468480,
-      "by": "0x525d80a49e7595da653a447afbf61c0eb01863cd",
+      "at": 1796480481,
+      "by": "0x446a3c1e991f1ddd90df8ef898d37fd4c48797d6",
       "date": "2026-12-05",
       "figure": "28",
       "kind": "PUBLISHED",
@@ -954,8 +939,8 @@
       "reason": ""
      },
      {
-      "at": 1796468878,
-      "by": "0x525d80a49e7595da653a447afbf61c0eb01863cd",
+      "at": 1796480719,
+      "by": "0x446a3c1e991f1ddd90df8ef898d37fd4c48797d6",
       "date": "2026-12-05",
       "figure": "28",
       "kind": "PUBLISHED",
@@ -963,13 +948,13 @@
       "reason": ""
      }
     ],
-    "open": "2026-12-05 11:00",
+    "open": "2026-12-05 14:20",
     "pending": {
-     "at": 1796468480,
-     "by": "0x525d80a49e7595da653a447afbf61c0eb01863cd",
+     "at": 1796480481,
+     "by": "0x446a3c1e991f1ddd90df8ef898d37fd4c48797d6",
      "date": "2026-12-05",
      "figure": "28",
-     "hash": "752d81fdfe55f371cffc8706c7dea4cf442c43bf8698abd7ebf3ea158780304b",
+     "hash": "e9da9e372b0261114a7298f9583adfd812bba2f6a777d57b58b74c8f930f2efd",
      "label": "revised estimate",
      "marked": true,
      "rank": 4
@@ -982,7 +967,7 @@
   ],
   "vintages": [
    {
-    "decided_at": "2026-12-05 10:05",
+    "decided_at": "2026-12-05 13:25",
     "excess": "0",
     "honoured": "23",
     "k": 0,
@@ -997,7 +982,7 @@
     "released": "2026-11-29"
    },
    {
-    "decided_at": "2026-12-05 10:44",
+    "decided_at": "2026-12-05 14:04",
     "excess": "0",
     "honoured": "29",
     "k": 1,
@@ -1012,7 +997,7 @@
     "released": "2026-12-02"
    },
    {
-    "decided_at": "2026-12-05 11:07",
+    "decided_at": "2026-12-05 14:25",
     "excess": "0",
     "honoured": "28",
     "k": 2,
@@ -1036,7 +1021,7 @@
   },
   "totals": {
    "adds_up": true,
-   "clock": "2026-12-05 11:09",
+   "clock": "2026-12-05 14:26",
    "credited": "0",
    "locked": "0",
    "paid_in": "40000000000000000000",
@@ -1046,48 +1031,48 @@
   },
   "positions": [
    {
-    "at": 1796463315,
+    "at": 1796474883,
     "below": false,
     "claimable_down": "0",
     "claimable_up": "0",
     "cred_down": "8500000000000000000",
     "cred_up": "11500000000000000000",
-    "down": "0x7162a0df639705412921a23c1b0c3421c6219e25",
+    "down": "0x947668ef9741e1d2fec0dea3977f93833f83b812",
     "floor_down": "8500000000000000000",
     "floor_up": "11500000000000000000",
     "id": 1,
     "m_down": "10000000000000000000",
     "m_up": "10000000000000000000",
-    "maker": "0x2cf684f5628aefcdf858c138199f4a4638eeb8ca",
-    "named": "0x7162a0df639705412921a23c1b0c3421c6219e25",
+    "maker": "0x46fd648373ec1e3567b68bf3053759f9abe34f8e",
+    "named": "0x947668ef9741e1d2fec0dea3977f93833f83b812",
     "side": "UP",
     "state": "LIVE",
     "strike": "25",
-    "taken_at": 1796463322,
+    "taken_at": 1796474890,
     "tick": "500000000000000000",
-    "up": "0x2cf684f5628aefcdf858c138199f4a4638eeb8ca"
+    "up": "0x46fd648373ec1e3567b68bf3053759f9abe34f8e"
    },
    {
-    "at": 1796463335,
+    "at": 1796474908,
     "below": false,
     "claimable_down": "0",
     "claimable_up": "0",
     "cred_down": "6200000000000000000",
     "cred_up": "3800000000000000000",
-    "down": "0x525d80a49e7595da653a447afbf61c0eb01863cd",
+    "down": "0x446a3c1e991f1ddd90df8ef898d37fd4c48797d6",
     "floor_down": "6200000000000000000",
     "floor_up": "3800000000000000000",
     "id": 2,
     "m_down": "7000000000000000000",
     "m_up": "3000000000000000000",
-    "maker": "0x525d80a49e7595da653a447afbf61c0eb01863cd",
+    "maker": "0x446a3c1e991f1ddd90df8ef898d37fd4c48797d6",
     "named": "",
     "side": "DOWN",
     "state": "LIVE",
     "strike": "24",
-    "taken_at": 1796463341,
+    "taken_at": 1796474914,
     "tick": "200000000000000000",
-    "up": "0x2cf684f5628aefcdf858c138199f4a4638eeb8ca"
+    "up": "0x46fd648373ec1e3567b68bf3053759f9abe34f8e"
    }
   ],
   "flags": [
@@ -1097,7 +1082,7 @@
      "count": 2,
      "date": "2026-11-29",
      "figure": "24",
-     "first_at": 1796466677,
+     "first_at": 1796478676,
      "kind": "SILENT_CHANGE",
      "note": "",
      "rank": 1

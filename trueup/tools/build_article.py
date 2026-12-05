@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PICS = [("img/01-payrolls-v2.jpg", "US payrolls for the year to March 2025: overstated by 911,000 jobs in the preliminary benchmark and by 862,000 in the final one (BLS, before seasonal adjustment)."),
         ("img/02-range-v2.jpg", "Runs 0, 1 and 2 of the example: the honoured range shrinks around each new figure, and what each side can take only grows."),
         ("img/03-readers-v2.jpg", "Two readers, one page: code reads the figure line, the AI reads the whole page."),
-        ("img/04-proof-v2.jpg", "The recorded runs on GenLayer Studio, checked against the chain.")]
+        ("img/04-proof-v3.jpg", "The recorded runs on GenLayer Studio, checked against the chain.")]
 STYLE = """:root{--ink:#1b2128;--muted:#5c6670;--line:#e2e5e8;--accent:#0f8f82;--bg:#fbfbfa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.72 Georgia,"Iowan Old Style","Times New Roman",serif}
 header,main,footer{max-width:740px;margin:0 auto;padding:0 22px}header{padding-top:56px}

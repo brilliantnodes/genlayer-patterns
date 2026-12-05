@@ -1,6 +1,6 @@
 # TrueUp: design (as built)
 
-Design v2 after two design reviews by independent AI review agents, with the changes the confirmation review, the code review and the package review asked for listed at the end (§13–15). The finding numbers in brackets refer to those reviews.
+Design v2 as reviewed by independent AI review agents. §13–15 list what changed after the confirmation, code, package and final confirmation reviews, and override §2–12 where they differ (page limit 30,000 characters, up to 500 anchor lines, no refusal-word list, separate model reasons, close_final may be called again, a claim below credit credits nothing, a posted close caps the counted chain). The finding numbers in brackets refer to those reviews.
 
 
 ## 0. One line
@@ -166,7 +166,8 @@ Compare against the last decided vintage (raw figure, rank, release date):
   3. has a parent equal to the hash of the previous record in the prefix.
   - close_final extends the prefix only when it is marked and its parent matches.
   - VOID counts only when marked.
-- **Claims never credit a negative difference.** If a floor is ever below what was already credited, the position is frozen and flag FLOOR_BELOW_CREDIT is recorded. This should be unreachable, and it is tested by forcing a mismatched parent.
+  - Once a close is posted, nothing after its parent counts (§15).
+- **Claims never credit a negative difference.** If a floor is ever below what was already credited, the position is frozen and flag FLOOR_BELOW_CREDIT is recorded. This should be unreachable, and it is tested by forcing a mismatched parent. (A late-mark path after a grace-period close reached it in the build before §15; that path is closed.)
 
 ## 5. Money
 - **Floors** for the effective range:
@@ -222,7 +223,6 @@ Paying on the first print only would give UP 9 and DOWN 11. The final figure giv
 - Revisions beyond the band are capped.
 - A run nobody reads is skipped, and that changes the final figure. Keepers matter.
 - Seen-twice is not "printed for G minutes".
-- English refusal words only.
 - Positions are not transferable.
 - Test GEN only; not investment advice.
 - Protocol appeals are not exercised live, and Bradbury is not used. The parent chain makes payouts safe whatever an appeal does.
@@ -253,8 +253,8 @@ Paying on the first print only would give UP 9 and DOWN 11. The final figure giv
 3. **Readers**: template compiler, number and date grammars, normalisation, the model check with stub models (obedient to injection, wrong status, garbage).
 4. **Offers and payable refusals.**
 5. **Contract tests** in direct mode on GenVM v0.2, plus test_v6.sh on v0.6.
-6. **Mutation testing** of the money engine, run engine, chain, offers, consensus and readers: 97 of 97 caught, 3 more documented as equivalent (`tools/mutate.py`). [cut 5]
-7. **Live runs**, recorded on Saturday 5 December 2026 from 10:00 UTC.
+6. **Mutation testing** of the money engine, run engine, chain, offers, consensus and readers: 99 of 99 caught, 3 more documented as equivalent (`tools/mutate.py`). [cut 5]
+7. **Live runs**, recorded on Saturday 5 December 2026 (final recordings from 13:20 UTC, on the build with §15).
 - **Config examples:** `examples/terms/` holds a payroll month and a quarterly GDP figure, with templates matched against real line formats and real calendars, each validated by a unit test. [I7]
 
 ## 10. Live runs (Studio; G = 3; windows 25 minutes; our tool is the keeper and retries failed fee simulations) [I6, cut 4]
@@ -291,7 +291,7 @@ Paying on the first print only would give UP 9 and DOWN 11. The final figure giv
 - **The page withdraws a figure.** An agreed reading whose leader reason is the model's WITHDRAWN or NOT_OFFICIAL clears the pending reading, so seen-twice starts again.
 - **Marks by hash.** Pending marks are kept as a set of hashes, so a slow mark never stalls a replaced or decided pending reading. A decision mark arriving with another hash **strikes** the record. Struck records are skipped, the run can decide again inside its window, later decisions chain from the last good record, and close_final can be called again if its parent was struck.
 - **The chain also checks ranges.** Each counted record's range_before must equal the previous counted range.
-- **Claims.** A claim never credits a negative difference, side by side. The position is not frozen; a floor below credit is flagged (unreachable in every test).
+- **Claims.** A claim never credits a negative difference, side by side. The position is not frozen; a floor below credit is flagged and nothing is credited (unreachable in every test since §15).
 - **Model prompt.** It tells the model not to judge whether the publisher is genuine or an estimate preliminary, and to answer WITHDRAWN or NOT_OFFICIAL only if the page itself says so. The model's fields are compared as values, not strings.
 - **Wording.** "Held back ≤ tick × range width". "The model can cause a refusal per reading, never a different figure; a refusal lasting a whole window skips the run."
 - **Dates on the live pages** are relative to the run's own day, never later than the day a stage is read. Every stage is tested through the reader.
@@ -321,11 +321,12 @@ Paying on the first print only would give UP 9 and DOWN 11. The final figure giv
 - **Dashes.** Dash and minus glyphs map to `-` (so an en dash used as a minus reads as a minus). Section 4.1's "the en dash is left as is" is replaced by this.
 - **The live script** stops on any off-script outcome instead of retrying it, posts lost marks again after 12 minutes, and never lets a wait for marks block the next window.
 - **Tests:**
-  - 647 cases in all (92 test functions, 500 of the cases seeds of the random-lifecycle test), on GenVM v0.2 and v0.6;
+  - 647 cases in all at that point (92 test functions, 500 of the cases seeds of the random-lifecycle test), on GenVM v0.2 and v0.6 (650 after §15);
   - every finding above has a regression test in tests/direct/test_review.py.
 
 ## 15. After the package review (as built)
-- **A consumer.** `examples/consumer/step_up_example.py` (StepUpExample) pays a capped step-up from `honoured_range()`: `step(lo)` before the final run, `step(h)` and the rest of the cap to the payer at the final run, the cap back on VOID. It reads no page and calls no model. 14 tests on v0.2 and v0.6, 15 of 15 mutants caught, live on Studio against both recorded runs (`examples/live-studio-consumer*.json`, `all_ok`). The deployed TrueUp code is unchanged.
-- **Wording.** The texts say what was checked: final credits recomputed to the wei and recorded claims never decreasing (not every credit); 92 test functions plus 500 random lifecycles (not 647 tests); a planted line can block a reading but never change the figure; TrueUp works like Great Britain's settlement runs. The price of a band is stated: a revision bigger than the band is not followed, and the excess is recorded.
+- **A posted close caps the counted chain** (final confirmation review, finding 1). In the earlier build, a decided run whose marks arrived after a grace-period `close_final` (settled on an earlier record) but before the close's own mark could count for a while: the range narrowed to that run's range, then moved to the earlier figure when the close counted, so `lo` fell once and a position credited at the narrower range kept part of its margins locked. Now `_effective` stops counting after the posted close's parent (and counts nothing after a posted VOID), so the range never widens whatever order the marks arrive in. Three regression tests (`tests/direct/test_review_late.py`) fail on the earlier build and pass now; two new mutants (99 in all) are caught. Both live runs and the consumer runs were recorded again on this build.
+- **A consumer.** `examples/consumer/step_up_example.py` (StepUpExample) pays a capped step-up from `honoured_range()`: `step(lo)` before the final run, `step(h)` (or what the receiver was already credited, if more) and the rest of the cap to the payer at the final run, and the unreleased rest of the cap to the payer on VOID. It reads no page and calls no model. 15 tests on v0.2 and v0.6, 16 of 16 mutants caught, live on Studio against both recorded runs (`examples/live-studio-consumer*.json`, `all_ok`). The deployed TrueUp code is unchanged.
+- **Wording.** The texts say what was checked: final credits recomputed to the wei and recorded claims never decreasing (not every credit); 95 test functions plus 500 random lifecycles (not "650 tests"); a planted line can block a reading but never change the figure; TrueUp works like Great Britain's settlement runs. The price of a band is stated: a revision bigger than the band is not followed, and the excess is recorded.
 - **The payroll figures** are like for like: 911,000 (preliminary benchmark) and 862,000 (final benchmark), both not seasonally adjusted.
 - **Test logs** for both runtimes are in `examples/test-logs/`.

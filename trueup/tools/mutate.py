@@ -142,6 +142,9 @@ MUTANTS = [
     ("separator after num allowed", "            if after[:1] != \"\" and (after[:1] in DIGITS + seps or", "            if after[:1] != \"\" and (after[:1] in DIGITS or"),
     ("publisher may be invisible", "    if len(_norm(out[\"publisher\"])) < 3:", "    if False:"),
     ("long page shown in part", "        if len(raw) > FULL_CHARS:", "        if len(raw) > FULL_CHARS * 3:"),
+    # the posted close caps the chain (confirmation review, finding 1)
+    ("a posted close does not cap the chain", "            if prev == cap:\n                broken = True", "            if False:\n                broken = True"),
+    ("a posted VOID does not cap the chain", "        prev, rng, last, broken = GENESIS, None, -1, cap == GENESIS", "        prev, rng, last, broken = GENESIS, None, -1, False"),
 ]
 
 # Equivalent, not counted: once a record fails, the next record's parent can only

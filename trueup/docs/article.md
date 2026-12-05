@@ -66,13 +66,13 @@ We ran it live on GenLayer Studio, GenLayer's public test network, with a fictio
 - **The hard cases.** In a second run, the page first carried a notice that its figure was wrong. The AI saw it, and nothing moved. When the notice was gone, the corrected figure counted. A later revision jumped outside the agreed range; the contract paid on the edge of the range instead and published the excess. Then nobody read the final run, and the last good figure stood.
 - **Another contract relying on it.** A small step-up payment contract, the kind that could index a rent, read TrueUp's final range on chain and paid from it, without reading any page itself.
 
-Across the two TrueUp runs: 36 calls (one was cancelled by Studio and sent again), 110 validator votes in agreement and none against, and both contracts paid out every GEN they held.
+Across the two TrueUp runs: 35 calls, 111 validator votes in agreement and none against, and both contracts paid out every GEN they held.
 
 [picture: the recorded runs]
 
 Afterwards a script read every call back from the chain, compared the deployed code byte for byte with the repository, recomputed every decided figure and range, and recomputed each position's final payout to the smallest unit (wei).
 
-Behind that: 92 tests plus 500 random lifecycles of the contract, on both GenLayer runtimes. The contract was also broken on purpose, 97 different ways, one rule at a time: the tests caught every one.
+Behind that: 95 tests plus 500 random lifecycles of the contract, on both GenLayer runtimes. The contract was also broken on purpose, 99 different ways, one rule at a time: the tests caught every one.
 
 ## How it is different
 
@@ -82,7 +82,7 @@ Other contracts on GenLayer already record that a published fact was corrected, 
 
 - **Choosing bands.** Bands are a bet on how far a figure can still move. Each publisher's revision history should guide them; the St. Louis Fed's ALFRED archive keeps every past version of thousands of US series. We have not studied that yet.
 - **Real pages.** TrueUp reads one line per period in a fixed shape. Many publishers announce their headline figure in a sentence rather than in a fixed line; a page that lists each release in a fixed format would bridge that today.
-- **Appeals on a live network.** On GenLayer a result can be appealed and changed before it is final. The contract defends against history being rewritten that way, and the tests force that case. We have not yet seen it happen on Bradbury, GenLayer's larger test network.
+- **Appeals on a live network.** On GenLayer a result can be appealed and changed before it is final. The contract defends against history being rewritten that way, and the tests force that case. We have not yet run TrueUp on Bradbury, GenLayer's larger test network, where such appeals can happen.
 
 ## Try it
 

@@ -87,18 +87,18 @@ footer{color:var(--muted);font:14px/1.6 Inter,system-ui,sans-serif;border-top:1p
 <li><strong>The hard cases.</strong> In a second run, the page first carried a notice that its figure was wrong. The AI saw it, and nothing moved. When the notice was gone, the corrected figure counted. A later revision jumped outside the agreed range; the contract paid on the edge of the range instead and published the excess. Then nobody read the final run, and the last good figure stood.</li>
 <li><strong>Another contract relying on it.</strong> A small step-up payment contract, the kind that could index a rent, read TrueUp's final range on chain and paid from it, without reading any page itself.</li>
 </ul>
-<p>Across the two TrueUp runs: 36 calls (one was cancelled by Studio and sent again), 110 validator votes in agreement and none against, and both contracts paid out every GEN they held.</p>
-<figure><img src="img/04-proof-v2.jpg" alt="The recorded runs on GenLayer Studio, checked against the chain."><figcaption>The recorded runs on GenLayer Studio, checked against the chain.</figcaption></figure>
+<p>Across the two TrueUp runs: 35 calls, 111 validator votes in agreement and none against, and both contracts paid out every GEN they held.</p>
+<figure><img src="img/04-proof-v3.jpg" alt="The recorded runs on GenLayer Studio, checked against the chain."><figcaption>The recorded runs on GenLayer Studio, checked against the chain.</figcaption></figure>
 
 <p>Afterwards a script read every call back from the chain, compared the deployed code byte for byte with the repository, recomputed every decided figure and range, and recomputed each position's final payout to the smallest unit (wei).</p>
-<p>Behind that: 92 tests plus 500 random lifecycles of the contract, on both GenLayer runtimes. The contract was also broken on purpose, 97 different ways, one rule at a time: the tests caught every one.</p>
+<p>Behind that: 95 tests plus 500 random lifecycles of the contract, on both GenLayer runtimes. The contract was also broken on purpose, 99 different ways, one rule at a time: the tests caught every one.</p>
 <h2>How it is different</h2>
 <p>Other contracts on GenLayer already record that a published fact was corrected, or read one official answer and pay once on it. TrueUp is about the money in between: it pays on the first figure and keeps settling the difference as the same figure is revised, without ever needing anything back.</p>
 <h2>What we don't know yet</h2>
 <ul>
 <li><strong>Choosing bands.</strong> Bands are a bet on how far a figure can still move. Each publisher's revision history should guide them; the St. Louis Fed's ALFRED archive keeps every past version of thousands of US series. We have not studied that yet.</li>
 <li><strong>Real pages.</strong> TrueUp reads one line per period in a fixed shape. Many publishers announce their headline figure in a sentence rather than in a fixed line; a page that lists each release in a fixed format would bridge that today.</li>
-<li><strong>Appeals on a live network.</strong> On GenLayer a result can be appealed and changed before it is final. The contract defends against history being rewritten that way, and the tests force that case. We have not yet seen it happen on Bradbury, GenLayer's larger test network.</li>
+<li><strong>Appeals on a live network.</strong> On GenLayer a result can be appealed and changed before it is final. The contract defends against history being rewritten that way, and the tests force that case. We have not yet run TrueUp on Bradbury, GenLayer's larger test network, where such appeals can happen.</li>
 </ul>
 <h2>Try it</h2>
 <p>The code, the design and the recorded runs are open (MIT licence): <a href="https://github.com/brilliantnodes/genlayer-patterns/tree/main/trueup">github.com/brilliantnodes/genlayer-patterns/tree/main/trueup</a>. One command prints everything you need for your own run on GenLayer Studio.</p>

@@ -1,4 +1,4 @@
-# StepUpExample mutation check, 2026-12-05 12:15 UTC
+# StepUpExample mutation check, 2026-12-05 12:50 UTC
 $ PYTHONPATH=. python3 tools/mutate_consumer.py
 caught    1 step not floored at 0
 caught    2 step not capped
@@ -15,4 +15,5 @@ caught   12 zero tick accepted
 caught   13 payer can be receiver
 caught   14 withdraw sends nothing
 caught   15 locked not reduced on credit
-15 of 15 mutants caught
+caught   16 rest computed from the final step
+16 of 16 mutants caught

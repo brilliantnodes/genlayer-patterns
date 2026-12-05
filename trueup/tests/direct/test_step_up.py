@@ -173,3 +173,15 @@ def test_void_after_a_partial_release(env):
     assert r["to_payer"] == str(2 * G - G // 10)
     assert claim(env, env.alice) == 2 * G - G // 10 and claim(env, env.bob) == G // 10
     assert int(adds_up(env)["locked"]) == 0
+
+
+def test_final_below_an_earlier_floor(env):
+    """Cannot happen with TrueUp (its range never widens); the consumer still
+    keeps what it credited and returns exactly the rest of the cap."""
+    create(env)
+    env.fake.set(26, 29)
+    assert release(env)["to_receiver"] == str(G // 10)
+    env.fake.set(23, 23, final=True)
+    r = release(env)
+    assert r["done"] is True and r["to_receiver"] == str(G // 10) and r["to_payer"] == str(2 * G - G // 10)
+    assert int(adds_up(env)["locked"]) == 0

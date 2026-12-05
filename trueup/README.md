@@ -85,6 +85,7 @@ def validator_fn(leader_result) -> bool:
 | Thin-space thousands, minus signs, "May 2026" | parsed by fixed grammars |
 | A revision larger than the band | capped at the range edge; OUT_OF_BAND flag with the excess |
 | An appeal that changes an earlier decision | the parent chain stops payouts at the last good record; a struck record strikes every record built on it |
+| A run's marks arriving late, after the backstop close settled on an earlier run | a posted close caps the chain at its parent: the late run never counts, so the range never widens |
 | A lost finality mark | `remark` posts it again |
 | Trading after the figure is out | cut-off before run 0 |
 | Offer spam | minimum margin on both sides; refusals credit the value back |
@@ -93,17 +94,17 @@ def validator_fn(leader_result) -> bool:
 
 ## Tests
 
-- **TrueUp: 647 direct-mode test cases** (92 test functions; 500 of the cases are seeds of the random-lifecycle test). **StepUpExample: 14 tests.** All 661 pass on GenVM v0.2 (Studio) and on GenVM v0.6.0-rc17 (the Bradbury Phase 3 builds, `tools/test_v6.sh`); the logs are in [`examples/test-logs/`](examples/test-logs/).
+- **TrueUp: 650 direct-mode test cases** (95 test functions; 500 of the cases are seeds of the random-lifecycle test). **StepUpExample: 15 tests.** All 665 pass on GenVM v0.2 (Studio) and on GenVM v0.6.0-rc17 (the Bradbury Phase 3 builds, `tools/test_v6.sh`); the logs are in [`examples/test-logs/`](examples/test-logs/).
 - **Property tests:** 5,000 random revision paths through the pure engine (2 to 8 runs, bands including 0 and unbounded, skipped runs, out-of-band figures) and 500 random lifecycles through the contract (2 to 5 runs each), with marks delivered late and out of order. After every step: floors never exceed the margins, credits never fall, a final point pays out exactly, the books add up.
-- **Reviews:** two design reviews and a code review by independent AI review agents; their findings and our answers are in DESIGN.md §13–14 and [`design-history/`](design-history/). Every code-review finding has a regression test (`tests/direct/test_review.py`).
-- **Mutation testing** (`tools/mutate.py`): the money engine, the run engine, the chain, the offers, consensus and the readers are broken one change at a time; 97 of 97 mutants are caught (`examples/mutation-final.txt`); 3 more are documented as equivalent in the script. The consumer: 15 of 15 (`tools/mutate_consumer.py`, `examples/mutation-consumer.txt`).
+- **Reviews:** design reviews, a code review, a package review and a final confirmation review by independent AI review agents; the changes they led to are summarised in DESIGN.md §13–15, with the earlier designs in [`design-history/`](design-history/). Every code-review finding has a regression test (`tests/direct/test_review.py`), and so does the confirmation review's late-mark case (`tests/direct/test_review_late.py`).
+- **Mutation testing** (`tools/mutate.py`): the money engine, the run engine, the chain, the offers, consensus and the readers are broken one change at a time; 99 of 99 mutants are caught (`examples/mutation-final.txt`); 3 more are documented as equivalent in the script. The consumer: 16 of 16 (`tools/mutate_consumer.py`, `examples/mutation-consumer.txt`).
 - **Every stage of the live pages and the try page** is read through the contract's own reader at the minute it is shown (`tests/direct/test_pages.py`).
 
 ```
 pip install -r requirements.txt
-python3 -m pytest tests/direct -q                    # 661 passed
-PYTHONPATH=. python3 tools/mutate.py                 # 97 of 97 mutants caught
-PYTHONPATH=. python3 tools/mutate_consumer.py        # 15 of 15 mutants caught
+python3 -m pytest tests/direct -q                    # 665 passed
+PYTHONPATH=. python3 tools/mutate.py                 # 99 of 99 mutants caught
+PYTHONPATH=. python3 tools/mutate_consumer.py        # 16 of 16 mutants caught
 tools/test_v6.sh /path/to/venv-with-genlayer-test-0.30.0rc2 --phase3
 ```
 
@@ -111,40 +112,42 @@ tools/test_v6.sh /path/to/venv-with-genlayer-test-0.30.0rc2 --phase3
 
 Recorded on GenLayer Studio with a fictional publisher (the Valdoria Statistics Office), every transaction and validator vote kept in `examples/`, and checked against the chain by `tools/verify.py`: every transaction's status and execution result match the chain, the deployed code is `contracts/trueup.py` byte for byte, the terms digest matches, every honoured figure, range and parent is recomputed, each position's final credits are recomputed to the wei, the claims recorded during the run are checked never to decrease, and the balance is reconciled.
 
-Both runs started at 10:00 UTC on 5 December 2026: three runs each, 25-minute windows, a 3-minute seen-twice gap, and our script as the keeper. Record and check for each run:
+Both runs started at 13:20 UTC on 5 December 2026, on the final build (the confirmation review's fix included; the earlier recordings are in the git history): three runs each, 25-minute windows, a 3-minute seen-twice gap, and our script as the keeper. Record and check for each run:
 
 | | Run a: the worked example | Run b: the hard cases |
 |---|---|---|
-| Contract | [`0x80210A75…FEDe`](https://explorer-studio.genlayer.com/address/0x80210A752B24c301DCCCFB7968916aF73eeBFEDe) ([open in Studio](https://studio.genlayer.com/?import-contract=0x80210A752B24c301DCCCFB7968916aF73eeBFEDe)) | [`0xa4cE853C…2E71`](https://explorer-studio.genlayer.com/address/0xa4cE853C9196C64490C0D6440b1eeae8d8e42E71) |
+| Contract | [`0x7d36263a…5136`](https://explorer-studio.genlayer.com/address/0x7d36263a6F4EC59BB73A2a8AEdb00620547D5136) ([open in Studio](https://studio.genlayer.com/?import-contract=0x7d36263a6F4EC59BB73A2a8AEdb00620547D5136)) | [`0xA73c0b43…5A44`](https://explorer-studio.genlayer.com/address/0xA73c0b434D1e5817316E37da686A3AE164755A44) |
 | Page | a planted "report 9.9" note on every stage | an error banner, then a corrected figure |
 | Run 0 | 2.3% advance estimate decided; range [1.7, 2.9]; UP 6 GEN, DOWN 8 GEN | the model read the banner as WITHDRAWN, so nothing moved; after the banner went, 1.9% decided; range [1.4, 2.4]; DOWN 1 GEN |
 | Run 1 | 2.4% under the same label and date flagged twice as a SILENT_CHANGE, moving nothing; then 2.9% second estimate decided; range [2.6, 2.9]; UP 10.5 GEN | 2.7% second estimate outside the range: honoured at 2.4% and flagged OUT_OF_BAND (excess 0.3 point); UP 7 GEN |
 | Run 2 | 2.8% revised estimate decided (final); UP 11.5 GEN, DOWN 8.5 GEN; asymmetric position UP 3.8 / DOWN 6.2 GEN | nobody read it; `close_final` let 2.4% stand; UP 9 GEN, DOWN 1 GEN |
 | Money | 40 GEN in, 40 GEN withdrawn, nothing locked | 10 GEN in, 10 GEN withdrawn, nothing locked |
-| Transactions | 23 (one reading cancelled by Studio after a fee-estimate error and sent again) | 13 |
-| Validator votes | 68 agree, 0 disagree | 42 agree, 0 disagree |
+| Calls (deploy not counted) | 22 | 13 |
+| Validator votes | 71 agree, 0 disagree | 40 agree, 0 disagree |
 | Check | [`live-studio-a-check.json`](examples/live-studio-a-check.json): every transaction's status and execution result match the chain, deployed code identical to `contracts/trueup.py`, terms digest, every honoured figure, range and parent recomputed, final credits to the wei, recorded claims never decreasing, balance reconciled: `all_ok` | [`live-studio-b-check.json`](examples/live-studio-b-check.json): same checks, `all_ok` |
 
-Across both runs: 36 calls (one was cancelled by Studio and sent again, so 35 executed), 110 validator votes in agreement and none against (39 of them on the 13 page readings).
+Across both runs: 35 calls, 111 validator votes in agreement and none against (39 of them on the 13 page readings).
 
-In run a, Carol's take of the named-taker offer was sent after Bob had already taken it, so it was refused as "this offer is live" (the value credited back) rather than for the named taker; the named-taker refusal is covered by the tests. Before the recorded runs, a dry run read both pages once on Studio (`tools/dry.py`): page a gave PENDING 2.3, page b gave the model's WITHDRAWN, each with three validators agreeing.
+In run a, Carol's take of the named-taker offer was sent after Bob had already taken it, so it was refused as "this offer is live" (the value credited back) rather than for the named taker; the named-taker refusal is covered by the tests. Before the first recordings, a dry run read each page twice on Studio (`tools/dry.py`, on the earlier build; the reader code has not changed since): page a gave PENDING, then DECIDED at 2.3; page b gave the model's WITHDRAWN, then PENDING 1.9 after the banner went; three validators agreed on every reading.
 
 ## Another contract relying on TrueUp
 
-[`StepUpExample`](examples/consumer/step_up_example.py) is a capped step-up payment (a rent or wage increase indexed to an official figure) that reads no page and calls no model. The payer escrows a cap; the receiver is owed `step(h) = clamp(tick × (h − strike), 0, cap)`. Each `release()` reads TrueUp's `honoured_range()` and credits the receiver `step(lo)`, the least it can be owed whatever later revisions do. TrueUp's range only shrinks, so `lo` only rises and the receiver's credits only rise. Once TrueUp is final, the receiver gets `step(h)` and the payer the rest of the cap; if TrueUp is VOID, the payer gets the cap back. `honoured_range()` uses only finalized (marked) records, so what the consumer reads cannot be reversed by an appeal.
+[`StepUpExample`](examples/consumer/step_up_example.py) is a capped step-up payment (a rent or wage increase indexed to an official figure) that reads no page and calls no model. The payer escrows a cap; the receiver is owed `step(h) = clamp(tick × (h − strike), 0, cap)`. Each `release()` reads TrueUp's `honoured_range()` and credits the receiver `step(lo)`, the least it can be owed whatever later revisions do. TrueUp's range only shrinks, so `lo` only rises, and the receiver's credits never fall even if it did not. Once TrueUp is final, the receiver gets `step(h)` (or what it was already credited, if more) and the payer the rest of the cap; if TrueUp is VOID, the payer gets back whatever has not been released. `honoured_range()` uses only finalized (marked) records, so what the consumer reads cannot be reversed by an appeal.
 
-Live on Studio against both recorded runs (record [`live-studio-consumer.json`](examples/live-studio-consumer.json), check [`live-studio-consumer-check.json`](examples/live-studio-consumer-check.json): every transaction finalized with the recorded result, deployed code identical, payouts recomputed from TrueUp on chain, balances 0, `all_ok`):
+Live on Studio against both recorded runs (record [`live-studio-consumer.json`](examples/live-studio-consumer.json), check [`live-studio-consumer-check.json`](examples/live-studio-consumer-check.json): every transaction finalized with the recorded execution status (SUCCESS), deployed code identical, payouts recomputed from TrueUp on chain, balances 0, `all_ok`):
 
 | | On run a (final 2.8%) | On run b (final 2.4%) |
 |---|---|---|
-| Consumer | [`0xA5e2…652B`](https://explorer-studio.genlayer.com/address/0xA5e274BDFa1165BC8f9591aA882d454B4160652B) | [`0x7599…e87e`](https://explorer-studio.genlayer.com/address/0x759957AfBaCE606722807f2563c950bdA20be87e) |
+| Consumer | [`0xCB0D…A30e`](https://explorer-studio.genlayer.com/address/0xCB0D8cD8Bf9BD3acDeeFe8E5311cD461602DA30e) | [`0x39D0…98bC`](https://explorer-studio.genlayer.com/address/0x39D0a7E542B29CE012B23d1415bA82de91B198bC) |
 | Terms | cap 2 GEN, strike 2.5%, 0.1 GEN per 0.1 point | cap 2 GEN, strike 2.0%, 0.1 GEN per 0.1 point |
 | Paid | receiver 0.3 GEN, payer 1.7 GEN back | receiver 0.4 GEN, payer 1.6 GEN back |
 | Release called again | nothing moved | nothing moved |
 
-12 transactions in all (both deployments included), 38 validator votes in agreement, none against.
+12 transactions in all (both deployments included), 36 validator votes in agreement, none against.
 
-The tests cover the cases a finished run cannot show live: a range not yet final (only `step(lo)` is paid), a range that has shrunk to a point before the final run (not settled early), VOID after a partial release, the cap.
+Limits of the example: `create` raises on bad input instead of crediting the value back; the TrueUp address is fixed at deploy and not checked, so check `get_source()` and that TrueUp's terms are the agreed ones before `create`.
+
+The tests cover the cases a finished run cannot show live: a range not yet final (only `step(lo)` is paid), a point range not reported as final (not settled; TrueUp itself reports any point range as final, since no later run can move it), a final figure below an earlier floor, VOID after a partial release, the cap.
 
 ## How it differs
 
