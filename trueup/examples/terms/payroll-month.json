@@ -1,0 +1,60 @@
+{
+ "_about": "A monthly payrolls-style figure (change in thousands): first estimate on the first Friday of the next month, revised in each of the next two monthly reports, then the annual benchmark revision as the final run. Bands in thousands (150, 100, 80, then 0). Fictional publisher.",
+ "_sample_line": "Nonfarm payrolls change, March 2027: +178 thousand (first estimate, released 2 April 2027)",
+ "terms": {
+  "publisher": "Valdoria Statistics Office",
+  "url": "https://stats.valdoria.example/jobs/2027-03.html",
+  "template": "Nonfarm payrolls change, {period}: {num} thousand ({label}, released {date})",
+  "date_template": "",
+  "period": "March 2027",
+  "number_format": {
+   "decimal_separator": ".",
+   "thousands_separator": ",",
+   "decimals": 0,
+   "plus_sign": true
+  },
+  "labels": [
+   {
+    "text": "first estimate",
+    "rank": 1
+   },
+   {
+    "text": "second estimate",
+    "rank": 2
+   },
+   {
+    "text": "third estimate",
+    "rank": 3
+   },
+   {
+    "text": "benchmark revision",
+    "rank": 4
+   }
+  ],
+  "runs": [
+   {
+    "open": "2027-04-02 12:00",
+    "close": "2027-04-09 12:00",
+    "band": 150
+   },
+   {
+    "open": "2027-05-07 12:00",
+    "close": "2027-05-14 12:00",
+    "band": 100
+   },
+   {
+    "open": "2027-06-04 12:00",
+    "close": "2027-06-11 12:00",
+    "band": 80
+   },
+   {
+    "open": "2028-02-04 12:00",
+    "close": "2028-02-18 12:00",
+    "band": 0
+   }
+  ],
+  "cutoff": "2027-04-01 12:00",
+  "gap_minutes": 120,
+  "min_margin": 1000000000000000000
+ }
+}

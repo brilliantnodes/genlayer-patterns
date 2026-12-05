@@ -1,0 +1,64 @@
+{
+ "_about": "A quarterly GDP-style figure: advance estimate about 30 days after the quarter, second and third estimates a month apart each, then the annual update as the final run. Bands in tenths of a percentage point (1.0, 0.6, 0.4, then 0). Fictional publisher; the calendar shape follows the usual advance / second / third / annual-update cycle.",
+ "_sample_line": "Real GDP growth, Q1 2027: 2.4% annual rate (advance estimate, released 29 April 2027)",
+ "terms": {
+  "publisher": "Valdoria Statistics Office",
+  "url": "https://stats.valdoria.example/gdp/q1-2027.html",
+  "template": "Real GDP growth, {period}: {num}% annual rate ({label}, released {date})",
+  "date_template": "",
+  "period": "Q1 2027",
+  "number_format": {
+   "decimal_separator": ".",
+   "thousands_separator": ",",
+   "decimals": 1,
+   "plus_sign": false
+  },
+  "labels": [
+   {
+    "text": "advance estimate",
+    "rank": 1
+   },
+   {
+    "text": "second estimate",
+    "rank": 2
+   },
+   {
+    "text": "third estimate",
+    "rank": 3
+   },
+   {
+    "text": "annual update",
+    "rank": 4
+   },
+   {
+    "text": "comprehensive update",
+    "rank": 5
+   }
+  ],
+  "runs": [
+   {
+    "open": "2027-04-29 12:00",
+    "close": "2027-05-06 12:00",
+    "band": 10
+   },
+   {
+    "open": "2027-05-28 12:00",
+    "close": "2027-06-04 12:00",
+    "band": 6
+   },
+   {
+    "open": "2027-06-25 12:00",
+    "close": "2027-07-02 12:00",
+    "band": 4
+   },
+   {
+    "open": "2027-09-24 12:00",
+    "close": "2027-10-08 12:00",
+    "band": 0
+   }
+  ],
+  "cutoff": "2027-04-28 12:00",
+  "gap_minutes": 120,
+  "min_margin": 1000000000000000000
+ }
+}

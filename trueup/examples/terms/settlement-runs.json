@@ -1,0 +1,69 @@
+{
+ "_about": "Electricity supplier volume for one settlement day, re-settled the way Great Britain's balancing settlement does it: initial settlement (SF) about 1 month after the day, then reconciliation runs R1 (about 2 months), R2 (about 5), R3 (about 7) and the final RF (about 14). Volumes in MWh to 3 decimals, so printed steps are kWh; bands 50, 20, 10, 5 MWh, then 0. Fictional publisher.",
+ "_sample_line": "Supplier metered volume, settlement day 1 January 2027: 1,204.512 MWh (SF, released 2 February 2027)",
+ "terms": {
+  "publisher": "Valdoria Settlement Company",
+  "url": "https://settlement.valdoria.example/volumes/2027-01-01.html",
+  "template": "Supplier metered volume, settlement day {period}: {num} MWh ({label}, released {date})",
+  "date_template": "",
+  "period": "1 January 2027",
+  "number_format": {
+   "decimal_separator": ".",
+   "thousands_separator": ",",
+   "decimals": 3,
+   "plus_sign": false
+  },
+  "labels": [
+   {
+    "text": "SF",
+    "rank": 1
+   },
+   {
+    "text": "R1",
+    "rank": 2
+   },
+   {
+    "text": "R2",
+    "rank": 3
+   },
+   {
+    "text": "R3",
+    "rank": 4
+   },
+   {
+    "text": "RF",
+    "rank": 5
+   }
+  ],
+  "runs": [
+   {
+    "open": "2027-02-02 09:00",
+    "close": "2027-02-09 09:00",
+    "band": 50000
+   },
+   {
+    "open": "2027-03-02 09:00",
+    "close": "2027-03-09 09:00",
+    "band": 20000
+   },
+   {
+    "open": "2027-06-01 09:00",
+    "close": "2027-06-08 09:00",
+    "band": 10000
+   },
+   {
+    "open": "2027-08-03 09:00",
+    "close": "2027-08-10 09:00",
+    "band": 5000
+   },
+   {
+    "open": "2028-03-01 09:00",
+    "close": "2028-03-15 09:00",
+    "band": 0
+   }
+  ],
+  "cutoff": "2027-02-01 09:00",
+  "gap_minutes": 120,
+  "min_margin": 1000000000000000000
+ }
+}
